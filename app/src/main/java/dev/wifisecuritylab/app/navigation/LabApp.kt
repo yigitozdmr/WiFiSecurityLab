@@ -1,0 +1,148 @@
+package dev.wifisecuritylab.app.navigation
+
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.compose.*
+import dev.wifisecuritylab.app.R
+import dev.wifisecuritylab.app.core.designsystem.*
+import dev.wifisecuritylab.app.feature.overview.*
+
+private enum class Page(@StringRes val label: Int, @DrawableRes val icon: Int) {
+    Home(R.string.home, R.drawable.ic_home),
+    Networks(R.string.networks, R.drawable.ic_wifi),
+    Analysis(R.string.analysis, R.drawable.ic_shield),
+    Password(R.string.password, R.drawable.ic_key),
+    Education(R.string.education, R.drawable.ic_book),
+    Settings(R.string.settings, R.drawable.ic_settings)
+}
+
+@Composable
+fun LabApp(model: OverviewViewModel = viewModel()) {
+    val overview by model.overview.collectAsStateWithLifecycle()
+    MaterialTheme(colorScheme = LabColors) {
+        Surface(color = LabColors.background) {
+            BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
+                val rail = maxWidth >= 600.dp
+                val expanded = maxWidth >= 840.dp
+                val nav = rememberNavController()
+                val entry by nav.currentBackStackEntryAsState()
+                val current = entry?.destination?.route ?: Page.Home.name
+                val navigate: (Page) -> Unit = { page ->
+                    if (current != page.name) nav.navigate(page.name) {
+                        popUpTo(Page.Home.name)
+                        launchSingleTop = true
+                    }
+                }
+                Row {
+                    if (rail) SideBar(current, navigate)
+                    Column(Modifier.weight(1f)) {
+                        Header(overview.networks.isNotEmpty()) { navigate(Page.Settings) }
+                        NavHost(nav, Page.Home.name, Modifier.weight(1f)) {
+                            Page.entries.forEach { page ->
+                                composable(page.name) {
+                                    Column(
+                                        Modifier.fillMaxSize().verticalScroll(rememberScrollState())
+                                            .padding(horizontal = if (rail) 28.dp else 18.dp, vertical = 12.dp),
+                                        verticalArrangement = Arrangement.spacedBy(16.dp)
+                                    ) {
+                                        val title = if (page == Page.Home) R.string.overview else page.label
+                                        Text(stringResource(title), style = MaterialTheme.typography.headlineMedium,
+                                            fontWeight = FontWeight.Bold)
+                                        when (page) {
+                                            Page.Password -> Notice(R.string.password_title, R.string.password_body)
+                                            Page.Education -> Notice(R.string.education_title, R.string.education_body)
+                                            Page.Settings -> Settings(overview.networks.isNotEmpty(), model::showExamples)
+                                            else -> if (overview.networks.isEmpty()) {
+                                                Notice(R.string.empty, R.string.no_scan)
+                                                Button(onClick = { model.showExamples(true) }) {
+                                                    Text(stringResource(R.string.show_samples))
+                                                }
+                                            } else when (page) {
+                                                Page.Home -> Dashboard(overview, expanded,
+                                                    onNetworks = { navigate(Page.Networks) },
+                                                    onAnalysis = { navigate(Page.Analysis) })
+                                                Page.Networks -> NetworkList(overview.networks)
+                                                Page.Analysis -> Analysis(overview)
+                                                else -> Unit
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        if (!rail) BottomBar(current, navigate)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Header(demo: Boolean, openSettings: () -> Unit) {
+    Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Image(painterResource(R.drawable.ic_lab), null, Modifier.size(56.dp))
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(R.string.app_name), fontWeight = FontWeight.Bold)
+            Text(stringResource(if (demo) R.string.demo else R.string.offline),
+                style = MaterialTheme.typography.labelSmall, color = LabColors.primary)
+        }
+        IconButton(onClick = openSettings, modifier = Modifier.testTag("settings")) {
+            Icon(painterResource(R.drawable.ic_settings), stringResource(R.string.settings))
+        }
+    }
+}
+
+@Composable
+private fun SideBar(current: String, navigate: (Page) -> Unit) {
+    Column(Modifier.fillMaxHeight().background(LabColors.surface).verticalScroll(rememberScrollState())
+        .padding(vertical = 12.dp).testTag("rail"), horizontalAlignment = Alignment.CenterHorizontally) {
+        Page.entries.dropLast(1).forEach { page ->
+            NavigationRailItem(current == page.name, { navigate(page) },
+                icon = { Icon(painterResource(page.icon), null) },
+                label = { Text(stringResource(page.label)) })
+        }
+    }
+}
+
+@Composable
+private fun BottomBar(current: String, navigate: (Page) -> Unit) {
+    NavigationBar(windowInsets = WindowInsets(0), modifier = Modifier.testTag("bottom")) {
+        Page.entries.dropLast(1).forEach { page ->
+            NavigationBarItem(current == page.name, { navigate(page) },
+                icon = { Icon(painterResource(page.icon), null) },
+                label = { Text(stringResource(page.label)) })
+        }
+    }
+}
+
+@Composable
+private fun Settings(enabled: Boolean, change: (Boolean) -> Unit) {
+    Panel {
+        Row(Modifier.fillMaxWidth().toggleable(enabled, role = Role.Switch, onValueChange = change),
+            verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.samples), Modifier.weight(1f))
+            Switch(enabled, onCheckedChange = null)
+        }
+        Text(stringResource(R.string.session), color = LabColors.onSurfaceVariant)
+        Text(stringResource(R.string.privacy))
+    }
+}

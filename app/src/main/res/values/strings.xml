@@ -1,0 +1,37 @@
+<resources>
+    <string name="app_name">WiFi Security Lab</string>
+    <string name="home">Özet</string>
+    <string name="networks">Ağlar</string>
+    <string name="analysis">Analiz</string>
+    <string name="password">Parola</string>
+    <string name="education">Eğitim</string>
+    <string name="settings">Ayarlar</string>
+    <string name="demo">ÖRNEK VERİ</string>
+    <string name="offline">ÇEVRİMDIŞI</string>
+    <string name="overview">Ağ görünümü</string>
+    <string name="no_scan">Bu sürümde gerçek Wi-Fi taraması yapılmaz.</string>
+    <string name="empty">Gösterilecek ağ yok</string>
+    <string name="show_samples">Örnekleri göster</string>
+    <string name="samples">Örnek verileri göster</string>
+    <string name="session">Bu ayar yalnızca mevcut oturum için geçerlidir.</string>
+    <string name="privacy">Bu sürüm konum veya internet izni istemez. Ağ bilgileri kaydedilmez.</string>
+    <string name="protocols">Güvenlik protokolleri</string>
+    <string name="strongest">En güçlü sinyal</string>
+    <string name="network_total">Erişim noktası</string>
+    <string name="open">Açık</string>
+    <string name="wpa2">WPA2</string>
+    <string name="wpa3">WPA3</string>
+    <string name="details">Kanal %1$d  ·  %2$s</string>
+    <string name="signal">%1$d dBm</string>
+    <string name="all_networks">Tüm ağlar</string>
+    <string name="review">Analizi incele</string>
+    <string name="finding">Açık ağ sayısı: %1$d</string>
+    <string name="finding_body">Örnekteki açık ağ, Wi-Fi bağlantısını şifrelemiyor. Kendi erişim noktanızda cihazlarınızın desteklediği WPA3 veya WPA2 seçeneğini kullanın.</string>
+    <string name="analysis_note">Örnek yalnızca protokol bilgisini kullanır. Yönlendirici ayarları ve parola gücü değerlendirilmedi.</string>
+    <string name="password_title">Parola laboratuvarı</string>
+    <string name="password_body">Parola değerlendirmesi henüz kullanıma açılmadı. Bu ekran parola almaz.</string>
+    <string name="education_title">Güvenlik eğitimi</string>
+    <string name="education_body">İzole eğitim senaryoları sonraki sürümlerde sunulacak.</string>
+    <string name="load_error">Veriler yüklenemedi</string>
+    <string name="retry">Tekrar dene</string>
+</resources>

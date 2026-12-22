@@ -25,7 +25,7 @@ import dev.wifisecuritylab.app.R
 import dev.wifisecuritylab.app.core.designsystem.*
 import dev.wifisecuritylab.app.feature.overview.*
 
-private enum class Page(@StringRes val label: Int, @DrawableRes val icon: Int) {
+private enum class Page(@get:StringRes val label: Int, @get:DrawableRes val icon: Int) {
     Home(R.string.home, R.drawable.ic_home),
     Networks(R.string.networks, R.drawable.ic_wifi),
     Analysis(R.string.analysis, R.drawable.ic_shield),
@@ -117,6 +117,7 @@ private fun SideBar(current: String, navigate: (Page) -> Unit) {
         .padding(vertical = 12.dp).testTag("rail"), horizontalAlignment = Alignment.CenterHorizontally) {
         Page.entries.dropLast(1).forEach { page ->
             NavigationRailItem(current == page.name, { navigate(page) },
+                modifier = Modifier.testTag("nav-${page.name}"),
                 icon = { Icon(painterResource(page.icon), null) },
                 label = { Text(stringResource(page.label)) })
         }
@@ -128,6 +129,7 @@ private fun BottomBar(current: String, navigate: (Page) -> Unit) {
     NavigationBar(windowInsets = WindowInsets(0), modifier = Modifier.testTag("bottom")) {
         Page.entries.dropLast(1).forEach { page ->
             NavigationBarItem(current == page.name, { navigate(page) },
+                modifier = Modifier.testTag("nav-${page.name}"),
                 icon = { Icon(painterResource(page.icon), null) },
                 label = { Text(stringResource(page.label)) })
         }

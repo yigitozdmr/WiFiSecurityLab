@@ -1,7 +1,7 @@
 package dev.wifisecuritylab.app
 
 import androidx.compose.ui.test.*
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import org.junit.Rule
 import org.junit.Test
 
@@ -28,7 +28,7 @@ class NavigationTest {
     }
 
     @Test fun destinationsAreReachable() {
-        ui.onNodeWithText("Ağlar").performClick()
+        ui.onNodeWithTag("nav-Networks").performClick()
         ui.onNodeWithText("Lab • Lyra").performScrollTo().assertIsDisplayed()
         ui.onNodeWithText("Parola").performClick()
         ui.onNodeWithText("Parola laboratuvarı").assertIsDisplayed()

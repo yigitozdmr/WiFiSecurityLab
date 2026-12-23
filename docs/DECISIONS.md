@@ -5,3 +5,7 @@
 - Navigation Compose ile tek kök ekran ve üst düzey hedefler kullanılır. Geri hareketi özet ekranına döner.
 - Oturumluk örnek veriler için veritabanı gerekmez. Kalıcı geçmiş M4 kapsamındadır.
 - Doğrulanmamış güvenlik puanları gösterilmez. Protokol grafiği erişim noktası sayısını temsil eder.
+
+- Android'in [tarama](https://developer.android.com/develop/connectivity/wifi/wifi-scan) ve [izin](https://developer.android.com/develop/connectivity/wifi/wifi-permissions) belgelerine göre startScan ve getScanResults için konum izni kullanılır. Bağlantı yönetimi yapılmadığından NEARBY_WIFI_DEVICES eklenmedi.
+- startScan API 28'den beri kullanımdan kaldırılmak üzere işaretli. Kullanıcı isteğini desteklemek için çağrı yalnızca WifiScanner içinde tutulur. Sistem reddi tek başına kota ihlalinin kanıtı sayılmaz.
+- Gerçek ve örnek veriler aynı arayüzü paylaşır. Mod değişimi eski veriyi ve devam eden isteği temizler. Sistem yanıt vermediğinde otomatik yenileme yapılmaz.

@@ -1,6 +1,6 @@
 # WiFi Security Lab
 
-Android için çevrimdışı Wi-Fi güvenliği eğitim ve değerlendirme uygulaması. İlk sürüm altı kurgusal erişim noktası üzerinden protokol dağılımı, kanal ve sinyal bilgilerini gösterir. Gerçek tarama ve parola girişi henüz yoktur.
+Android için çevrimdışı Wi-Fi güvenliği eğitim ve değerlendirme uygulaması. Wi-Fi taramasını kullanıcı başlatır. Uygulama erişim noktalarını, sinyal gücünü, bant ve kanal dağılımını ve ilan edilen protokolleri gösterir. Parola ve eğitim bölümleri henüz veri almaz.
 
 ## Çalıştırma
 
@@ -16,6 +16,12 @@ Son komut bağlı ve yetkilendirilmiş bir Android cihaz veya emülatör gerekti
 
 ## Uygulama turu
 
-Özet ekranında protokol grafiğini ve en güçlü sinyali inceleyin. Ağlar sekmesinde tüm örnekleri görün. Analiz ekranı açık ağla ilgili gözlemi ve öneriyi ayırır. Dişli simgesinden örnekleri kapatıp boş durumu deneyin. Parola ve Eğitim sayfaları geliştirme durumunu gösterir.
+Özet ekranında Wi-Fi tara düğmesine basıp hassas konum izni verin. Wi-Fi ve konum hizmetleri açık olmalıdır. Ağlar ekranında bant ya da sıralama seçin. Ayrıntılar için bir satıra dokunun. Kanal dağılımı birincil kanaldaki erişim noktalarını sayar. Temizle düğmesi sonuçları bellekten kaldırır.
+
+İzin vermeden denemek için Örnekleri göster düğmesini kullanın. Bu modda yalnızca kurgusal veriler görüntülenir. Cihaz moduna dönüş tarama başlatmaz.
+
+## Test sınırları
+
+Standart cihaz testleri gerçek taramayı atlar. Fiziksel tarama testi yalnızca yetkilendirilmiş, test sonrası kaldırılabilir bir kurulumda `-Pandroid.testInstrumentationRunnerArguments.liveScan=true` ile etkinleştirilir. Bu test konum izni verir. Testin ardından izinlerin kaldırıldığını doğrulayın. Gerçek ağ kayıtlarını paylaşmayın.
 
 [Durum](docs/STATUS.md) · [Yol haritası](docs/ROADMAP.md) · [Mimari](docs/ARCHITECTURE.md) · [Gizlilik](docs/PRIVACY.md) · [Güvenlik](SECURITY.md)

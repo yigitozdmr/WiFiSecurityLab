@@ -1,5 +1,7 @@
 # Gizlilik
 
-M1 yalnızca uygulamayla gelen kurgusal ağları bellekte tutar. Örnek görünürlüğü süreç yeniden başladığında sıfırlanır. Konum, Wi-Fi ve internet izinleri istenmez. Yedekleme kapalıdır.
+Cihaz modu açılışta tarama yapmaz. Android'in Wi-Fi taraması hassas konum izni gerektirir. Uygulama konum koordinatı okumaz. İnternet ve arka plan konumu izni yoktur.
 
-Gelecekte izinler ihtiyaç anında sorulacak. Geçmiş varsayılan olarak kapalı tutulacak. Raporlarda ağ tanımlayıcıları maskelenecek. Parolalar günlüklere, kalıcı duruma, raporlara veya ağ isteklerine dahil edilmeyecek.
+SSID ve BSSID konum hakkında ipucu verebilir. BSSID satır açıldığında görünür. Ağlar yalnızca oturum belleğinde bulunur. Temizle düğmesi, mod değişimi, izin kaybı veya süreç sonu verileri kaldırır. Kalıcı geçmiş ve dışa aktarım yoktur. Ağ verileri uygulama günlüklerine yazılmaz.
+
+İzin reddi örnek verileri etkinleştirmez. Örnek modunda gerçek tarama yapılmaz. Cihaz testlerinden sonra test uygulamasının izinlerini doğrulayın.

@@ -36,6 +36,7 @@ dependencies {
     ksp(libs.hilt.compiler)
     testImplementation(libs.junit)
     androidTestImplementation(libs.test.runner)
+    androidTestImplementation(libs.test.espresso)
     androidTestImplementation(libs.test.compose)
     debugImplementation(libs.test.manifest)
 }

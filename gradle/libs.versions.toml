@@ -22,5 +22,6 @@ hilt-runtime = { module = "com.google.dagger:hilt-android", version.ref = "hilt"
 hilt-compiler = { module = "com.google.dagger:hilt-compiler", version.ref = "hilt" }
 junit = { module = "junit:junit", version = "4.13.2" }
 test-runner = { module = "androidx.test:runner", version = "1.7.0" }
+test-espresso = { module = "androidx.test.espresso:espresso-core", version = "3.7.0" }
 test-compose = { module = "androidx.compose.ui:ui-test-junit4", version.ref = "compose" }
 test-manifest = { module = "androidx.compose.ui:ui-test-manifest", version.ref = "compose" }

@@ -1,39 +1,60 @@
 package dev.wifisecuritylab.app.feature.overview
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dev.wifisecuritylab.app.data.wifi.Scanner
+import dev.wifisecuritylab.app.domain.wifi.*
 import javax.inject.Inject
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-
-enum class Protocol { WPA3, WPA2, OPEN }
-
-data class SampleNetwork(val name: String, val protocol: Protocol, val channel: Int, val dbm: Int)
-
-data class Overview(val networks: List<SampleNetwork> = emptyList()) {
-    val counts = networks.groupingBy { it.protocol }.eachCount()
-    val strongest = networks.maxByOrNull { it.dbm }
-}
+import kotlinx.coroutines.launch
 
 class DemoCatalog @Inject constructor() {
     val overview = Overview(
         listOf(
-            SampleNetwork("Lab • Atlas", Protocol.WPA3, 36, -42),
-            SampleNetwork("Lab • Orion", Protocol.WPA2, 6, -55),
-            SampleNetwork("Lab • Vega", Protocol.WPA3, 44, -61),
-            SampleNetwork("Lab • Nova", Protocol.OPEN, 11, -68),
-            SampleNetwork("Lab • Mira", Protocol.WPA2, 1, -73),
-            SampleNetwork("Lab • Lyra", Protocol.WPA3, 48, -79),
+            AccessPoint("Lab • Atlas", Protocol.WPA3, 5180, -42),
+            AccessPoint("Lab • Orion", Protocol.WPA2, 2437, -55),
+            AccessPoint("Lab • Vega", Protocol.WPA3, 5220, -61),
+            AccessPoint("Lab • Nova", Protocol.OPEN, 2462, -68),
+            AccessPoint("Lab • Mira", Protocol.WPA2, 2412, -73),
+            AccessPoint("Lab • Lyra", Protocol.WPA3, 5240, -79),
         )
     )
 }
 
 @HiltViewModel
-class OverviewViewModel @Inject constructor(private val samples: DemoCatalog) : ViewModel() {
-    private val _overview = MutableStateFlow(samples.overview)
-    val overview = _overview.asStateFlow()
+class OverviewViewModel @Inject constructor(
+    private val samples: DemoCatalog,
+    private val scanner: Scanner,
+) : ViewModel() {
+    private val _state = MutableStateFlow(ScanState())
+    val state = _state.asStateFlow()
+    private var scanJob: Job? = null
 
     fun showExamples(enabled: Boolean) {
-        _overview.value = if (enabled) samples.overview else Overview()
+        scanJob?.cancel()
+        _state.value = if (enabled) ScanState(overview = samples.overview, demo = true) else ScanState()
+    }
+
+    fun scan() {
+        val previous = state.value
+        if (previous.demo || previous.status == ScanStatus.SCANNING) return
+        _state.value = previous.copy(status = ScanStatus.SCANNING, retryAtElapsedMs = null)
+        scanJob = viewModelScope.launch { _state.value = scanner.scan(previous) }
+    }
+
+    fun permissionLost() {
+        if (state.value.demo) return
+        scanJob?.cancel()
+        _state.value = ScanState(ScanStatus.DENIED)
+    }
+
+    fun interruptScan() {
+        if (state.value.status == ScanStatus.SCANNING) {
+            scanJob?.cancel()
+            _state.value = state.value.failure(ScanStatus.INTERRUPTED)
+        }
     }
 }

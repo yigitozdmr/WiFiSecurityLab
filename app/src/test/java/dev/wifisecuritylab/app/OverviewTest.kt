@@ -1,6 +1,8 @@
 package dev.wifisecuritylab.app
 
 import dev.wifisecuritylab.app.feature.overview.*
+import dev.wifisecuritylab.app.domain.wifi.*
+import dev.wifisecuritylab.app.data.wifi.Scanner
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -17,17 +19,20 @@ class OverviewTest {
     }
 
     @Test fun strongestUsesHighestSignedDbm() {
-        val sample = SampleNetwork("Lab", Protocol.WPA3, 36, -80)
+        val sample = AccessPoint("Lab", Protocol.WPA3, 5180, -80)
         val better = sample.copy(dbm = -30)
         assertEquals(better, Overview(listOf(sample, better)).strongest)
     }
 
     @Test fun disablingExamplesClearsAllDerivedValues() {
         val catalog = DemoCatalog()
-        val model = OverviewViewModel(catalog)
-        model.showExamples(false)
-        assertEquals(Overview(), model.overview.value)
+        val model = OverviewViewModel(catalog, object : Scanner {
+            override suspend fun scan(previous: ScanState) = error("No scan expected")
+        })
         model.showExamples(true)
-        assertEquals(catalog.overview, model.overview.value)
+        model.showExamples(false)
+        assertEquals(Overview(), model.state.value.overview)
+        model.showExamples(true)
+        assertEquals(catalog.overview, model.state.value.overview)
     }
 }

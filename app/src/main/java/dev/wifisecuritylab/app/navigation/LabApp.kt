@@ -36,7 +36,9 @@ private enum class Page(@get:StringRes val label: Int, @get:DrawableRes val icon
 
 @Composable
 fun LabApp(model: OverviewViewModel = viewModel()) {
-    val overview by model.overview.collectAsStateWithLifecycle()
+    val state by model.state.collectAsStateWithLifecycle()
+    val overview = state.overview
+    val startScan = rememberScanAction(model)
     MaterialTheme(colorScheme = LabColors) {
         Surface(color = LabColors.background) {
             BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
@@ -54,7 +56,7 @@ fun LabApp(model: OverviewViewModel = viewModel()) {
                 Row {
                     if (rail) SideBar(current, navigate)
                     Column(Modifier.weight(1f)) {
-                        Header(overview.networks.isNotEmpty()) { navigate(Page.Settings) }
+                        Header(state.demo) { navigate(Page.Settings) }
                         NavHost(nav, Page.Home.name, Modifier.weight(1f)) {
                             Page.entries.forEach { page ->
                                 composable(page.name) {
@@ -66,20 +68,18 @@ fun LabApp(model: OverviewViewModel = viewModel()) {
                                         val title = if (page == Page.Home) R.string.overview else page.label
                                         Text(stringResource(title), style = MaterialTheme.typography.headlineMedium,
                                             fontWeight = FontWeight.Bold)
+                                        if (page in listOf(Page.Home, Page.Networks, Page.Analysis)) {
+                                            ScanControls(state, startScan, model::showExamples)
+                                        }
                                         when (page) {
                                             Page.Password -> Notice(R.string.password_title, R.string.password_body)
                                             Page.Education -> Notice(R.string.education_title, R.string.education_body)
-                                            Page.Settings -> Settings(overview.networks.isNotEmpty(), model::showExamples)
-                                            else -> if (overview.networks.isEmpty()) {
-                                                Notice(R.string.empty, R.string.no_scan)
-                                                Button(onClick = { model.showExamples(true) }) {
-                                                    Text(stringResource(R.string.show_samples))
-                                                }
-                                            } else when (page) {
+                                            Page.Settings -> Settings(state.demo, model::showExamples)
+                                            else -> if (overview.networks.isNotEmpty()) when (page) {
                                                 Page.Home -> Dashboard(overview, expanded,
                                                     onNetworks = { navigate(Page.Networks) },
                                                     onAnalysis = { navigate(Page.Analysis) })
-                                                Page.Networks -> NetworkList(overview.networks)
+                                                Page.Networks -> NetworkExplorer(overview)
                                                 Page.Analysis -> Analysis(overview)
                                                 else -> Unit
                                             }

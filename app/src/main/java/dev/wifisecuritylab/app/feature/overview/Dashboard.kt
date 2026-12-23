@@ -1,11 +1,14 @@
 package dev.wifisecuritylab.app.feature.overview
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.clickable
+import androidx.compose.runtime.*
+import androidx.compose.ui.text.style.TextOverflow
+import dev.wifisecuritylab.app.domain.wifi.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -19,21 +22,28 @@ import dev.wifisecuritylab.app.R
 import dev.wifisecuritylab.app.core.designsystem.LabColors
 import dev.wifisecuritylab.app.core.designsystem.Panel
 
-private val Protocol.title get() = when (this) {
+internal val Protocol.title get() = when (this) {
     Protocol.WPA3 -> R.string.wpa3
     Protocol.WPA2 -> R.string.wpa2
     Protocol.OPEN -> R.string.open
+    Protocol.WPA -> R.string.legacy
+    Protocol.MIXED -> R.string.mixed
+    Protocol.UNKNOWN -> R.string.unknown
+    Protocol.ENTERPRISE -> R.string.enterprise
+    Protocol.WEP -> R.string.wep
+    Protocol.OWE -> R.string.owe
 }
 
 private val Protocol.tint get() = when (this) {
     Protocol.WPA3 -> LabColors.primary
     Protocol.WPA2 -> LabColors.secondary
-    Protocol.OPEN -> LabColors.tertiary
+    Protocol.OPEN, Protocol.WEP, Protocol.WPA -> LabColors.tertiary
+    Protocol.OWE, Protocol.MIXED -> LabColors.primary.copy(alpha = 0.7f)
+    Protocol.ENTERPRISE, Protocol.UNKNOWN -> LabColors.onSurfaceVariant
 }
 
 @Composable
 fun Dashboard(data: Overview, expanded: Boolean, onNetworks: () -> Unit, onAnalysis: () -> Unit) {
-    Text(stringResource(R.string.no_scan), color = LabColors.onSurfaceVariant)
     if (expanded) {
         Row(Modifier.testTag("twoColumns"), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
             Column(Modifier.weight(1f)) { Distribution(data, onAnalysis) }
@@ -55,9 +65,9 @@ private fun Distribution(data: Overview, onAnalysis: (() -> Unit)? = null) {
             Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
                 Canvas(Modifier.sizeIn(maxWidth = 154.dp).fillMaxWidth().aspectRatio(1f).padding(9.dp)) {
                     var angle = -90f
-                    Protocol.entries.forEach { protocol ->
+                    data.counts.keys.forEach { protocol ->
                         val sweep = 360f * (data.counts[protocol] ?: 0) / data.networks.size
-                        if (sweep > 5f) drawArc(protocol.tint, angle, sweep - 5f, false,
+                        drawArc(protocol.tint, angle, sweep - minOf(sweep / 10, 4f), false,
                             style = Stroke(12.dp.toPx()))
                         angle += sweep
                     }
@@ -68,7 +78,7 @@ private fun Distribution(data: Overview, onAnalysis: (() -> Unit)? = null) {
             Column(Modifier.weight(1.1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(stringResource(R.string.network_total), style = MaterialTheme.typography.labelMedium,
                     color = LabColors.onSurfaceVariant)
-                Protocol.entries.forEach { protocol ->
+                data.counts.keys.forEach { protocol ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Box(Modifier.size(9.dp).background(protocol.tint, CircleShape))
                         Text(stringResource(protocol.title), Modifier.weight(1f).padding(start = 8.dp))
@@ -92,12 +102,12 @@ private fun Distribution(data: Overview, onAnalysis: (() -> Unit)? = null) {
 }
 
 @Composable
-fun NetworkList(networks: List<SampleNetwork>, onNetworks: (() -> Unit)? = null) {
+fun NetworkList(networks: List<AccessPoint>, onNetworks: (() -> Unit)? = null) {
     Panel {
         Text(stringResource(R.string.networks), style = MaterialTheme.typography.titleMedium)
         networks.forEach {
             HorizontalDivider(color = LabColors.surfaceVariant)
-            NetworkRow(it)
+            NetworkRow(it, expandable = onNetworks == null)
         }
         if (onNetworks != null) {
             OutlinedButton(onClick = onNetworks, modifier = Modifier.fillMaxWidth()) {
@@ -108,8 +118,10 @@ fun NetworkList(networks: List<SampleNetwork>, onNetworks: (() -> Unit)? = null)
 }
 
 @Composable
-private fun NetworkRow(network: SampleNetwork) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+private fun NetworkRow(network: AccessPoint, expandable: Boolean = false) {
+    var expanded by remember(network) { mutableStateOf(false) }
+    val action = if (expandable) Modifier.clickable { expanded = !expanded } else Modifier
+    Row(action.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Canvas(Modifier.size(26.dp)) {
             val count = when {
                 network.dbm >= -50 -> 4
@@ -125,11 +137,19 @@ private fun NetworkRow(network: SampleNetwork) {
             }
         }
         Column(Modifier.weight(1f)) {
-            Text(network.name, fontWeight = FontWeight.SemiBold)
-            Text(stringResource(R.string.details, network.channel, stringResource(network.protocol.title)),
+            Text(network.name.ifBlank { stringResource(R.string.hidden) }, fontWeight = FontWeight.SemiBold,
+                maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.details, network.channel?.toString() ?: "—", stringResource(network.protocol.title)),
                 style = MaterialTheme.typography.bodySmall, color = LabColors.onSurfaceVariant)
         }
         Text(stringResource(R.string.signal, network.dbm), style = MaterialTheme.typography.labelLarge)
+        if (expandable) Text(if (expanded) "−" else "+", color = LabColors.primary)
+    }
+    if (expanded) {
+        Text(stringResource(R.string.frequency, network.frequency))
+        network.widthMHz?.let { Text(stringResource(R.string.width, it)) }
+        network.bssid?.let { Text(stringResource(R.string.bssid, it)) }
+        network.seenAtMs?.let { Text(stringResource(R.string.seen, formatTime(it))) }
     }
 }
 

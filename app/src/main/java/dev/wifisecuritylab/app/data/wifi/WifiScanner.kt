@@ -89,10 +89,10 @@ class WifiScanner @Inject constructor(@param:ApplicationContext private val cont
     }
 }
 
-@Suppress("DEPRECATION")
-private fun ScanResult.toPoint(bootEpoch: Long): AccessPoint {
-    val types = if (Build.VERSION.SDK_INT >= 33) securityTypes.toSet() else emptySet()
-    val protocol = classify(capabilities.orEmpty(),
+private fun ScanResult.protocol(): Protocol {
+    if (Build.VERSION.SDK_INT < 33) return classify(capabilities.orEmpty())
+    val types = securityTypes.toSet()
+    return classify(capabilities.orEmpty(),
         sae = WifiInfo.SECURITY_TYPE_SAE in types,
         psk = WifiInfo.SECURITY_TYPE_PSK in types,
         owe = WifiInfo.SECURITY_TYPE_OWE in types,
@@ -100,6 +100,10 @@ private fun ScanResult.toPoint(bootEpoch: Long): AccessPoint {
             it == WifiInfo.SECURITY_TYPE_EAP_WPA3_ENTERPRISE ||
             it == WifiInfo.SECURITY_TYPE_EAP_WPA3_ENTERPRISE_192_BIT },
         open = types == setOf(WifiInfo.SECURITY_TYPE_OPEN))
+}
+
+@Suppress("DEPRECATION")
+private fun ScanResult.toPoint(bootEpoch: Long): AccessPoint {
     val width = when (channelWidth) {
         ScanResult.CHANNEL_WIDTH_20MHZ -> 20
         ScanResult.CHANNEL_WIDTH_40MHZ -> 40
@@ -108,6 +112,7 @@ private fun ScanResult.toPoint(bootEpoch: Long): AccessPoint {
         ScanResult.CHANNEL_WIDTH_320MHZ -> 320
         else -> null
     }
-    return AccessPoint(SSID.orEmpty().takeUnless { it == WifiManager.UNKNOWN_SSID }.orEmpty(),
-        protocol, frequency, level, BSSID, bootEpoch + timestamp / 1000, width)
+    val unknown = if (Build.VERSION.SDK_INT >= 30) WifiManager.UNKNOWN_SSID else "<unknown ssid>"
+    return AccessPoint(SSID.orEmpty().takeUnless { it == unknown }.orEmpty(),
+        protocol(), frequency, level, BSSID, bootEpoch + timestamp / 1000, width)
 }

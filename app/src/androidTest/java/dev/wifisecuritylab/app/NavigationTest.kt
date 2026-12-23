@@ -1,14 +1,35 @@
 package dev.wifisecuritylab.app
 
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.unit.dp
+import dev.wifisecuritylab.app.navigation.LabApp
 import org.junit.Rule
 import org.junit.Test
 
 class NavigationTest {
     @get:Rule val ui = createAndroidComposeRule<MainActivity>()
 
+    @Test fun compactWindowUsesBottomBarAndSupportsFiltering() {
+        ui.runOnUiThread {
+            ui.activity.setContent { Box(Modifier.size(360.dp, 740.dp)) { LabApp() } }
+        }
+        ui.onNodeWithTag("bottom").assertIsDisplayed()
+        ui.onNodeWithTag("scan-IDLE").assertIsDisplayed()
+        ui.onNodeWithText("Örnekleri göster").performScrollTo().performClick()
+        ui.onNodeWithTag("nav-Networks").performClick()
+        ui.onNodeWithText("2,4 GHz").performScrollTo().performClick()
+        ui.onNodeWithText("Lab • Atlas").assertDoesNotExist()
+        ui.onNodeWithText("Lab • Orion").performScrollTo().performClick()
+        ui.onNodeWithText("2437 MHz").performScrollTo().assertIsDisplayed()
+    }
+
     @Test fun layoutFitsWindow() {
+        ui.onNodeWithText("Örnekleri göster").performClick()
         val width = ui.activity.resources.configuration.screenWidthDp
         ui.onNodeWithTag(if (width >= 600) "rail" else "bottom").assertIsDisplayed()
         if (width >= 840) ui.onNodeWithTag("twoColumns").assertIsDisplayed()
@@ -17,6 +38,7 @@ class NavigationTest {
     }
 
     @Test fun examplesCanBeRemovedAndRestored() {
+        ui.onNodeWithText("Örnekleri göster").performClick()
         ui.onNodeWithTag("settings").performClick()
         ui.onNodeWithText("Örnek verileri göster").performClick()
         ui.onNodeWithText("Özet").performClick()
@@ -28,6 +50,7 @@ class NavigationTest {
     }
 
     @Test fun destinationsAreReachable() {
+        ui.onNodeWithText("Örnekleri göster").performClick()
         ui.onNodeWithTag("nav-Networks").performClick()
         ui.onNodeWithText("Lab • Lyra").performScrollTo().assertIsDisplayed()
         ui.onNodeWithText("Parola").performClick()

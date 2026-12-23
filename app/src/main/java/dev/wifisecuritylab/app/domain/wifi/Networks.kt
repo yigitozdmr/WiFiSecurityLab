@@ -1,0 +1,90 @@
+package dev.wifisecuritylab.app.domain.wifi
+
+enum class Protocol { WPA3, WPA2, MIXED, WPA, WEP, OWE, ENTERPRISE, OPEN, UNKNOWN }
+
+enum class Band { LOW, FIVE, SIX, OTHER }
+
+data class AccessPoint(
+    val name: String,
+    val protocol: Protocol,
+    val frequency: Int,
+    val dbm: Int,
+    val bssid: String? = null,
+    val seenAtMs: Long? = null,
+    val widthMHz: Int? = null,
+) {
+    val band = when (frequency) {
+        in 2400..2500 -> Band.LOW
+        in 4900..5895 -> Band.FIVE
+        in 5935..7125 -> Band.SIX
+        else -> Band.OTHER
+    }
+    val channel = channelOf(frequency)
+}
+
+fun channelOf(mhz: Int): Int? = when {
+    mhz == 2484 -> 14
+    mhz in 2412..2472 && (mhz - 2407) % 5 == 0 -> (mhz - 2407) / 5
+    mhz == 5935 -> 2
+    mhz % 5 != 0 -> null
+    mhz in 4910..4980 -> (mhz - 4000) / 5
+    mhz in 5005..5895 -> (mhz - 5000) / 5
+    mhz in 5955..7115 -> (mhz - 5950) / 5
+    else -> null
+}
+
+fun classify(capabilities: String, sae: Boolean = false, psk: Boolean = false,
+             owe: Boolean = false, enterprise: Boolean = false, open: Boolean = false): Protocol {
+    val caps = capabilities.uppercase()
+    val modern = sae || "SAE" in caps
+    return when {
+        "WAPI" in caps || "DPP" in caps -> Protocol.UNKNOWN
+        modern && (psk || "PSK" in caps) -> Protocol.MIXED
+        modern -> Protocol.WPA3
+        owe || "OWE" in caps -> Protocol.OWE
+        enterprise || "EAP" in caps -> Protocol.ENTERPRISE
+        "WEP" in caps -> Protocol.WEP
+        "WPA2" in caps || ("RSN" in caps && ("PSK" in caps || psk)) -> Protocol.WPA2
+        "WPA-" in caps -> Protocol.WPA
+        psk || "RSN" in caps || "PSK" in caps -> Protocol.UNKNOWN
+        open || caps == "[ESS]" || caps == "[WPS][ESS]" -> Protocol.OPEN
+        else -> Protocol.UNKNOWN
+    }
+}
+
+data class Overview(val networks: List<AccessPoint> = emptyList()) {
+    val counts = networks.groupingBy { it.protocol }.eachCount()
+    val strongest = networks.maxByOrNull { it.dbm }
+    val channels = networks.filter { it.channel != null }
+        .groupingBy { it.band to it.channel!! }.eachCount()
+        .entries.sortedByDescending { it.value }
+}
+
+enum class ScanStatus {
+    IDLE, SCANNING, FRESH, EMPTY, STALE, DENIED, LOCATION_OFF, WIFI_OFF,
+    UNSUPPORTED, LIMITED, REJECTED, TIMEOUT, INTERRUPTED, ERROR
+}
+
+data class ScanState(
+    val status: ScanStatus = ScanStatus.IDLE,
+    val overview: Overview = Overview(),
+    val demo: Boolean = false,
+    val refreshedAtMs: Long? = null,
+    val retryAtElapsedMs: Long? = null,
+) {
+    fun failure(reason: ScanStatus, retryAt: Long? = null) = when (reason) {
+        ScanStatus.DENIED -> ScanState(reason)
+        else -> copy(status = reason, retryAtElapsedMs = retryAt)
+    }
+}
+
+class ScanQuota {
+    private val requests = ArrayDeque<Long>()
+
+    fun acquire(now: Long): Long? {
+        while (requests.isNotEmpty() && requests.first() + 120_000 <= now) requests.removeFirst()
+        if (requests.size >= 4) return requests.first() + 120_000
+        requests.addLast(now)
+        return null
+    }
+}

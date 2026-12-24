@@ -25,6 +25,7 @@ import dev.wifisecuritylab.app.R
 import dev.wifisecuritylab.app.core.designsystem.*
 import dev.wifisecuritylab.app.feature.overview.*
 import dev.wifisecuritylab.app.feature.history.HistoryScreen
+import dev.wifisecuritylab.app.feature.password.PasswordLab
 import dev.wifisecuritylab.app.domain.wifi.ScanStatus
 
 private enum class Page(@get:StringRes val label: Int, @get:DrawableRes val icon: Int) {
@@ -72,14 +73,18 @@ fun LabApp(model: OverviewViewModel = viewModel()) {
                                             .padding(horizontal = if (rail) 28.dp else 18.dp, vertical = 12.dp),
                                         verticalArrangement = Arrangement.spacedBy(16.dp)
                                     ) {
-                                        val title = if (page == Page.Home) R.string.overview else page.label
+                                        val title = when (page) {
+                                            Page.Home -> R.string.overview
+                                            Page.Password -> R.string.password_title
+                                            else -> page.label
+                                        }
                                         Text(stringResource(title), style = MaterialTheme.typography.headlineMedium,
                                             fontWeight = FontWeight.Bold)
                                         if (page in listOf(Page.Home, Page.Networks, Page.Analysis)) {
                                             ScanControls(state, startScan, model::showExamples)
                                         }
                                         when (page) {
-                                            Page.Password -> Notice(R.string.password_title, R.string.password_body)
+                                            Page.Password -> PasswordLab(expanded)
                                             Page.Education -> Notice(R.string.education_title, R.string.education_body)
                                             Page.Settings -> {
                                                 Settings(state.demo, model::showExamples)

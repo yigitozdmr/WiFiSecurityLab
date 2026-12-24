@@ -14,7 +14,8 @@ class OverviewTest {
 
     @Test fun countsIncludeEverySampleOnce() {
         val overview = DemoCatalog().overview
-        assertEquals(mapOf(Protocol.WPA3 to 3, Protocol.WPA2 to 2, Protocol.OPEN to 1), overview.counts)
+        assertEquals(mapOf(Protocol.WPA3 to 3, Protocol.WPA2 to 2, Protocol.OPEN to 1,
+            Protocol.MIXED to 1, Protocol.UNKNOWN to 1), overview.counts)
         assertEquals(overview.networks.size, overview.counts.values.sum())
     }
 

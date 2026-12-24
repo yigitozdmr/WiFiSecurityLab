@@ -26,8 +26,6 @@
     <string name="all_networks">Tüm ağlar</string>
     <string name="review">Analizi incele</string>
     <string name="finding">Açık ağ sayısı: %1$d</string>
-    <string name="finding_body">Açık ağlarda Wi-Fi bağlantısı şifrelenmez. Kendi erişim noktanızda cihazlarınızın desteklediği WPA3 veya WPA2 seçeneğini kullanın.</string>
-    <string name="analysis_note">Bu değerlendirme yalnızca ilan edilen protokolü kullanır. Yönlendirici ayarları ve parola gücü değerlendirilmedi.</string>
     <string name="password_title">Parola laboratuvarı</string>
     <string name="password_body">Parola değerlendirmesi henüz kullanıma açılmadı. Bu ekran parola almaz.</string>
     <string name="education_title">Güvenlik eğitimi</string>

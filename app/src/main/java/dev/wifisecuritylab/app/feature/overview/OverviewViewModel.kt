@@ -18,8 +18,10 @@ class DemoCatalog @Inject constructor() {
             AccessPoint("Lab • Orion", Protocol.WPA2, 2437, -55),
             AccessPoint("Lab • Vega", Protocol.WPA3, 5220, -61),
             AccessPoint("Lab • Nova", Protocol.OPEN, 2462, -68),
-            AccessPoint("Lab • Mira", Protocol.WPA2, 2412, -73),
+            AccessPoint("Lab • Mira", Protocol.WPA2, 2412, -73, legacy = setOf(LegacyOption.TKIP)),
             AccessPoint("Lab • Lyra", Protocol.WPA3, 5240, -79),
+            AccessPoint("Lab • Lale", Protocol.MIXED, 2462, -80),
+            AccessPoint("Lab • Ay", Protocol.UNKNOWN, 5200, -83),
         )
     )
 }

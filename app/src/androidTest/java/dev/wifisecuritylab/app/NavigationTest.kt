@@ -14,6 +14,21 @@ import org.junit.Test
 class NavigationTest {
     @get:Rule val ui = createAndroidComposeRule<MainActivity>()
 
+    @Test fun riskFiltersExplainLegacyOptionsAndUnknownCoverage() {
+        ui.onNodeWithText("Örnekleri göster").performScrollTo().performClick()
+        ui.onNodeWithTag("nav-Analysis").performClick()
+        ui.onNodeWithText("7 / 8").performScrollTo().assertIsDisplayed()
+        ui.onNodeWithTag("risk-HIGH").performScrollTo().performClick()
+        ui.onNodeWithText("35 / 100").performScrollTo().assertIsDisplayed()
+        ui.onNodeWithText("Bulguyu incele").performScrollTo().performClick()
+        ui.onNodeWithText("TKIP desteği nedeniyle üst sınır 35.").performScrollTo().assertIsDisplayed()
+        ui.onNodeWithTag("risk-UNRATED").performScrollTo().performClick()
+        ui.onNodeWithText("35 / 100").assertDoesNotExist()
+        ui.onNodeWithText("Puanlanmadı").performScrollTo().assertIsDisplayed()
+        ui.onNodeWithText("Bulguyu incele").performScrollTo().performClick()
+        ui.onNodeWithText("Koruma türü güvenilir", substring = true).performScrollTo().assertIsDisplayed()
+    }
+
     @Test fun compactWindowUsesBottomBarAndSupportsFiltering() {
         ui.runOnUiThread {
             ui.activity.setContent { Box(Modifier.size(360.dp, 740.dp)) { LabApp() } }

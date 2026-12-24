@@ -32,13 +32,14 @@ internal val Protocol.title get() = when (this) {
     Protocol.ENTERPRISE -> R.string.enterprise
     Protocol.WEP -> R.string.wep
     Protocol.OWE -> R.string.owe
+    Protocol.OWE_TRANSITION -> R.string.owe_transition
 }
 
 private val Protocol.tint get() = when (this) {
     Protocol.WPA3 -> LabColors.primary
     Protocol.WPA2 -> LabColors.secondary
     Protocol.OPEN, Protocol.WEP, Protocol.WPA -> LabColors.tertiary
-    Protocol.OWE, Protocol.MIXED -> LabColors.primary.copy(alpha = 0.7f)
+    Protocol.OWE, Protocol.OWE_TRANSITION, Protocol.MIXED -> LabColors.primary.copy(alpha = 0.7f)
     Protocol.ENTERPRISE, Protocol.UNKNOWN -> LabColors.onSurfaceVariant
 }
 
@@ -150,16 +151,5 @@ private fun NetworkRow(network: AccessPoint, expandable: Boolean = false) {
         network.widthMHz?.let { Text(stringResource(R.string.width, it)) }
         network.bssid?.let { Text(stringResource(R.string.bssid, it)) }
         network.seenAtMs?.let { Text(stringResource(R.string.seen, formatTime(it))) }
-    }
-}
-
-@Composable
-fun Analysis(data: Overview) {
-    Distribution(data)
-    Panel {
-        val open = data.counts[Protocol.OPEN] ?: 0
-        Text(stringResource(R.string.finding, open), color = LabColors.tertiary)
-        if (open > 0) Text(stringResource(R.string.finding_body))
-        Text(stringResource(R.string.analysis_note), color = LabColors.onSurfaceVariant)
     }
 }

@@ -1,0 +1,29 @@
+<resources>
+    <string name="lab_scope">Kurgusal senaryolar • Gerçek ağ veya parola kullanılmaz.</string>
+    <string name="lab_progress">Çözülen senaryo  %1$d / %2$d</string>
+    <string name="lab_complete">Tüm senaryoları çözdün</string>
+    <string name="lab_reset">Baştan başla</string>
+    <string name="lab_next">Sonraki senaryo</string>
+    <string name="lab_hint">Bir önlem seç. Sonucu görmek için kararını değiştirebilirsin.</string>
+    <string name="lab_ok">Önerilen önlem</string>
+    <string name="lab_review">Risk sürüyor</string>
+    <string name="lab_other">Diğer seçeneğin sonucu</string>
+    <string name="limit_title">Kaba kuvvet</string>
+    <string name="limit_event">Bir okulun yönetim portalı art arda başarısız girişler bildiriyor. Kaba kuvvet saldırısında çok sayıda olasılık sistematik olarak denenir. Giriş hizmetini nasıl korursun?</string>
+    <string name="limit_a">Yalnızca bildirim gönder</string>
+    <string name="limit_b">Deneme sıklığını sınırla</string>
+    <string name="limit_a_result">Görevli uyarı alır. Portal aynı hızda yeni giriş istekleri kabul etmeye devam eder.</string>
+    <string name="limit_b_result">Portal tekrarlanan başarısızlıklarda bekleme uygular. Bu çevrimiçi denemeleri yavaşlatır. Bildirim ve çok faktörlü doğrulama ek koruma sağlar.</string>
+    <string name="common_title">Sözlük saldırısı</string>
+    <string name="common_event">Bir kulüp üyelik sistemi yenileniyor. Sözlük saldırıları yaygın kelimeleri ve tahmin edilebilir kalıpları hedefler. Üyelerin parola seçiminde hangi kuralı uygularsın?</string>
+    <string name="common_a">Yaygın parolaları reddet</string>
+    <string name="common_b">Sadece bir simge zorunlu tut</string>
+    <string name="common_a_result">Bilinen zayıf seçimler kayıt sırasında elenir. Üyelere her hesap için uzun ve benzersiz bir parola önerilir.</string>
+    <string name="common_b_result">Yaygın bir kelimeye simge eklemek kuralı karşılayabilir. Tahmin edilebilir seçimler hâlâ kabul edilir.</string>
+    <string name="mode_title">WPA2 ve WPA3</string>
+    <string name="mode_event">Bir atölyede yönlendirici ve tüm cihazlar WPA3 destekliyor. WPA2-Personal önceden paylaşılan anahtar (PSK), WPA3-Personal ise SAE ile kimlik doğrular. Hangi modu seçersin?</string>
+    <string name="mode_a">WPA2/WPA3 geçiş modu</string>
+    <string name="mode_b">Yalnızca WPA3-Personal</string>
+    <string name="mode_a_result">Eski cihazlar WPA2 ile bağlanabilir. Burada eski cihaz yok ve her bağlantının WPA3 kullanacağı garanti edilmez.</string>
+    <string name="mode_b_result">Bu senaryoda tüm cihazlar SAE kullanır. SAE çevrimdışı parola tahminine karşı korumayı güçlendirir. Benzersiz bir parola ve güncel yazılım yine önemlidir.</string>
+</resources>

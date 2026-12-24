@@ -26,6 +26,7 @@ import dev.wifisecuritylab.app.core.designsystem.*
 import dev.wifisecuritylab.app.feature.overview.*
 import dev.wifisecuritylab.app.feature.history.HistoryScreen
 import dev.wifisecuritylab.app.feature.password.PasswordLab
+import dev.wifisecuritylab.app.feature.education.EducationLab
 import dev.wifisecuritylab.app.domain.wifi.ScanStatus
 
 private enum class Page(@get:StringRes val label: Int, @get:DrawableRes val icon: Int) {
@@ -76,6 +77,7 @@ fun LabApp(model: OverviewViewModel = viewModel()) {
                                         val title = when (page) {
                                             Page.Home -> R.string.overview
                                             Page.Password -> R.string.password_title
+                                            Page.Education -> R.string.education_title
                                             else -> page.label
                                         }
                                         Text(stringResource(title), style = MaterialTheme.typography.headlineMedium,
@@ -85,7 +87,7 @@ fun LabApp(model: OverviewViewModel = viewModel()) {
                                         }
                                         when (page) {
                                             Page.Password -> PasswordLab(expanded)
-                                            Page.Education -> Notice(R.string.education_title, R.string.education_body)
+                                            Page.Education -> EducationLab(expanded)
                                             Page.Settings -> {
                                                 Settings(state.demo, model::showExamples)
                                                 OutlinedButton(onClick = { navigate(Page.History) }) {

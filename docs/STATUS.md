@@ -1,21 +1,19 @@
-# Durum · v0.4.0
+# Durum · v0.5.0
 
-M4 dashboard artık ilan edilen protokolleri, risk düzeylerini, sinyal dağılımını ve öncelikli önerileri gösteriyor. Üst çubuktaki saat simgesi ile Ayarlar ekranı aynı Tarama geçmişi görünümünü açıyor.
+M5 ile Parola sekmesi çevrimdışı çalışıyor. Kullanıcı örnek metinlerde uzunluk, farklı karakter sayısı ve tahmin edilebilir kalıpları inceleyebilir. Üretici 16, 20, 24 veya 32 karakter seçeneği sunar. Entropi ve süre modeli yalnızca üretilen değerlere uygulanır. Varsayımlar [karar kaydında](DECISIONS.md).
 
-## Yerel geçmiş
-
-- Room veritabanında tercih kapalı başlar. Açılınca son 30 başarılı cihaz taramasının yalnızca zamanı ve toplamları tutulur. SSID, BSSID, konum ve demo kayıtları saklanmaz.
-- Tek kayıt ve toplu silme onay gerektirir. Kapatma onayı tüm özetleri de siler. Geçmiş sınırı, sıralama ve silme ayrıntıları [karar kaydında](DECISIONS.md).
-- Şema app/schemas altında. APK çıktısı artifacts/WiFiSecurityLab-v0.4.0-debug.apk konumunda.
+Parola, Wi-Fi taraması ve geçmişten bağımsızdır. Ekran duraklatıldığında girdi ve geri alma geçmişi temizlenir. [Gizlilik notları](PRIVACY.md) klavye ve cihaz kaynaklı sınırları açıklar. M4 geçmişi varsayılan olarak kapalı kalır ve açıldığında son 30 başarılı taramanın yalnızca zamanını ve sayaçlarını saklar.
 
 ## Doğrulama
 
-- 19 JVM testi geçti. Sinyal eşikleri, özet sayaçları, boş tarama ve başarısız sonuçların dışlanması kapsanıyor.
-- Android 17 / API 37 Pixel 7 emülatöründe 1080 × 2400 px telefon ve 1280 × 800 dp geniş pencere düzenlerinde sekizer test geçti. NavigationTest, HistoryUiTest ve HistoryDatabaseTest çalıştırıldı. Room testi geçici veritabanında 31 sentetik özetle saklama sınırını, yeniden açmayı, silmeyi ve kayıt iznini sınadı.
-- Gerçek Wi-Fi taraması çalıştırılmadı. Samsung SM-X400 üzerinde son fiziksel doğrulama M2 sürümünde yapıldı. M4 için Samsung ve API 26 kontrolleri bekliyor.
+- 27 JVM testi geçti. Sekiz parola testi Unicode, sınır değerleri, örüntüler ve üretim modelini kapsıyor.
+- Android 17 / API 37 Pixel 7 emülatöründe telefon (1080 × 2400 px) ve geniş pencere (1280 × 800 dp) düzenlerinin her birinde 11 test geçti. PasswordLabTest maskeleme denetimini, pencere korumasını, sekme değişimini, duraklamayı ve ekranın yeniden oluşturulmasını sınadı. Geçmiş ve gezinme testleri de geçti.
+- Derleme ve lint tamamlandı. Lint 0 hata ve 16 sürüm güncelleme uyarısı bildirdi.
+- Debug APK dosyası `artifacts/WiFiSecurityLab-v0.5.0-debug.apk` konumunda. İmza doğrulandı. İnternet izni eklenmedi.
+- Gerçek Wi-Fi taraması çalıştırılmadı. Samsung tablette son fiziksel doğrulama M2 sürümünde yapıldı. API 26 testi bekliyor.
 
 ## Sırada
 
-M5 yerel parola değerlendirmesi. Parola metnini Room, loglar, kaydedilmiş ekran durumu ve raporların dışında tut. Samsung hazır olduğunda izin reddini, uygulama ayarlarından dönüşü ve gerçek tarama özetinin kaydedilmesini doğrula.
+Samsung hazır olduğunda ekran korumasını, klavyeyi ve arka plandan dönüşü örnek metinle kontrol et. İzin reddini, uygulama ayarlarından dönüşü ve gerçek tarama özetinin kaydedilmesini doğrula. M6 için gerçek ağlardan yalıtılmış savunma eğitimi ve sentetik senaryolar planlandı.
 
-GitHub main ve v0.3.0 M3 sonuna kadar güncel. M4 uzak gönderimi için ayrıca kullanıcı izni gerekiyor.
+GitHub main ve v0.4.0 etiketi M4 sonuna kadar güncel. M5 yerelde.

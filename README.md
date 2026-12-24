@@ -1,6 +1,6 @@
 # WiFi Security Lab
 
-Android için çevrimdışı Wi-Fi güvenliği eğitim ve değerlendirme uygulaması. Wi-Fi taramasını kullanıcı başlatır. Uygulama erişim noktalarını, sinyal gücünü, bant ve kanal dağılımını ve ilan edilen protokolleri gösterir. Parola ve eğitim bölümleri henüz veri almaz.
+Android için çevrimdışı Wi-Fi güvenliği eğitim ve değerlendirme uygulaması. Wi-Fi taramasını kullanıcı başlatır. Uygulama erişim noktalarını, sinyal gücünü, bant ve kanal dağılımını ve ilan edilen protokolleri gösterir. Parola laboratuvarı taramadan bağımsız çalışır.
 
 ## Çalıştırma
 
@@ -25,6 +25,12 @@ Analiz sekmesinde risk düzeyine göre filtreleyin ve **Bulguyu incele** ile gö
 Özet sayfasında risk, protokol ve sinyal dağılımlarını inceleyin. Sağ üstteki saat simgesinden veya Ayarlar → Tarama geçmişi üzerinden kayıt tercihini yönetin. Geçmiş ilk açılışta kapalıdır. Açıldığında son 30 başarılı cihaz taramasının zamanı ve toplu sayıları saklanır. Örnek modundaki veriler kaydedilmez.
 
 Tarama ekranında **Temizle** sonucun bellekteki ayrıntılarını kaldırır. Geçmiş ekranından tek kayıt veya tüm kayıtlar ayrıca silinebilir. Tümünü silmek kayıt tercihini değiştirmez. Geçmişi kapatmayı onaylamak tüm özetleri de siler.
+
+## Parola laboratuvarı
+
+**Parola** sekmesinde kurgusal bir örnek girin. Uzunluk ve farklı karakter sayısını, bulunan kalıpları ve önerileri inceleyin. Wi-Fi veya konum izni gerekmez. Gerçek hesap bilgilerinizi kullanmayın.
+
+16, 20, 24 veya 32 karakter seçip **Parola üret** düğmesine dokunun. Bu işlem mevcut girdiyi değiştirir. Sonucu **Göster** ile inceleyin. Üretim yöntemine dayanan teorik entropi ve varsayımsal süre yalnızca uygulamanın ürettiği değer için gösterilir. **Temizle** ile yeniden metin girebilirsiniz. Başka sekmeye geçmek veya uygulamadan ayrılmak parolayı temizler.
 
 ## Test sınırları
 

@@ -9,3 +9,9 @@ Geçmiş varsayılan olarak kapalıdır. Açıldıktan sonra en son 30 başarıl
 SSID, BSSID, konum, frekans, sinyal, tekil puan ve ham tarama çıktısı kaydedilmez. Kayıtlar sayı sınırına kadar süre sınırı olmadan kalır. Kullanıcı tek özeti veya tümünü onayla silebilir. Geçmişi kapatmayı onaylamak tüm özetleri siler. Konum iznini kaldırmak daha önce kaydedilen özetleri silmez.
 
 İzin reddi örnek verileri etkinleştirmez. Örnek modunda gerçek tarama yapılmaz. Cihaz testlerinden sonra test uygulamasının izinlerini doğrulayın.
+
+## Parola ekranı
+
+Parola ve üretilen değerler tarama verileriyle eşleştirilmez. Uygulama bu metinleri Room, kayıtlı ekran durumu, panoya kopyalama, rapor, ağ isteği veya uygulama günlüklerinde kullanmaz. Aynı anda tek metin alanı bulunur. Metin varsayılan olarak maskelenir. Göster seçeneği metni çevrenizdeki kişilere görünür kılar.
+
+Ekran duraklatıldığında veya kapandığında metin, görünürlük ve geri alma geçmişi temizlenir. Ekran açıkken Android ekran yakalama koruması istenir ve otomatik doldurma sınırlandırılır. Bu önlemler cihazın klavyesi, erişilebilirlik servisleri veya işletim sistemi üzerinde tam denetim sağlamaz. Yönetilen bellekte tüm geçici kopyaların fiziksel olarak silindiği garanti edilemez. Eğitim için örnek metin kullanın.

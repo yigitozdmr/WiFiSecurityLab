@@ -38,3 +38,10 @@ Protokol ayrımları için [Android WPA3 ve Enhanced Open](https://source.androi
 - Room 2.8.4 ve KSP kullanılır. Tercih ve özetler aynı veritabanında tutulur. Böylece geçmişin kapatılması ve mevcut kayıtların silinmesi tek işlemde yapılır. Cihaz saati değişse bile saklama sırası otomatik artan kayıt kimliğiyle korunur.
 - Tekil silme ve tüm kayıtları silme onay gerektirir. Tümünü silme kayıt tercihini açık bırakır. Geçmişi kapatma onayı tüm özetleri de kaldırır.
 - Sinyal sınıflandırması mevcut satır simgeleriyle aynı eşikleri kullanır. Güçlü değerler en az −50 dBm, iyi değerler −65 ile −51 dBm, orta değerler −75 ile −66 dBm arasındadır. Daha düşük değerler zayıf gösterilir. Bu sunum eşikleri güvenlik puanına etki etmez.
+
+## M5 parola değerlendirmesi
+
+- Uzunluk Unicode kod noktalarıyla ölçülür. Boşluklar kesilmez. Giriş maliyetini sınırlamak için en fazla 256 UTF-16 birimi alınır. 15 karakter hedefi, [NIST SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html) tek faktörlü parola rehberinden alınmıştır. Laboratuvar bir kimlik doğrulama servisi değildir ve yönlendirici uyumluluğunu denetlemez.
+- Boş alan değerlendirilmez. Sekizden kısa, yalnızca boşluk içeren, yaygın örneklerle eşleşen veya tekrarlı girdiler zayıf olarak işaretlenir. Diğer kısa girdiler, yıl benzeri sayılar ve sıralı diziler için iyileştirme önerilir. Bu kurallar yerel sezgiseldir. Karakter sınıfı zorunluluğu, uzaktan sızıntı sorgusu veya güvenlik garantisi yoktur.
+- [SecureRandom](https://developer.android.com/reference/java/security/SecureRandom) 64 benzersiz ASCII sembolünden seçim yapar. Rastgele seçilen her konum 6 bit verir. Varsayımsal süre saniyede bir farklı tahmin kabul eder. Tahmin modeli gerçek bir ağ, hedef, ekipman veya parola doğrulayıcısı kullanmaz. Manuel girdiler için entropi ya da süre çıkarılmaz.
+- [FLAG_SECURE](https://developer.android.com/security/fraud-prevention/activities) yalnızca laboratuvar açıkken uygulanır. Eski Android sürümlerinde koruma cihaza göre değişebilir.

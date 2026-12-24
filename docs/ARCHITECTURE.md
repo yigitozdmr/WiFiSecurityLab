@@ -25,3 +25,9 @@ Risk dağılımı M3 AnalysisReport sonuçlarını, sinyal grafiği ve satır si
 OverviewViewModel bir tarama tamamlandığında summaryOrNull ile kalıcı şemaya uygun toplu sayaçları üretir. ScanHistory arabirimi ham ağ nesnesi kabul etmez. LocalHistory, Room sorgularını Flow üzerinden arayüze iletir. HistoryDao yazma işleminde kayıt iznini yeniden okur ve kayıt sayısını aynı işlemde sınırlar. Kapatma ve silme de tek işlemde tamamlanır.
 
 Şema app/schemas altında sürümlenir. Sonraki şema değişikliğinde mevcut kayıtları koruyan geçiş ve yükseltme testi eklenmelidir.
+
+## M5 parola laboratuvarı
+
+domain/password modül bağımlılığı olmadan CharSequence girdisini inceler. PasswordAssessment yalnızca uzunluk, farklı karakter sayısı ve bulgu türlerini taşır. PasswordGenerator tekdüze seçim yapar. GenerationEstimate yalnızca desteklenen üretici uzunluklarını kabul eder.
+
+feature/password içindeki PasswordSession, Compose remember ile ekrana bağlı yaşar. TextFieldState kalıcı durum yardımcısı olmadan kurulur. BasicSecureTextField manuel giriş veya salt okunur üretilmiş değer gösterir. LifecycleResumeEffect duraklama ve ayrılma sırasında oturumu temizler. DisposableEffect pencerenin önceki koruma ayarlarını geri yükler. Bu akışta ViewModel, tarama geçmişi ve veri deposu kullanılmaz.

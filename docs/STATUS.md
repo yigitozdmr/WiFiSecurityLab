@@ -10,7 +10,9 @@ Parola, Wi-Fi taraması ve geçmişten bağımsızdır. Ekran duraklatıldığı
 - Android 17 / API 37 Pixel 7 emülatöründe telefon (1080 × 2400 px) ve geniş pencere (1280 × 800 dp) düzenlerinin her birinde 11 test geçti. PasswordLabTest maskeleme denetimini, pencere korumasını, sekme değişimini, duraklamayı ve ekranın yeniden oluşturulmasını sınadı. Geçmiş ve gezinme testleri de geçti.
 - Derleme ve lint tamamlandı. Lint 0 hata ve 16 sürüm güncelleme uyarısı bildirdi.
 - Debug APK dosyası `artifacts/WiFiSecurityLab-v0.5.0-debug.apk` konumunda. İmza doğrulandı. İnternet izni eklenmedi.
-- Gerçek Wi-Fi taraması çalıştırılmadı. Samsung tablette son fiziksel doğrulama M2 sürümünde yapıldı. API 26 testi bekliyor.
+- Android 8.0 / API 26 x86_64 emülatöründe telefon (1080 × 1920 px, 420 dpi) ve geniş pencere (1280 × 800 dp) düzenlerinde PasswordLabTest, HistoryDatabaseTest, HistoryUiTest ve NavigationTest doğrudan AndroidJUnitRunner ile tekrar çalıştırıldı. Her düzende 11 test geçti.
+- İlk geniş ekran Gradle koşusunda çözünürlük değişirken Android Launcher3 çöktü. Sistem iletişim kutusu açıkken geçmiş silme testi ekranın kapanmasını beklerken zaman aşımına uğradı. İletişim kutusu kapatıldıktan sonraki tekrarda bu test de geçti. Uygulama kodu değişmedi.
+- Gerçek Wi-Fi taraması çalıştırılmadı. Gradle XML raporunda DeviceScanTest için görülen önkoşul istisnası, fiziksel taramanın etkinleştirilmemesinden kaynaklandı. Bu test başarı sayısına dahil edilmedi. Samsung tablette son fiziksel doğrulama M2 sürümünde yapıldı.
 
 ## Sırada
 

@@ -1,17 +1,21 @@
-# Durum · v0.3.0
+# Durum · v0.4.0
 
-M3 analiz motoru her erişim noktasının ilan ettiği korumayı değerlendirir. Analiz ekranı puan kapsamını, risk filtrelerini ve bulgu bazında gözlem, değerlendirme ve önerileri gösterir. Kurumsal ağlar, açık / OWE geçişi ve belirsiz profiller sayısal puana dahil edilmez. Ayrıntılar [karar kaydında](DECISIONS.md#protokol-puanı).
+M4 dashboard artık ilan edilen protokolleri, risk düzeylerini, sinyal dağılımını ve öncelikli önerileri gösteriyor. Üst çubuktaki saat simgesi ile Ayarlar ekranı aynı Tarama geçmişi görünümünü açıyor.
+
+## Yerel geçmiş
+
+- Room veritabanında tercih kapalı başlar. Açılınca son 30 başarılı cihaz taramasının yalnızca zamanı ve toplamları tutulur. SSID, BSSID, konum ve demo kayıtları saklanmaz.
+- Tek kayıt ve toplu silme onay gerektirir. Kapatma onayı tüm özetleri de siler. Geçmiş sınırı, sıralama ve silme ayrıntıları [karar kaydında](DECISIONS.md).
+- Şema app/schemas altında. APK çıktısı artifacts/WiFiSecurityLab-v0.4.0-debug.apk konumunda.
 
 ## Doğrulama
 
-- Gradle 9.6.0 ve JDK 25 ile API 37 debug APK üretildi. APK v2 imzası doğrulandı. Çıktı artifacts/WiFiSecurityLab-v0.3.0-debug.apk yolundadır.
-- On altı JVM testi geçti. Çevrimdışı Lint kontrolünde sıfır hata ve beş sürüm uyarısı vardı.
-- Android 17 emülatöründe telefon ve 1280 × 800 dp geniş pencere düzenlerinde NavigationTest sınıfındaki beş senaryo geçti. Örnek verilerle TKIP sınırı ve puanlanmayan ağ ayrıntıları kontrol edildi.
-- Standart connectedDebugAndroidTest çalıştırmasında fiziksel tarama için gereken liveScan seçeneği kapalıydı. İlk XML raporu bu testi AssumptionViolatedException olarak kaydetti. Cihaz taraması M3 için doğrulanmadı. Sadece arayüz testleri için Gradle görevine -Pandroid.testInstrumentationRunnerArguments.class=dev.wifisecuritylab.app.NavigationTest eklenebilir.
-- Samsung SM-X400 üzerinde gerçek tarama en son M2 sürümünde doğrulandı. M3 fiziksel tablet, izin reddi, kota ve API 26 kontrolleri bekliyor.
+- 19 JVM testi geçti. Sinyal eşikleri, özet sayaçları, boş tarama ve başarısız sonuçların dışlanması kapsanıyor.
+- Android 17 / API 37 Pixel 7 emülatöründe 1080 × 2400 px telefon ve 1280 × 800 dp geniş pencere düzenlerinde sekizer test geçti. NavigationTest, HistoryUiTest ve HistoryDatabaseTest çalıştırıldı. Room testi geçici veritabanında 31 sentetik özetle saklama sınırını, yeniden açmayı, silmeyi ve kayıt iznini sınadı.
+- Gerçek Wi-Fi taraması çalıştırılmadı. Samsung SM-X400 üzerinde son fiziksel doğrulama M2 sürümünde yapıldı. M4 için Samsung ve API 26 kontrolleri bekliyor.
 
 ## Sırada
 
-M4 için gerçek dashboard ve isteğe bağlı geçmiş tasarlanacak. Geçmiş varsayılan olarak kapalı tutulmalı. Saklama, maskeleme ve silme davranışlarını kalıcı depolama öncesinde netleştir. Parola ve eğitim ekranları henüz veri almıyor.
+M5 yerel parola değerlendirmesi. Parola metnini Room, loglar, kaydedilmiş ekran durumu ve raporların dışında tut. Samsung hazır olduğunda izin reddini, uygulama ayarlarından dönüşü ve gerçek tarama özetinin kaydedilmesini doğrula.
 
-GitHub origin bağlantısı kurulu. Uzak gönderim için kullanıcı izni gerekiyor.
+GitHub main ve v0.3.0 M3 sonuna kadar güncel. M4 uzak gönderimi için ayrıca kullanıcı izni gerekiyor.

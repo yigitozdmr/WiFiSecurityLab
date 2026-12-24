@@ -1,7 +1,7 @@
 <resources>
     <string name="history">Tarama geçmişi</string>
     <string name="save_history">Özetleri bu cihazda sakla</string>
-    <string name="retention">Yalnızca sonraki başarılı cihaz taramalarının zamanı ve toplamları saklanır. Sınır %1$d kayıttır. Ağ adı, BSSID, konum ve örnek veriler kaydedilmez.</string>
+    <string name="retention">Yalnızca sonraki başarılı cihaz taramalarının zamanı ve toplamları saklanır. Kayıt sınırı %1$d. Ağ adı, BSSID, konum ve örnek veriler kaydedilmez.</string>
     <string name="history_off">Geçmiş kapalı</string>
     <string name="history_empty">Henüz kayıt yok. İlk başarılı cihaz taramasından sonra özet burada görünecek.</string>
     <string name="history_failed">Geçmiş işlemi tamamlanamadı. Depolama alanını kontrol edip tekrar deneyin.</string>

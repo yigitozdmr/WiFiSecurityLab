@@ -30,3 +30,11 @@ WPA ya da TKIP seçeneği de ilan edildiğinde puan en fazla 35 olur. İkisi bir
 0–24 kritik, 25–49 yüksek, 50–74 orta, 75–89 iyileştirilebilir, 90–100 düşük risk olarak gösterilir. Komşu ağlardan tek bir genel güvenlik puanı hesaplanmaz.
 
 Protokol ayrımları için [Android WPA3 ve Enhanced Open](https://source.android.com/docs/core/connect/wifi-wpa3-owe), [RFC 8110](https://www.rfc-editor.org/info/rfc8110/) ve [Apple yönlendirici önerileri](https://support.apple.com/en-us/102766) kullanıldı. Bu kaynaklar sayısal eşikleri tanımlamaz.
+
+## M4 geçmiş ve dashboard
+
+- Kullanıcı tercihine göre geçmiş varsayılan olarak kapalıdır. Etkinleştirildikten sonra son 30 başarılı cihaz taraması tutulur. Boş ama başarılı tarama sıfır olarak kaydedilir. Eski sonuç, başarısız istek ve demo kayıt oluşturmaz.
+- Zaman ve toplu sayaçlar yeterlidir. Ham ağ kimlikleri ve maskelenmiş kopyaları dahil hiçbir ağ tanımlayıcısı saklanmaz. Açık ağ sayısı kritik veya yüksek risk toplamıyla kesişebilir. Bu değerler toplanmamalıdır.
+- Room 2.8.4 ve KSP kullanılır. Tercih ve özetler aynı veritabanında tutulur. Böylece geçmişin kapatılması ve mevcut kayıtların silinmesi tek işlemde yapılır. Cihaz saati değişse bile saklama sırası otomatik artan kayıt kimliğiyle korunur.
+- Tekil silme ve tüm kayıtları silme onay gerektirir. Tümünü silme kayıt tercihini açık bırakır. Geçmişi kapatma onayı tüm özetleri de kaldırır.
+- Sinyal sınıflandırması mevcut satır simgeleriyle aynı eşikleri kullanır. Güçlü değerler en az −50 dBm, iyi değerler −65 ile −51 dBm, orta değerler −75 ile −66 dBm arasındadır. Daha düşük değerler zayıf gösterilir. Bu sunum eşikleri güvenlik puanına etki etmez.

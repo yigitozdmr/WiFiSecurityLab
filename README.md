@@ -22,6 +22,10 @@ Son komut bağlı ve yetkilendirilmiş bir Android cihaz veya emülatör gerekti
 
 Analiz sekmesinde risk düzeyine göre filtreleyin ve **Bulguyu incele** ile gözlem, puan gerekçesi ve öneriyi açın. Örneklerde Lab • Mira eski bir şifreleme seçeneğinin etkisini gösterir. Lab • Ay için protokol belirsizdir. [Puanlama kuralları](docs/DECISIONS.md#protokol-puanı) yalnızca ilan edilen kablosuz korumayı kapsar.
 
+Özet sayfasında risk, protokol ve sinyal dağılımlarını inceleyin. Sağ üstteki saat simgesinden veya Ayarlar → Tarama geçmişi üzerinden kayıt tercihini yönetin. Geçmiş ilk açılışta kapalıdır. Açıldığında son 30 başarılı cihaz taramasının zamanı ve toplu sayıları saklanır. Örnek modundaki veriler kaydedilmez.
+
+Tarama ekranında **Temizle** sonucun bellekteki ayrıntılarını kaldırır. Geçmiş ekranından tek kayıt veya tüm kayıtlar ayrıca silinebilir. Tümünü silmek kayıt tercihini değiştirmez. Geçmişi kapatmayı onaylamak tüm özetleri de siler.
+
 ## Test sınırları
 
 Standart cihaz testleri gerçek taramayı atlar. Fiziksel tarama testi yalnızca yetkilendirilmiş, test sonrası kaldırılabilir bir kurulumda `-Pandroid.testInstrumentationRunnerArguments.liveScan=true` ile etkinleştirilir. Bu test konum izni verir. Testin ardından izinlerin kaldırıldığını doğrulayın. Gerçek ağ kayıtlarını paylaşmayın.

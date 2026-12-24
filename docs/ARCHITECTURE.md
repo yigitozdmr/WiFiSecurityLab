@@ -17,3 +17,11 @@ Kanal gruplaması bant ve birincil kanal numarasını kullanır. Android 13+ gü
 WifiScanner, Android verilerini Protocol ve LegacyOption değerlerine dönüştürür. Aynı SSID ile görünen kayıtlar ayrı kalır. domain/analysis içindeki assess fonksiyonu Android bağımlılığı olmadan bu iki alanı değerlendirir. AnalysisReport mevcut Overview içindeki her kaydı sonucuyla eşleştirir ve puanlanabilen kayıtları sayar. Puanlanamayanlar ayrı filtrede görünür.
 
 Compose ekranı raporu mevcut veri kümesi için bellekte tutar. Yeni sonuçlar geldiğinde filtre ve açık ayrıntılar sıfırlanır. Sonuçlar yenilenemezse tarama ekranının önceki veri uyarısı ve zaman damgası geçerlidir. Analiz yeni bir tarama başlatmaz ve kayıt oluşturmaz.
+
+## M4 dashboard ve geçmiş
+
+Risk dağılımı M3 AnalysisReport sonuçlarını, sinyal grafiği ve satır simgeleri aynı Signal eşiklerini kullanır. Özet ekranı yalnızca mevcut taramayı gösterir. Geçmiş görünümü ayrı bir navigasyon hedefidir.
+
+OverviewViewModel bir tarama tamamlandığında summaryOrNull ile kalıcı şemaya uygun toplu sayaçları üretir. ScanHistory arabirimi ham ağ nesnesi kabul etmez. LocalHistory, Room sorgularını Flow üzerinden arayüze iletir. HistoryDao yazma işleminde kayıt iznini yeniden okur ve kayıt sayısını aynı işlemde sınırlar. Kapatma ve silme de tek işlemde tamamlanır.
+
+Şema app/schemas altında sürümlenir. Sonraki şema değişikliğinde mevcut kayıtları koruyan geçiş ve yükseltme testi eklenmelidir.

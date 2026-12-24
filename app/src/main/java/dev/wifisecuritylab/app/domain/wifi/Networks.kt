@@ -1,6 +1,14 @@
 package dev.wifisecuritylab.app.domain.wifi
 
-enum class Protocol { WPA3, WPA2, MIXED, WPA, WEP, OWE, ENTERPRISE, OPEN, UNKNOWN }
+enum class Protocol { WPA3, WPA2, MIXED, WPA, WEP, OWE, OWE_TRANSITION, ENTERPRISE, OPEN, UNKNOWN }
+
+enum class LegacyOption { WPA, TKIP }
+
+fun legacyOptions(capabilities: String): Set<LegacyOption> = buildSet {
+    val caps = capabilities.uppercase()
+    if ("[WPA-" in caps) add(LegacyOption.WPA)
+    if ("TKIP" in caps) add(LegacyOption.TKIP)
+}
 
 enum class Band { LOW, FIVE, SIX, OTHER }
 
@@ -12,6 +20,7 @@ data class AccessPoint(
     val bssid: String? = null,
     val seenAtMs: Long? = null,
     val widthMHz: Int? = null,
+    val legacy: Set<LegacyOption> = emptySet(),
 ) {
     val band = when (frequency) {
         in 2400..2500 -> Band.LOW
@@ -34,19 +43,21 @@ fun channelOf(mhz: Int): Int? = when {
 }
 
 fun classify(capabilities: String, sae: Boolean = false, psk: Boolean = false,
-             owe: Boolean = false, enterprise: Boolean = false, open: Boolean = false): Protocol {
+             owe: Boolean = false, enterprise: Boolean = false, open: Boolean = false,
+             wep: Boolean = false): Protocol {
     val caps = capabilities.uppercase()
     val modern = sae || "SAE" in caps
     return when {
         "WAPI" in caps || "DPP" in caps -> Protocol.UNKNOWN
+        "OWE_TRANSITION" in caps || (owe && open) -> Protocol.OWE_TRANSITION
+        wep || "WEP" in caps -> Protocol.WEP
+        enterprise || "EAP" in caps -> Protocol.ENTERPRISE
         modern && (psk || "PSK" in caps) -> Protocol.MIXED
         modern -> Protocol.WPA3
         owe || "OWE" in caps -> Protocol.OWE
-        enterprise || "EAP" in caps -> Protocol.ENTERPRISE
-        "WEP" in caps -> Protocol.WEP
-        "WPA2" in caps || ("RSN" in caps && ("PSK" in caps || psk)) -> Protocol.WPA2
+        ("WPA2" in caps || "RSN" in caps) && ("PSK" in caps || psk) -> Protocol.WPA2
         "WPA-" in caps -> Protocol.WPA
-        psk || "RSN" in caps || "PSK" in caps -> Protocol.UNKNOWN
+        psk || "RSN" in caps || "PSK" in caps || "WPA" in caps -> Protocol.UNKNOWN
         open || caps == "[ESS]" || caps == "[WPS][ESS]" -> Protocol.OPEN
         else -> Protocol.UNKNOWN
     }

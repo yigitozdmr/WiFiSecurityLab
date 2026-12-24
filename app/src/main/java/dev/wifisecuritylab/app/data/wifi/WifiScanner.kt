@@ -99,7 +99,8 @@ private fun ScanResult.protocol(): Protocol {
         enterprise = types.any { it == WifiInfo.SECURITY_TYPE_EAP ||
             it == WifiInfo.SECURITY_TYPE_EAP_WPA3_ENTERPRISE ||
             it == WifiInfo.SECURITY_TYPE_EAP_WPA3_ENTERPRISE_192_BIT },
-        open = types == setOf(WifiInfo.SECURITY_TYPE_OPEN))
+        open = WifiInfo.SECURITY_TYPE_OPEN in types,
+        wep = WifiInfo.SECURITY_TYPE_WEP in types)
 }
 
 @Suppress("DEPRECATION")
@@ -114,5 +115,6 @@ private fun ScanResult.toPoint(bootEpoch: Long): AccessPoint {
     }
     val unknown = if (Build.VERSION.SDK_INT >= 30) WifiManager.UNKNOWN_SSID else "<unknown ssid>"
     return AccessPoint(SSID.orEmpty().takeUnless { it == unknown }.orEmpty(),
-        protocol(), frequency, level, BSSID, bootEpoch + timestamp / 1000, width)
+        protocol(), frequency, level, BSSID, bootEpoch + timestamp / 1000, width,
+        legacyOptions(capabilities.orEmpty()))
 }

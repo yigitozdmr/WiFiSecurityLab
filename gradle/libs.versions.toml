@@ -4,6 +4,7 @@ kotlin = "2.2.10"
 lifecycle = "2.9.4"
 compose = "1.12.0"
 hilt = "2.59.2"
+room = "2.8.4"
 
 [plugins]
 android = { id = "com.android.application", version.ref = "agp" }
@@ -12,6 +13,8 @@ ksp = { id = "com.google.devtools.ksp", version = "2.3.6" }
 hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
 
 [libraries]
+room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
+room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
 activity = { module = "androidx.activity:activity-compose", version = "1.12.4" }
 material = { module = "androidx.compose.material3:material3", version = "1.4.0" }
 foundation = { module = "androidx.compose.foundation:foundation", version.ref = "compose" }

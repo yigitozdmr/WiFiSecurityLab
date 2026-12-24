@@ -45,3 +45,10 @@ Protokol ayrımları için [Android WPA3 ve Enhanced Open](https://source.androi
 - Boş alan değerlendirilmez. Sekizden kısa, yalnızca boşluk içeren, yaygın örneklerle eşleşen veya tekrarlı girdiler zayıf olarak işaretlenir. Diğer kısa girdiler, yıl benzeri sayılar ve sıralı diziler için iyileştirme önerilir. Bu kurallar yerel sezgiseldir. Karakter sınıfı zorunluluğu, uzaktan sızıntı sorgusu veya güvenlik garantisi yoktur.
 - [SecureRandom](https://developer.android.com/reference/java/security/SecureRandom) 64 benzersiz ASCII sembolünden seçim yapar. Rastgele seçilen her konum 6 bit verir. Varsayımsal süre saniyede bir farklı tahmin kabul eder. Tahmin modeli gerçek bir ağ, hedef, ekipman veya parola doğrulayıcısı kullanmaz. Manuel girdiler için entropi ya da süre çıkarılmaz.
 - [FLAG_SECURE](https://developer.android.com/security/fraud-prevention/activities) yalnızca laboratuvar açıkken uygulanır. Eski Android sürümlerinde koruma cihaza göre değişebilir.
+
+## M6 savunma eğitimi
+
+- Üç kurgusal olayda kullanıcı iki önlemin etkisini karşılaştırır. Sonuçlar önceden yazılmıştır. Uygulama parola adayı üretmez veya sınamaz, ağlara bağlanmaz, tarama bulgularını ve parola ekranını girdi olarak kullanmaz.
+- Bir senaryonun son seçimi önerilen önlemse ilerlemeye bir eklenir. Seçimi değiştirmek sonucu günceller. Sayaç gerçek ağ riskini ölçmez. WPA3 tercihi, tüm cihazların desteklediği örneğe özgüdür.
+- Yalnızca senaryo ve seçenek kimlikleri ekranın kayıtlı durumunda korunur. Sekmeden ayrılınca eğitim oturumu sona erer. Room şeması ve uygulama izinleri değişmedi.
+- Kaynaklar [NIST SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html) ve [Android WPA3 belgeleri](https://source.android.com/docs/core/connect/wifi-wpa3-owe).

@@ -32,6 +32,21 @@ Tarama ekranında **Temizle** sonucun bellekteki ayrıntılarını kaldırır. G
 
 16, 20, 24 veya 32 karakter seçip **Parola üret** düğmesine dokunun. Bu işlem mevcut girdiyi değiştirir. Sonucu **Göster** ile inceleyin. Üretim yöntemine dayanan teorik entropi ve varsayımsal süre yalnızca uygulamanın ürettiği değer için gösterilir. **Temizle** ile yeniden metin girebilirsiniz. Başka sekmeye geçmek veya uygulamadan ayrılmak parolayı temizler.
 
+## Android Studio ile deneme
+
+1. **File → Open** ile `settings.gradle.kts` dosyasını içeren proje klasörünü açın. Gradle eşitlemesini bekleyin.
+2. **Tools → Device Manager** içinden bir sanal cihaz başlatın. Üst araç çubuğunda **app** yapılandırmasını ve cihazı seçip **Run ▶** düğmesine basın.
+3. **Örnekleri göster** ile tarama izni vermeden Özet, Ağlar ve Analiz ekranlarını deneyin. **Eğitim** ekranına örnek modunu açmadan da girebilirsiniz.
+4. Otomatik test için proje görünümünde `app/src/androidTest/java/dev/wifisecuritylab/app/EducationLabTest.kt` dosyasını açın. Sınıf yanındaki yeşil üçgenden **Run** seçin. İki testin de geçtiğini kontrol edin. `app/src/test` altındaki birim testleri için emülatör gerekmez.
+
+[Emülatörü çalıştırma](https://developer.android.com/studio/run/emulator) · [Android Studio test kılavuzu](https://developer.android.com/studio/test/test-in-android-studio)
+
+## Güvenlik eğitimi
+
+**Eğitim** sekmesinde kurgusal bir olay seçin. Kaba kuvvet senaryosunda önce **Yalnızca bildirim gönder** seçeneğine, ardından **Deneme sıklığını sınırla** seçeneğine dokunun. İki sonucun nasıl değiştiğini karşılaştırın. **Sonraki senaryo** henüz çözülmeyen bir olaya geçer. Sözlük saldırısı ve WPA2/WPA3 senaryolarını da çözün. **Baştan başla** bütün seçimleri temizler.
+
+Senaryolar parola girişi, tarama veya ağ bağlantısı gerektirmez. İlerleme eğitim ekranına aittir ve sekmeden çıkıldığında sıfırlanır.
+
 ## Test sınırları
 
 Standart cihaz testleri gerçek taramayı atlar. Fiziksel tarama testi yalnızca yetkilendirilmiş, test sonrası kaldırılabilir bir kurulumda `-Pandroid.testInstrumentationRunnerArguments.liveScan=true` ile etkinleştirilir. Bu test konum izni verir. Testin ardından izinlerin kaldırıldığını doğrulayın. Gerçek ağ kayıtlarını paylaşmayın.

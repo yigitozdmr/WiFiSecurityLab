@@ -12,6 +12,10 @@ fun legacyOptions(capabilities: String): Set<LegacyOption> = buildSet {
 
 enum class Band { LOW, FIVE, SIX, OTHER }
 
+enum class Signal(val bars: Int) {
+    STRONG(4), GOOD(3), FAIR(2), WEAK(1)
+}
+
 data class AccessPoint(
     val name: String,
     val protocol: Protocol,
@@ -29,6 +33,12 @@ data class AccessPoint(
         else -> Band.OTHER
     }
     val channel = channelOf(frequency)
+    val signal = when {
+        dbm >= -50 -> Signal.STRONG
+        dbm >= -65 -> Signal.GOOD
+        dbm >= -75 -> Signal.FAIR
+        else -> Signal.WEAK
+    }
 }
 
 fun channelOf(mhz: Int): Int? = when {
@@ -65,6 +75,7 @@ fun classify(capabilities: String, sae: Boolean = false, psk: Boolean = false,
 
 data class Overview(val networks: List<AccessPoint> = emptyList()) {
     val counts = networks.groupingBy { it.protocol }.eachCount()
+    val signals = networks.groupingBy { it.signal }.eachCount()
     val strongest = networks.maxByOrNull { it.dbm }
     val channels = networks.filter { it.channel != null }
         .groupingBy { it.band to it.channel!! }.eachCount()

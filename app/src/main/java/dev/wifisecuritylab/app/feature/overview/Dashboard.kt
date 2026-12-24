@@ -47,11 +47,19 @@ private val Protocol.tint get() = when (this) {
 fun Dashboard(data: Overview, expanded: Boolean, onNetworks: () -> Unit, onAnalysis: () -> Unit) {
     if (expanded) {
         Row(Modifier.testTag("twoColumns"), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-            Column(Modifier.weight(1f)) { Distribution(data, onAnalysis) }
-            Column(Modifier.weight(1f)) { NetworkList(data.networks, onNetworks) }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                RiskSummary(data)
+                Distribution(data, onAnalysis)
+            }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                SignalSummary(data)
+                NetworkList(data.networks.take(5), onNetworks)
+            }
         }
     } else {
+        RiskSummary(data)
         Distribution(data, onAnalysis)
+        SignalSummary(data)
         NetworkList(data.networks.take(3), onNetworks)
     }
 }
@@ -124,12 +132,7 @@ private fun NetworkRow(network: AccessPoint, expandable: Boolean = false) {
     val action = if (expandable) Modifier.clickable { expanded = !expanded } else Modifier
     Row(action.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Canvas(Modifier.size(26.dp)) {
-            val count = when {
-                network.dbm >= -50 -> 4
-                network.dbm >= -65 -> 3
-                network.dbm >= -75 -> 2
-                else -> 1
-            }
+            val count = network.signal.bars
             repeat(4) { i ->
                 val x = (i + 0.5f) * size.width / 4
                 drawLine(if (i < count) network.protocol.tint else LabColors.surfaceVariant,

@@ -16,7 +16,7 @@ import dev.wifisecuritylab.app.core.designsystem.Panel
 import dev.wifisecuritylab.app.domain.analysis.*
 import dev.wifisecuritylab.app.domain.wifi.*
 
-private val Risk.label get() = when (this) {
+internal val Risk.label get() = when (this) {
     Risk.CRITICAL -> R.string.risk_critical
     Risk.HIGH -> R.string.risk_high
     Risk.MODERATE -> R.string.risk_moderate
@@ -25,7 +25,7 @@ private val Risk.label get() = when (this) {
     Risk.UNRATED -> R.string.risk_unrated
 }
 
-private val Risk.color get() = when (this) {
+internal val Risk.color get() = when (this) {
     Risk.CRITICAL -> LabColors.error
     Risk.HIGH, Risk.MODERATE -> LabColors.tertiary
     Risk.IMPROVABLE -> LabColors.secondary

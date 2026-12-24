@@ -4,9 +4,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.wifisecuritylab.app.data.wifi.Scanner
+import dev.wifisecuritylab.app.domain.history.*
 import dev.wifisecuritylab.app.domain.wifi.*
 import javax.inject.Inject
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
@@ -30,7 +33,29 @@ class DemoCatalog @Inject constructor() {
 class OverviewViewModel @Inject constructor(
     private val samples: DemoCatalog,
     private val scanner: Scanner,
+    private val store: ScanHistory,
 ) : ViewModel() {
+    private val _historyError = MutableStateFlow(false)
+    val historyError = _historyError.asStateFlow()
+    val history = store.history.catch { _historyError.value = true }
+
+    private fun updateHistory(action: suspend () -> Unit) {
+        viewModelScope.launch {
+            try {
+                action()
+                _historyError.value = false
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                _historyError.value = true
+            }
+        }
+    }
+
+    fun setHistory(enabled: Boolean) = updateHistory { store.setEnabled(enabled) }
+    fun deleteScan(id: Long) = updateHistory { store.delete(id) }
+    fun clearHistory() = updateHistory { store.clear() }
+
     private val _state = MutableStateFlow(ScanState())
     val state = _state.asStateFlow()
     private var scanJob: Job? = null
@@ -44,7 +69,11 @@ class OverviewViewModel @Inject constructor(
         val previous = state.value
         if (previous.demo || previous.status == ScanStatus.SCANNING) return
         _state.value = previous.copy(status = ScanStatus.SCANNING, retryAtElapsedMs = null)
-        scanJob = viewModelScope.launch { _state.value = scanner.scan(previous) }
+        scanJob = viewModelScope.launch {
+            val result = scanner.scan(previous)
+            _state.value = result
+            result.summaryOrNull()?.let { summary -> updateHistory { store.record(summary) } }
+        }
     }
 
     fun permissionLost() {

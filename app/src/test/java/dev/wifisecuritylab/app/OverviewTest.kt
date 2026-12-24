@@ -3,6 +3,8 @@ package dev.wifisecuritylab.app
 import dev.wifisecuritylab.app.feature.overview.*
 import dev.wifisecuritylab.app.domain.wifi.*
 import dev.wifisecuritylab.app.data.wifi.Scanner
+import dev.wifisecuritylab.app.domain.history.*
+import kotlinx.coroutines.flow.flowOf
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -29,6 +31,12 @@ class OverviewTest {
         val catalog = DemoCatalog()
         val model = OverviewViewModel(catalog, object : Scanner {
             override suspend fun scan(previous: ScanState) = error("No scan expected")
+        }, object : ScanHistory {
+            override val history = flowOf(History())
+            override suspend fun record(summary: ScanSummary) = error("Demo cannot be saved")
+            override suspend fun setEnabled(enabled: Boolean) = Unit
+            override suspend fun clear() = Unit
+            override suspend fun delete(id: Long) = Unit
         })
         model.showExamples(true)
         model.showExamples(false)

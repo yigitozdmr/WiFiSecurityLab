@@ -24,6 +24,8 @@ import androidx.navigation.compose.*
 import dev.wifisecuritylab.app.R
 import dev.wifisecuritylab.app.core.designsystem.*
 import dev.wifisecuritylab.app.feature.overview.*
+import dev.wifisecuritylab.app.feature.history.HistoryScreen
+import dev.wifisecuritylab.app.domain.wifi.ScanStatus
 
 private enum class Page(@get:StringRes val label: Int, @get:DrawableRes val icon: Int) {
     Home(R.string.home, R.drawable.ic_home),
@@ -31,12 +33,17 @@ private enum class Page(@get:StringRes val label: Int, @get:DrawableRes val icon
     Analysis(R.string.analysis, R.drawable.ic_shield),
     Password(R.string.password, R.drawable.ic_key),
     Education(R.string.education, R.drawable.ic_book),
+    History(R.string.history, R.drawable.ic_history),
     Settings(R.string.settings, R.drawable.ic_settings)
 }
+
+private val primaryPages = Page.entries.filterNot { it == Page.History || it == Page.Settings }
 
 @Composable
 fun LabApp(model: OverviewViewModel = viewModel()) {
     val state by model.state.collectAsStateWithLifecycle()
+    val history by model.history.collectAsStateWithLifecycle(initialValue = null)
+    val historyError by model.historyError.collectAsStateWithLifecycle()
     val overview = state.overview
     val startScan = rememberScanAction(model)
     MaterialTheme(colorScheme = LabColors) {
@@ -56,7 +63,7 @@ fun LabApp(model: OverviewViewModel = viewModel()) {
                 Row {
                     if (rail) SideBar(current, navigate)
                     Column(Modifier.weight(1f)) {
-                        Header(state.demo) { navigate(Page.Settings) }
+                        Header(state.demo, { navigate(Page.History) }, { navigate(Page.Settings) })
                         NavHost(nav, Page.Home.name, Modifier.weight(1f)) {
                             Page.entries.forEach { page ->
                                 composable(page.name) {
@@ -74,7 +81,15 @@ fun LabApp(model: OverviewViewModel = viewModel()) {
                                         when (page) {
                                             Page.Password -> Notice(R.string.password_title, R.string.password_body)
                                             Page.Education -> Notice(R.string.education_title, R.string.education_body)
-                                            Page.Settings -> Settings(state.demo, model::showExamples)
+                                            Page.Settings -> {
+                                                Settings(state.demo, model::showExamples)
+                                                OutlinedButton(onClick = { navigate(Page.History) }) {
+                                                    Text(stringResource(R.string.history))
+                                                }
+                                            }
+                                            Page.History -> HistoryScreen(history, historyError,
+                                                state.status == ScanStatus.SCANNING,
+                                                model::setHistory, model::deleteScan, model::clearHistory)
                                             else -> if (overview.networks.isNotEmpty()) when (page) {
                                                 Page.Home -> Dashboard(overview, expanded,
                                                     onNetworks = { navigate(Page.Networks) },
@@ -97,13 +112,16 @@ fun LabApp(model: OverviewViewModel = viewModel()) {
 }
 
 @Composable
-private fun Header(demo: Boolean, openSettings: () -> Unit) {
+private fun Header(demo: Boolean, openHistory: () -> Unit, openSettings: () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         Image(painterResource(R.drawable.ic_lab), null, Modifier.size(56.dp))
         Column(Modifier.weight(1f)) {
             Text(stringResource(R.string.app_name), fontWeight = FontWeight.Bold)
             Text(stringResource(if (demo) R.string.demo else R.string.offline),
                 style = MaterialTheme.typography.labelSmall, color = LabColors.primary)
+        }
+        IconButton(onClick = openHistory, modifier = Modifier.testTag("history")) {
+            Icon(painterResource(R.drawable.ic_history), stringResource(R.string.history))
         }
         IconButton(onClick = openSettings, modifier = Modifier.testTag("settings")) {
             Icon(painterResource(R.drawable.ic_settings), stringResource(R.string.settings))
@@ -115,7 +133,7 @@ private fun Header(demo: Boolean, openSettings: () -> Unit) {
 private fun SideBar(current: String, navigate: (Page) -> Unit) {
     Column(Modifier.fillMaxHeight().background(LabColors.surface).verticalScroll(rememberScrollState())
         .padding(vertical = 12.dp).testTag("rail"), horizontalAlignment = Alignment.CenterHorizontally) {
-        Page.entries.dropLast(1).forEach { page ->
+        primaryPages.forEach { page ->
             NavigationRailItem(current == page.name, { navigate(page) },
                 modifier = Modifier.testTag("nav-${page.name}"),
                 icon = { Icon(painterResource(page.icon), null) },
@@ -127,7 +145,7 @@ private fun SideBar(current: String, navigate: (Page) -> Unit) {
 @Composable
 private fun BottomBar(current: String, navigate: (Page) -> Unit) {
     NavigationBar(windowInsets = WindowInsets(0), modifier = Modifier.testTag("bottom")) {
-        Page.entries.dropLast(1).forEach { page ->
+        primaryPages.forEach { page ->
             NavigationBarItem(current == page.name, { navigate(page) },
                 modifier = Modifier.testTag("nav-${page.name}"),
                 icon = { Icon(painterResource(page.icon), null) },

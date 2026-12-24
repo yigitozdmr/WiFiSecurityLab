@@ -9,3 +9,24 @@
 - Android'in [tarama](https://developer.android.com/develop/connectivity/wifi/wifi-scan) ve [izin](https://developer.android.com/develop/connectivity/wifi/wifi-permissions) belgelerine göre startScan ve getScanResults için konum izni kullanılır. Bağlantı yönetimi yapılmadığından NEARBY_WIFI_DEVICES eklenmedi.
 - startScan API 28'den beri kullanımdan kaldırılmak üzere işaretli. Kullanıcı isteğini desteklemek için çağrı yalnızca WifiScanner içinde tutulur. Sistem reddi tek başına kota ihlalinin kanıtı sayılmaz.
 - Gerçek ve örnek veriler aynı arayüzü paylaşır. Mod değişimi eski veriyi ve devam eden isteği temizler. Sistem yanıt vermediğinde otomatik yenileme yapılmaz.
+
+## Protokol puanı
+
+M3 için seçilen puanlar ürün içi karşılaştırma ölçeğidir. İhlal olasılığı, sertifika veya bağlantının fiilen kullandığı protokol hakkında sonuç vermez. İlan edilen koruma açısından düşük riskli bir kayıt bile zayıf bir parolaya veya eski cihaz yazılımına sahip olabilir.
+
+| İlan edilen profil | Başlangıç puanı | Yorum |
+| --- | ---: | --- |
+| Açık | 0 | Wi-Fi katmanında şifreleme yok |
+| WEP | 10 | Güncel koruma için yetersiz |
+| WPA | 30 | İlk nesil uyumluluk seçeneği |
+| OWE | 60 | Şifreleme var, erişim noktası kimliği doğrulanmıyor |
+| WPA2 Kişisel | 80 | Parola ve yapılandırma bilinmiyor |
+| WPA2 / WPA3 | 85 | Eski cihazlar WPA2 ile bağlanabilir |
+| WPA3 Kişisel | 100 | Ölçekteki en yüksek protokol seviyesi |
+| Kurumsal, açık / OWE geçişi, belirsiz | — | Sertifika denetimi, kullanılan mod veya protokol belirsiz |
+
+WPA ya da TKIP seçeneği de ilan edildiğinde puan en fazla 35 olur. İkisi birden varsa sınır yalnızca bir kez uygulanır. Böylece birden çok seçenek aynı eski koruma için çifte kesinti oluşturmaz. Puanı olmayan kayıtlar için sayısal sonuç üretilmez. RSSI, SSID ve kanal kararları etkilemez.
+
+0–24 kritik, 25–49 yüksek, 50–74 orta, 75–89 iyileştirilebilir, 90–100 düşük risk olarak gösterilir. Komşu ağlardan tek bir genel güvenlik puanı hesaplanmaz.
+
+Protokol ayrımları için [Android WPA3 ve Enhanced Open](https://source.android.com/docs/core/connect/wifi-wpa3-owe), [RFC 8110](https://www.rfc-editor.org/info/rfc8110/) ve [Apple yönlendirici önerileri](https://support.apple.com/en-us/102766) kullanıldı. Bu kaynaklar sayısal eşikleri tanımlamaz.

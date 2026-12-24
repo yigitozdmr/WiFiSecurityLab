@@ -10,4 +10,10 @@ M2'de uygulama cihaz modunda açılır. OverviewViewModel, Scanner üzerinden te
 
 ScanResult.timestamp açılıştan geçen mikrosaniyedir. Yalnızca istekten itibaren gözlenen kayıtlar gösterilir. Başarısız yenilemeler önceki zaman damgasını korur. Veri izni kaybolduğunda sonuçlar temizlenir. Sistem taraması başka bir uygulama tarafından da başlatılmış olabilir.
 
-Kanal gruplaması bant ve birincil kanal numarasını kullanır. Android 13+ güvenlik türleri ve eski cihazlar için capabilities bilgisi değerlendirilir. Detaylı risk kuralları M3 kapsamındadır.
+Kanal gruplaması bant ve birincil kanal numarasını kullanır. Android 13+ güvenlik türleri ve eski cihazlar için capabilities bilgisi değerlendirilir.
+
+## M3 analiz akışı
+
+WifiScanner, Android verilerini Protocol ve LegacyOption değerlerine dönüştürür. Aynı SSID ile görünen kayıtlar ayrı kalır. domain/analysis içindeki assess fonksiyonu Android bağımlılığı olmadan bu iki alanı değerlendirir. AnalysisReport mevcut Overview içindeki her kaydı sonucuyla eşleştirir ve puanlanabilen kayıtları sayar. Puanlanamayanlar ayrı filtrede görünür.
+
+Compose ekranı raporu mevcut veri kümesi için bellekte tutar. Yeni sonuçlar geldiğinde filtre ve açık ayrıntılar sıfırlanır. Sonuçlar yenilenemezse tarama ekranının önceki veri uyarısı ve zaman damgası geçerlidir. Analiz yeni bir tarama başlatmaz ve kayıt oluşturmaz.

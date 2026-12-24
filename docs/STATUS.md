@@ -1,17 +1,17 @@
-# Durum · v0.2.0
+# Durum · v0.3.0
 
-M2'de cihaz üzerinde kullanıcı tarafından başlatılan Wi-Fi taraması eklendi. Gerçek veriler varsayılan mod, demo ayrı ve isteğe bağlıdır. Tek seferlik tarama, yenileme, temizleme, bant filtreleri, sinyal veya ad sıralaması, ağ ayrıntıları ve kanal dağılımı kullanılabilir. Analiz henüz yalnızca protokol özetini ve açık ağ uyarısını içerir.
+M3 analiz motoru her erişim noktasının ilan ettiği korumayı değerlendirir. Analiz ekranı puan kapsamını, risk filtrelerini ve bulgu bazında gözlem, değerlendirme ve önerileri gösterir. Kurumsal ağlar, açık / OWE geçişi ve belirsiz profiller sayısal puana dahil edilmez. Ayrıntılar [karar kaydında](DECISIONS.md#protokol-puanı).
 
 ## Doğrulama
 
-- Gradle 9.6.0, JDK 25 ve API 37 ile debug APK üretildi. On JVM testi geçti. Lint sıfır hata ve 14 bağımlılık sürümü uyarısı bildirdi.
-- Android 16 (API 36) Samsung SM-X400 fiziksel tablette beş test geçti. İzinli tarama en az bir yeni gözlem getirdi ve temizleme denendi. Örnek veriler, navigasyon ve filtreler doğrulandı. 360 × 740 dp pencere aynı tablette test edildi.
-- İlk koşuda ekran kilidi Compose testlerinin arayüze erişimini engelledi. Test sırasında ekranın açık ve kilitsiz kalması gerekir.
-- Gerçek tarama testi için izin test altyapısı tarafından verildi. Manuel izin penceresi, konum veya Wi-Fi kapalıyken davranış, üretici kaynaklı kota reddi, eski Android sürümleri ve ayrı bir fiziksel telefon bu sürümde doğrulanmadı. Kota ve eski sonuç durumları için JVM testleri var.
-- Debug APK çıktı dizini artifacts/. Ağ adları ve donanım adresleri sürüm belgelerine eklenmez.
+- Gradle 9.6.0 ve JDK 25 ile API 37 debug APK üretildi. APK v2 imzası doğrulandı. Çıktı artifacts/WiFiSecurityLab-v0.3.0-debug.apk yolundadır.
+- On altı JVM testi geçti. Çevrimdışı Lint kontrolünde sıfır hata ve beş sürüm uyarısı vardı.
+- Android 17 emülatöründe telefon ve 1280 × 800 dp geniş pencere düzenlerinde NavigationTest sınıfındaki beş senaryo geçti. Örnek verilerle TKIP sınırı ve puanlanmayan ağ ayrıntıları kontrol edildi.
+- Standart connectedDebugAndroidTest çalıştırmasında fiziksel tarama için gereken liveScan seçeneği kapalıydı. İlk XML raporu bu testi AssumptionViolatedException olarak kaydetti. Cihaz taraması M3 için doğrulanmadı. Sadece arayüz testleri için Gradle görevine -Pandroid.testInstrumentationRunnerArguments.class=dev.wifisecuritylab.app.NavigationTest eklenebilir.
+- Samsung SM-X400 üzerinde gerçek tarama en son M2 sürümünde doğrulandı. M3 fiziksel tablet, izin reddi, kota ve API 26 kontrolleri bekliyor.
 
 ## Sırada
 
-M3 kapsamında protokol sınıflandırmasını genişlet, gözlemlerle çıkarımları ayır, puan ağırlıklarını ve belirsizlikleri test et. Gerçek ağ kimliklerini kaydetme. Samsung üzerinde izin reddi ve ayarlardan dönüş senaryolarını ayrıca doğrula.
+M4 için gerçek dashboard ve isteğe bağlı geçmiş tasarlanacak. Geçmiş varsayılan olarak kapalı tutulmalı. Saklama, maskeleme ve silme davranışlarını kalıcı depolama öncesinde netleştir. Parola ve eğitim ekranları henüz veri almıyor.
 
-Git yerel olarak yönetiliyor. GitHub'a gönderim ve yayın imzalama için kullanıcı kararı gerekiyor.
+GitHub origin bağlantısı kurulu. Uzak gönderim için kullanıcı izni gerekiyor.

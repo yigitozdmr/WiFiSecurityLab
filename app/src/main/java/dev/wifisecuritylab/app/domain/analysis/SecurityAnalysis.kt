@@ -6,6 +6,7 @@ import dev.wifisecuritylab.app.domain.wifi.Protocol
 
 enum class Risk { CRITICAL, HIGH, MODERATE, IMPROVABLE, LOW, UNRATED }
 
+@ConsistentCopyVisibility
 data class Assessment internal constructor(
     val protocol: Protocol,
     val legacy: Set<LegacyOption>,

@@ -1,0 +1,16 @@
+<resources>
+    <string name="report_open">Raporu önizle</string>
+    <string name="report_title">Maskelenmiş rapor</string>
+    <string name="report_header">WiFi Security Lab • Güvenlik özeti</string>
+    <string name="report_sample">ÖRNEK VERİ • Kurgusal ağlar, cihaz taraması yapılmadı.</string>
+    <string name="report_live">Cihaz taraması • %1$s</string>
+    <string name="report_privacy">Ağ adları, cihaz kimlikleri ve parolalar dahil edilmez. Seçtiğiniz konum bulutla eşitlenebilir. Geçmişi silmek bu dosyayı kaldırmaz.</string>
+    <string name="report_save">TXT kaydet</string>
+    <string name="report_saved">Rapor kaydedildi.</string>
+    <string name="report_failed">Rapor kaydedilemedi. Hedefi kontrol edip tekrar deneyin.</string>
+    <string name="report_close">Kapat</string>
+    <string name="report_saving">Kaydediliyor…</string>
+    <string name="report_omit">Ağ ve cihaz kimlikleri çıkarıldı.</string>
+    <string name="row_expand">Ağ ayrıntılarını aç</string>
+    <string name="row_collapse">Ağ ayrıntılarını kapat</string>
+</resources>

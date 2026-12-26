@@ -19,3 +19,4 @@ captures/
 .externalNativeBuild/
 .cxx/
 .DS_Store
+/artifacts/*.txt

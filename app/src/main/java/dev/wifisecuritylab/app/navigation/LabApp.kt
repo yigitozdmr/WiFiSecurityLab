@@ -13,6 +13,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import dev.wifisecuritylab.app.feature.report.ReportAction
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -80,10 +83,11 @@ fun LabApp(model: OverviewViewModel = viewModel()) {
                                             Page.Education -> R.string.education_title
                                             else -> page.label
                                         }
-                                        Text(stringResource(title), style = MaterialTheme.typography.headlineMedium,
+                                        Text(stringResource(title), Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineMedium,
                                             fontWeight = FontWeight.Bold)
                                         if (page in listOf(Page.Home, Page.Networks, Page.Analysis)) {
                                             ScanControls(state, startScan, model::showExamples)
+                                            if (page == Page.Home) ReportAction(state)
                                         }
                                         when (page) {
                                             Page.Password -> PasswordLab(expanded)

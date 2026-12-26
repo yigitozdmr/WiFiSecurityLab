@@ -52,3 +52,10 @@ Protokol ayrımları için [Android WPA3 ve Enhanced Open](https://source.androi
 - Bir senaryonun son seçimi önerilen önlemse ilerlemeye bir eklenir. Seçimi değiştirmek sonucu günceller. Sayaç gerçek ağ riskini ölçmez. WPA3 tercihi, tüm cihazların desteklediği örneğe özgüdür.
 - Yalnızca senaryo ve seçenek kimlikleri ekranın kayıtlı durumunda korunur. Sekmeden ayrılınca eğitim oturumu sona erer. Room şeması ve uygulama izinleri değişmedi.
 - Kaynaklar [NIST SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html) ve [Android WPA3 belgeleri](https://source.android.com/docs/core/connect/wifi-wpa3-owe).
+
+## M7 rapor ve performans kararları
+
+- Rapor yalnızca toplu sayılardan üretilir. Ağ adlarının bir bölümünü göstermek bile kimlik çıkarımına izin verebileceği için tekil ağ satırları çıkarıldı. Örnek veriye gerçek bir zaman atanmaz. Cihaz zamanı UTC olarak gösterilir.
+- Otomatik kayıt yapılmaz. Önizlemedeki metin, kullanıcı dosya seçicisini onayladığında UTF-8 TXT olarak yazılır. Android belge sağlayıcısını kullanıcı seçer. Uygulama yeni bir depolama izni veya kalıcı URI yetkisi almaz.
+- Overview analiz sonucunu ilk kullanımda hesaplar. Aynı taramanın geçmiş özeti, risk grafiği, analiz ekranı ve raporu bu sonucu paylaşır. Ağ listesinin sıralaması yalnızca veri, bant veya sıralama değiştiğinde tekrarlanır.
+- Sayfa başlıkları erişilebilirlik başlığı olarak işaretlenir. Ağ satırları açma ve kapatma eylemini bildirir. Sayaç çubuklarında ad ile sayı birlikte okunur.

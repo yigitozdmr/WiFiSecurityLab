@@ -26,6 +26,12 @@ Analiz sekmesinde risk düzeyine göre filtreleyin ve **Bulguyu incele** ile gö
 
 Tarama ekranında **Temizle** sonucun bellekteki ayrıntılarını kaldırır. Geçmiş ekranından tek kayıt veya tüm kayıtlar ayrıca silinebilir. Tümünü silmek kayıt tercihini değiştirmez. Geçmişi kapatmayı onaylamak tüm özetleri de siler.
 
+## Maskelenmiş rapor
+
+**Özet → Örnekleri göster → Raporu önizle** ile örnek raporu inceleyin. Cihaz modunda bu düğme yalnızca sonuç içeren başarılı taramadan sonra görünür. Yenileme sürerken veya başarısız olduğunda önceki verilerden rapor alınamaz.
+
+**TXT kaydet** ile Android dosya seçicisini açın. Hedefi seçip kaydı onaylayın. Önizlenen metin UTF-8 olarak yazılır. İptal ederseniz önizlemeye dönersiniz. Kaydedilen dosyayı geçmiş ekranından silemezsiniz. [Gizlilik notlarını](docs/PRIVACY.md) inceleyin.
+
 ## Parola laboratuvarı
 
 **Parola** sekmesinde kurgusal bir örnek girin. Uzunluk ve farklı karakter sayısını, bulunan kalıpları ve önerileri inceleyin. Wi-Fi veya konum izni gerekmez. Gerçek hesap bilgilerinizi kullanmayın.

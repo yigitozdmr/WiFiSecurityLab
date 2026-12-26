@@ -16,7 +16,7 @@ Kanal gruplaması bant ve birincil kanal numarasını kullanır. Android 13+ gü
 
 WifiScanner, Android verilerini Protocol ve LegacyOption değerlerine dönüştürür. Aynı SSID ile görünen kayıtlar ayrı kalır. domain/analysis içindeki assess fonksiyonu Android bağımlılığı olmadan bu iki alanı değerlendirir. AnalysisReport mevcut Overview içindeki her kaydı sonucuyla eşleştirir ve puanlanabilen kayıtları sayar. Puanlanamayanlar ayrı filtrede görünür.
 
-Compose ekranı raporu mevcut veri kümesi için bellekte tutar. Yeni sonuçlar geldiğinde filtre ve açık ayrıntılar sıfırlanır. Sonuçlar yenilenemezse tarama ekranının önceki veri uyarısı ve zaman damgası geçerlidir. Analiz yeni bir tarama başlatmaz ve kayıt oluşturmaz.
+Overview, AnalysisReport nesnesini ilk kullanımda oluşturur ve aynı veri kümesi için bellekte tutar. Yeni sonuçlar geldiğinde filtre ve açık ayrıntılar sıfırlanır. Sonuçlar yenilenemezse tarama ekranının önceki veri uyarısı ve zaman damgası geçerlidir. Analiz yeni bir tarama başlatmaz ve kayıt oluşturmaz.
 
 ## M4 dashboard ve geçmiş
 
@@ -31,3 +31,7 @@ OverviewViewModel bir tarama tamamlandığında summaryOrNull ile kalıcı şema
 domain/password modül bağımlılığı olmadan CharSequence girdisini inceler. PasswordAssessment yalnızca uzunluk, farklı karakter sayısı ve bulgu türlerini taşır. PasswordGenerator tekdüze seçim yapar. GenerationEstimate yalnızca desteklenen üretici uzunluklarını kabul eder.
 
 feature/password içindeki PasswordSession, Compose remember ile ekrana bağlı yaşar. TextFieldState kalıcı durum yardımcısı olmadan kurulur. BasicSecureTextField manuel giriş veya salt okunur üretilmiş değer gösterir. LifecycleResumeEffect duraklama ve ayrılma sırasında oturumu temizler. DisposableEffect pencerenin önceki koruma ayarlarını geri yükler. Bu akışta ViewModel, tarama geçmişi ve veri deposu kullanılmaz.
+
+## M7 rapor akışı
+
+ScanState.maskedReportOrNull, boş veya güncelliği doğrulanamayan cihaz verilerini eler. MaskedReport yalnızca zaman ve enum anahtarlı sayaçlar taşır. ReportText bu bilgileri Türkçe kaynaklarla biçimlendirir. ReportModel, önizleme metnini ekran döndürme sırasında bellekte tutar. CreateDocument ile seçilen hedefe yazma işlemi Dispatchers.IO üzerinde yapılır. Dosya seçimi iptal edildiğinde önizleme açık kalır.

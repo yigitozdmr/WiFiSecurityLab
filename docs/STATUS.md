@@ -1,15 +1,17 @@
-# Durum · v0.6.0
+# Durum · v0.9.0
 
-M6 ile Eğitim sekmesi üç kurgusal savunma senaryosu içeriyor. Kaba kuvvet, sözlük saldırısı ve WPA2/WPA3 konularında iki önlemin etkileri karşılaştırılabilir. Kullanım adımları [README](../README.md) içinde. Senaryolar tarama, parola ve geçmiş verilerinden bağımsız. [Karar kaydı](DECISIONS.md) kapsamı ve ilerleme kurallarını açıklar.
+M7 ile **Özet → Raporu önizle → TXT kaydet** akışı eklendi. Örnek rapor ve başarılı cihaz taraması farklı etiketlenir. Rapor ağ veya cihaz kimliği içermez. [Gizlilik notları](PRIVACY.md) kayıt hedefini ve [karar kaydı](DECISIONS.md) performans ile erişilebilirlik değişikliklerini açıklar.
 
-## Doğrulama
+## M7 doğrulaması
 
-- Debug derlemesi ve 30 JVM testi başarılı. Lint 0 hata ve 16 sürüm güncelleme uyarısı bildirdi. İmzası doğrulanan APK yerelde `artifacts/WiFiSecurityLab-v0.6.0-debug.apk` altında.
-- Android 8.0 / API 26 telefon emülatöründe (1080 × 1920 px) 13 test geçti. Ardından dört Kotlin kaynak açıklamasının hedefi açıkça belirtildi. Son derleme Android 17 / API 37 üzerinde sınandı.
-- API 37 telefon (1080 × 2400 px) ve geniş pencere (1280 × 800 dp) düzenlerinde 13’er test geçti. EducationLabTest, PasswordLabTest, HistoryDatabaseTest, HistoryUiTest ve NavigationTest çalıştırıldı. Emülatörün System UI süreci yanıt vermeme uyarısı verdi. Testler tamamlandı.
-- M6 için API 26 geniş pencere kontrolü yapılmadı.
+- 34 JVM testi geçti. 5.000 kurgusal kayıtla analiz nesnesinin yeniden kullanımı, rapor sayıları, maskeleme ve güncellik koşulları sınandı. Bu bir süre veya bellek ölçümü değildir.
+- Android 8.0 / API 26 telefon (1080 × 1920 px) ve geniş pencere (1280 × 800 dp) düzenlerinde 16’şar test geçti.
+- Android 17 / API 37 ilk telefon koşusunda uygulama başlatma zaman aşımı nedeniyle Android tarafından kapatıldı. Aynı sırada sistem uygulamalarında da yanıt vermeme olayları görüldü. Geniş pencerede (1280 × 800 dp) ve telefon tekrarında (1080 × 2400 px) 16’şar test geçti. İlk açılış sorununun kesin nedeni doğrulanmadı.
+- API 26 belge seçicisinde örnek TXT kaydedildi. Önizlemeyle dosyanın 709 baytlık UTF-8 içeriği birebir eşleşti. Bu deneme, son kaynak erişimi düzeltmesinden önce yapıldı. Son derlemede önizleme ve iptal testleri tekrarlandı.
+- Debug derlemesi başarılı. Lint 0 hata ve 5 sürüm uyarısı bildirdi. İmza doğrulandı. APK ve kurgusal TXT örneği yerelde artifacts klasöründe.
+- M7 fiziksel tablet, gerçek tarama ve TalkBack ile manuel okuma testleri bekliyor. M7 testleri yalnızca hedef emülatöre gönderildi.
 
-## Samsung tablette fiziksel doğrulama
+## Önceki sürüm · v0.6.0 Samsung tablet doğrulaması
 
 Android 16 / API 36 üzerinde v0.2.0, uygulama verileri temizlenmeden v0.6.0 debug sürümüne güncellendi. Dikey pencere 880 × 1408 dp idi. İlk koşuda sistemin Wi-Fi ayarları öne gelince parola testi uygulama ekranına erişemedi. Baştan tekrarlanan koşuda 13 testin tamamı geçti. Ayrı çalıştırılan gerçek tarama testi de geçti.
 
@@ -21,6 +23,6 @@ Android 16 / API 36 üzerinde v0.2.0, uygulama verileri temizlenmeden v0.6.0 deb
 
 ## Sırada
 
-M7 kapsamı maskelenmiş raporlar, performans, erişilebilirlik ve uyumluluk.
+M8 öncesinde fiziksel cihaz doğrulaması ve imzalama planı gözden geçirilecek. Yayın için ayrıca onay gerekli.
 
-GitHub main, API 26 doğrulama kaydı dahil M5 sonuna kadar güncel. v0.5.0 etiketi sürüm commit’inde. M6 yerelde.
+GitHub main, Samsung test kaydı dahil M6 sonuna kadar güncel. v0.6.0 etiketi sürüm commit’inde. M7 yerelde.

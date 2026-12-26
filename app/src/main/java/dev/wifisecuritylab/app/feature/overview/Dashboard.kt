@@ -15,6 +15,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -129,7 +130,10 @@ fun NetworkList(networks: List<AccessPoint>, onNetworks: (() -> Unit)? = null) {
 @Composable
 private fun NetworkRow(network: AccessPoint, expandable: Boolean = false) {
     var expanded by remember(network) { mutableStateOf(false) }
-    val action = if (expandable) Modifier.clickable { expanded = !expanded } else Modifier
+    val action = if (expandable) {
+        val label = stringResource(if (expanded) R.string.row_collapse else R.string.row_expand)
+        Modifier.clickable(onClickLabel = label, role = Role.Button) { expanded = !expanded }
+    } else Modifier
     Row(action.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Canvas(Modifier.size(26.dp)) {
             val count = network.signal.bars

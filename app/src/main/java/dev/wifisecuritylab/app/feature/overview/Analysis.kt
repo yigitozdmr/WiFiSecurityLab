@@ -57,7 +57,7 @@ private val Protocol.advice get() = when (this) {
 
 @Composable
 fun Analysis(data: Overview) {
-    val report = remember(data) { AnalysisReport(data.networks) }
+    val report = data.analysis
     var filter by remember(report) { mutableStateOf<Risk?>(null) }
     Coverage(report)
     Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {

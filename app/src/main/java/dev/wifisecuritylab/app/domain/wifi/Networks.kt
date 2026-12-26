@@ -1,5 +1,7 @@
 package dev.wifisecuritylab.app.domain.wifi
 
+import dev.wifisecuritylab.app.domain.analysis.AnalysisReport
+
 enum class Protocol { WPA3, WPA2, MIXED, WPA, WEP, OWE, OWE_TRANSITION, ENTERPRISE, OPEN, UNKNOWN }
 
 enum class LegacyOption { WPA, TKIP }
@@ -74,6 +76,7 @@ fun classify(capabilities: String, sae: Boolean = false, psk: Boolean = false,
 }
 
 data class Overview(val networks: List<AccessPoint> = emptyList()) {
+    val analysis by lazy { AnalysisReport(networks) }
     val counts = networks.groupingBy { it.protocol }.eachCount()
     val signals = networks.groupingBy { it.signal }.eachCount()
     val strongest = networks.maxByOrNull { it.dbm }

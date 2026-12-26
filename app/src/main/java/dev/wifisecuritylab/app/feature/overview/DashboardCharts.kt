@@ -3,7 +3,7 @@ package dev.wifisecuritylab.app.feature.overview
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
@@ -11,14 +11,14 @@ import androidx.compose.ui.unit.dp
 import dev.wifisecuritylab.app.R
 import dev.wifisecuritylab.app.core.designsystem.LabColors
 import dev.wifisecuritylab.app.core.designsystem.Panel
-import dev.wifisecuritylab.app.domain.analysis.AnalysisReport
+
 import dev.wifisecuritylab.app.domain.analysis.Risk
 import dev.wifisecuritylab.app.domain.wifi.Overview
 import dev.wifisecuritylab.app.domain.wifi.Signal
 
 @Composable
 internal fun RiskSummary(data: Overview) {
-    val counts = remember(data) { AnalysisReport(data.networks).counts }
+    val counts = data.analysis.counts
     val priority = (counts[Risk.CRITICAL] ?: 0) + (counts[Risk.HIGH] ?: 0)
     Panel {
         Text(stringResource(R.string.risk_summary), style = MaterialTheme.typography.titleMedium)
@@ -54,7 +54,7 @@ internal fun SignalSummary(data: Overview) {
 
 @Composable
 private fun CountBar(label: String, count: Int, total: Int, color: Color) {
-    Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+    Column(Modifier.semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(5.dp)) {
         Row {
             Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
             Text(count.toString(), color = color)

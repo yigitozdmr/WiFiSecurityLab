@@ -146,7 +146,7 @@ fun NetworkExplorer(data: Overview) {
     var byName by remember { mutableStateOf(false) }
     Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         FilterChip(band == null, { band = null }, { Text(stringResource(R.string.all_bands)) })
-        data.networks.map { it.band }.distinct().forEach { option ->
+        remember(data) { data.networks.map { it.band }.distinct() }.forEach { option ->
             FilterChip(band == option, { band = option }, { Text(stringResource(option.label)) })
         }
     }
@@ -154,8 +154,11 @@ fun NetworkExplorer(data: Overview) {
         FilterChip(!byName, { byName = false }, { Text(stringResource(R.string.sort_signal)) })
         FilterChip(byName, { byName = true }, { Text(stringResource(R.string.sort_name)) })
     }
-    val points = data.networks.filter { band == null || it.band == band }
-    NetworkList(if (byName) points.sortedBy { it.name.lowercase() } else points.sortedByDescending { it.dbm })
+    val points = remember(data, band, byName) {
+        val filtered = data.networks.filter { band == null || it.band == band }
+        if (byName) filtered.sortedBy { it.name.lowercase() } else filtered.sortedByDescending { it.dbm }
+    }
+    NetworkList(points)
     Panel {
         Text(stringResource(R.string.channels), style = MaterialTheme.typography.titleMedium)
         Text(stringResource(R.string.channel_note), color = LabColors.onSurfaceVariant)

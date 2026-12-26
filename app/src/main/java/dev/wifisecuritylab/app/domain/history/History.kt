@@ -1,6 +1,6 @@
 package dev.wifisecuritylab.app.domain.history
 
-import dev.wifisecuritylab.app.domain.analysis.AnalysisReport
+
 import dev.wifisecuritylab.app.domain.analysis.Risk
 import dev.wifisecuritylab.app.domain.wifi.Protocol
 import dev.wifisecuritylab.app.domain.wifi.ScanState
@@ -20,7 +20,7 @@ data class ScanSummary(
 fun ScanState.summaryOrNull(): ScanSummary? {
     val timestamp = refreshedAtMs ?: return null
     if (demo || status !in setOf(ScanStatus.FRESH, ScanStatus.EMPTY)) return null
-    val risks = AnalysisReport(overview.networks).counts
+    val risks = overview.analysis.counts
     return ScanSummary(
         scannedAt = timestamp,
         total = overview.networks.size,

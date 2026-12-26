@@ -2,6 +2,8 @@
 
 Android için çevrimdışı Wi-Fi güvenliği eğitim ve değerlendirme uygulaması. Wi-Fi taramasını kullanıcı başlatır. Uygulama erişim noktalarını, sinyal gücünü, bant ve kanal dağılımını ve ilan edilen protokolleri gösterir. Parola laboratuvarı taramadan bağımsız çalışır.
 
+[**v1.0.0 sürümünü indir**](https://github.com/yigitozdmr/WiFiSecurityLab/releases/tag/v1.0.0) · [Türkçe sürüm notları](docs/RELEASE_NOTES.md)
+
 ## Çalıştırma
 
 Android Studio ile proje kökünü açın. SDK Platform 37, Build Tools 36.0.0 ve JDK 25 kullanın. SDK yolunu ANDROID_HOME veya yerel local.properties içinde belirtin. İlk çalıştırma bağımlılıkları indirir.

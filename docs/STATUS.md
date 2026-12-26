@@ -1,11 +1,11 @@
-# Durum · v1.0.0 yerel sürüm adayı
+# Durum · v1.0.0
 
-M8, release/1.0.0 dalında. [Sürüm notları](RELEASE_NOTES.md) ve [imzalama kılavuzu](RELEASE.md) hazır. APK yerelde imzalandı. GitHub main ve v0.9.0 etiketi M7 için doğrulandı. main ayrıca M7 Samsung tablet testlerini içeriyor. M8 yayımlanmadı.
+[GitHub sürümü](https://github.com/yigitozdmr/WiFiSecurityLab/releases/tag/v1.0.0) · [Türkçe sürüm notları](RELEASE_NOTES.md) · [İmzalama kılavuzu](RELEASE.md)
 
 ## M8 doğrulaması
 
 - Debug ve release derlemeleri geçti. 34 debug JVM testi başarılı. Bu projede ayrı testReleaseUnitTest görevi yok. Debug lint 0 hata ve 5 sürüm uyarısı verdi. Release lint sorun bildirmedi.
-- API 26 emülatöründe debug testleri telefon ve geniş pencerede 16’şar kez başarılı oldu. Koşu sonrasında emülatörün sistem arayüzü yanıt vermeme uyarısı gösterdi.
+- API 26 emülatöründe telefon ve geniş pencere düzenlerinde 16’şar debug testi geçti. Koşu sonrasında emülatörün sistem arayüzü yanıt vermeme uyarısı gösterdi.
 - Yerel APK sürüm kodu 8, minimum API 26, hedef API 37. ZIP hizalaması ve v2/v3 imzaları doğrulandı. Yayın sertifikası beklenen parmak iziyle eşleşti. Debug bayrağı yok.
 - İmzalı APK ayrı ve temiz API 26 emülatörüne kuruldu. Örnek veriler, rapor önizlemesi, ağ listesi, 7/8 analiz kapsamı, parola ekranı ve eğitim seçimi doğrulandı. Aynı APK tekrar kuruldu ve açıldı. Bu test eski debug sürümünden geçişi kapsamaz.
 - Çıktı `artifacts/WiFiSecurityLab-v1.0.0-release.apk`. SHA-256 değeri `e0549b76e6d0b304517373ab806e600239efc43f07b22078ebb633e79951606e`.
@@ -18,9 +18,9 @@ M8, release/1.0.0 dalında. [Sürüm notları](RELEASE_NOTES.md) ve [imzalama k�
 - Yatay düzende 1408 × 880 dp ve sistem yazı ölçeği 1,15 ile Özet, rapor penceresi, Ağlar, Analiz, Parola ve Eğitim görünümlerinde 68 etkin tıklanabilir öğe gözlendi. Tekrarlanan gezinti öğeleri sayıya dahildir. Her öğe odaklanabilir durumdaydı, kendi üzerinde veya alt öğelerinde metin ya da açıklama vardı ve sınırları en az 48 × 48 dp idi.
 - Samsung TalkBack ilk açılışta eğitim ekranını gösterdi. Uygulamaya dönülerek TalkBack servisi ve dokunarak keşif etkinliği doğrulandı. Sekme tuşuyla odak hareketi denendi. Kullanıcı uygulama etiketlerini anlaşılır duyduğunu bildirdi. Önceki erişilebilirlik ayarları geri yüklendi. Bu kontrol tüm ekranlarda sesli okuma sırasını veya tüm erişilebilirlik gereksinimlerini kapsamaz.
 
-## Dağıtım öncesi
+## İmzalama ve dağıtım
 
-Yayın anahtarının bağımsız parolalı PKCS12 yedeği depo dışında oluşturuldu. Yedekten açılan özel anahtarla imzalanan rastgele test verisi asıl yayın sertifikasıyla doğrulandı. Yedek aynı bilgisayarda olduğundan ayrıca çevrimdışı kopya önerilir. Dağıtım ve yayın için onay bekleniyor.
+Yayın anahtarının bağımsız parolalı PKCS12 yedeği depo dışında oluşturuldu. Yedekten açılan özel anahtarla imzalanan rastgele test verisi asıl yayın sertifikasıyla doğrulandı. Yedek aynı bilgisayarda olduğundan ayrıca çevrimdışı kopya önerilir. Proje sahibi v1.0.0 için imzalı APK, SHA-256 dosyası ve Türkçe sürüm notlarının GitHub Releases üzerinden yayımlanmasını onayladı.
 
 ## Önceki sürüm · v0.9.0
 

@@ -1,22 +1,39 @@
-# WiFi Security Lab 1.0.0 • Yerel sürüm adayı
+# WiFi Security Lab v1.0.0
 
-Android 8.0 ve üzeri için hazırlanmıştır. Sürüm kodu 8. Uygulama dili Türkçedir.
+WiFi Security Lab, Android cihazınızda Wi-Fi ağlarının ilan ettiği güvenlik özelliklerini incelemenizi ve kurgusal senaryolarla pratik yapmanızı sağlayan Türkçe bir uygulamadır.
 
-## Özellikler
+**Android 8.0 (API 26) ve üzeri** · Sürüm kodu 8 · Paket `dev.wifisecuritylab.app`
 
-- Kullanıcının başlattığı Wi-Fi taraması, kanal ve sinyal bilgileri, protokol değerlendirmeleri ve bulgulara özel öneriler.
-- İsteğe bağlı tarama geçmişi. Varsayılan olarak kapalıdır. Açıldığında son 30 başarılı taramanın zamanını ve toplu sonuçlarını saklar.
-- Geçici parola değerlendirmesi, parola üretimi ve üç kurgusal savunma senaryosu.
-- Kimlik bilgileri çıkarılmış rapor önizlemesi ve isteğe bağlı TXT kaydı.
+## Kurulum
 
-## Kurulum ve kullanım
+1. [İmzalı APK’yı indirin](https://github.com/yigitozdmr/WiFiSecurityLab/releases/download/v1.0.0/WiFiSecurityLab-v1.0.0-release.apk). Kurulum için kaynak kod arşivleri gerekmez.
+2. Dosyanın SHA-256 değerini [sağlama dosyasıyla](https://github.com/yigitozdmr/WiFiSecurityLab/releases/download/v1.0.0/WiFiSecurityLab-v1.0.0-release.apk.sha256) karşılaştırın. Değerler farklıysa dosyayı kurmayın.
+3. APK’yı Android cihazınızda açın. İlk denemede **Örnekleri göster** seçeneğiyle konum izni vermeden uygulamayı keşfedebilirsiniz.
 
-Yeni bir cihazda uygulamayı açıp **Örnekleri göster** seçeneğiyle izin vermeden deneyebilirsiniz. Cihaz taraması hassas konum izni gerektirir. Uygulama GPS koordinatı okumaz. Android ve cihaz üreticisi tarama sıklığını sınırlayabilir.
+**Önceki debug sürümlerini kullananlar için** — Yayın sürümünün imzası farklıdır. Android, debug kurulumunun üzerine doğrudan güncellemeye izin vermez. Uygulamayı kaldırmak yerel tarama geçmişini ve ayarları siler.
 
-Önceki geliştirme sürümleri farklı imzalıdır. Geliştirme sürümünü kaldırmak uygulama verilerini silebilir. Mevcut geçmişi korumak istiyorsanız ayrı bir cihazda deneyin.
+## Bu sürümde
 
-## Sınırlar
+- **Ağlar ve analiz** — Sinyal gücünü, kanalı, frekans bandını ve ilan edilen koruma türünü inceleyin. Risk düzeyine göre filtreleyin ve puanın gerekçesini okuyun.
+- **Özet ve geçmiş** — Risk ve sinyal dağılımlarını görüntüleyin. Geçmiş varsayılan olarak kapalıdır. Açarsanız son 30 başarılı taramanın zamanı ve toplu sayaçları cihazda tutulur.
+- **Parola laboratuvarı** — Kurgusal örneklerde yaygın kalıpları inceleyin veya rastgele parola üretin. Uygulama parolaları kaydetmez.
+- **Güvenlik eğitimi** — Üç kurgusal senaryoda savunma kararlarını karşılaştırın. Eğitim gerçek ağlara bağlanmaz.
+- **Raporlar** — Ağ adlarını, BSSID’leri ve parolaları içermeyen özeti önizleyin. Yalnızca isterseniz TXT olarak kaydedin.
 
-Değerlendirmeler erişim noktasının ilan ettiği özelliklere dayanır. Bir ağın güvenli olduğunu garanti etmez. Parola bölümünde eğitim amaçlı metinler kullanın. Raporlarda cihaz taramasının zamanı bulunabilir. Hedef klasör cihaz dışında eşitlenebilir.
+## Gizlilik ve sınırlar
 
-[Veri kullanımı](PRIVACY.md) · [Test kapsamı](STATUS.md) · [İmzalama ve doğrulama](RELEASE.md)
+Gerçek taramayı kullanıcı başlatır. Android tarama için hassas konum izni ister. Uygulama GPS koordinatı okumaz ve internet izni istemez. Android veya cihaz üreticisi tarama sıklığını sınırlayabilir. Raporlar tarama zamanını içerebilir. Seçtiğiniz hedef klasör bulutla eşitlenebilir.
+
+Puanlar erişim noktalarının ilan ettiği özelliklere dayanır. Bir ağın güvenli olduğunu garanti etmez.
+
+## Doğrulama
+
+İmzalı APK temiz Android 8.0 emülatöründe ve Android 16 yüklü Samsung tablette denendi. Fiziksel cihazda gerçek tarama, rapor önizleme ve TalkBack kontrolleri yapıldı. Ayrıntılar [test kaydında](https://github.com/yigitozdmr/WiFiSecurityLab/blob/v1.0.0/docs/STATUS.md) yer alıyor.
+
+**APK SHA-256**
+
+```text
+e0549b76e6d0b304517373ab806e600239efc43f07b22078ebb633e79951606e
+```
+
+[Veri kullanımı](https://github.com/yigitozdmr/WiFiSecurityLab/blob/v1.0.0/docs/PRIVACY.md) · [İmza ve sertifika doğrulama](https://github.com/yigitozdmr/WiFiSecurityLab/blob/v1.0.0/docs/RELEASE.md)

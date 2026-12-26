@@ -14,6 +14,10 @@ adb devices
 
 Son komut bağlı ve yetkilendirilmiş bir Android cihaz veya emülatör gerektirir. APK çıktısı `app/build/outputs/apk/debug/app-debug.apk` konumundadır. Minimum Android sürümü 8.0 (API 26).
 
+## Yayın APK’sı
+
+İmzalı APK hazırlama, sertifika doğrulama, yedekleme ve dağıtım adımları [sürüm kılavuzunda](docs/RELEASE.md). Debug ve yayın paketleri farklı anahtarlarla imzalanır. Mevcut debug kurulumunu ve geçmişini korumak için yayın paketini ayrı bir cihazda doğrulayın.
+
 ## Uygulama turu
 
 Özet ekranında Wi-Fi tara düğmesine basıp hassas konum izni verin. Wi-Fi ve konum hizmetleri açık olmalıdır. Ağlar ekranında bant ya da sıralama seçin. Ayrıntılar için bir satıra dokunun. Kanal dağılımı birincil kanaldaki erişim noktalarını sayar. Temizle düğmesi sonuçları bellekten kaldırır.

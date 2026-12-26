@@ -59,3 +59,9 @@ Protokol ayrımları için [Android WPA3 ve Enhanced Open](https://source.androi
 - Otomatik kayıt yapılmaz. Önizlemedeki metin, kullanıcı dosya seçicisini onayladığında UTF-8 TXT olarak yazılır. Android belge sağlayıcısını kullanıcı seçer. Uygulama yeni bir depolama izni veya kalıcı URI yetkisi almaz.
 - Overview analiz sonucunu ilk kullanımda hesaplar. Aynı taramanın geçmiş özeti, risk grafiği, analiz ekranı ve raporu bu sonucu paylaşır. Ağ listesinin sıralaması yalnızca veri, bant veya sıralama değiştiğinde tekrarlanır.
 - Sayfa başlıkları erişilebilirlik başlığı olarak işaretlenir. Ağ satırları açma ve kapatma eylemini bildirir. Sayaç çubuklarında ad ile sayı birlikte okunur.
+
+## M8 imzalama ve dağıtım
+
+- Yayın sürümü 1.0.0 ve sürüm kodu 8 olarak belirlendi. Uygulama kimliği sabit kaldı. Yerel imzalama Android Build Tools ile Gradle derlemesinden ayrı yapılır. Debug anahtarı yayın için kullanılmaz.
+- Proje sahibinin onayıyla depo dışında ayrı bir PKCS12 anahtarı oluşturuldu. Windows DPAPI ile korunan parola ve özel anahtar Git dışında tutulur. Sertifika parmak izi imzalama betiğinde doğrulanır.
+- Dağıtım ve GitHub sürümü ayrıca onay gerektirir. Sürüm doğrulamasında debug uygulamasını kaldırmadan ayrı bir sanal cihaz kullanılır.

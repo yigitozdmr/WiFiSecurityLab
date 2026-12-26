@@ -1,4 +1,20 @@
-# Durum · v0.9.0
+# Durum · v1.0.0 yerel sürüm adayı
+
+M8, release/1.0.0 dalında. [Sürüm notları](RELEASE_NOTES.md) ve [imzalama kılavuzu](RELEASE.md) hazır. APK yerelde imzalandı. GitHub main ve v0.9.0 etiketi M7 için doğrulandı. main ayrıca M7 Samsung tablet testlerini içeriyor. M8 yayımlanmadı.
+
+## M8 doğrulaması
+
+- Debug ve release derlemeleri geçti. 34 debug JVM testi başarılı. Bu projede ayrı testReleaseUnitTest görevi yok. Debug lint 0 hata ve 5 sürüm uyarısı verdi. Release lint sorun bildirmedi.
+- API 26 emülatöründe debug testleri telefon ve geniş pencerede 16’şar kez başarılı oldu. Koşu sonrasında emülatörün sistem arayüzü yanıt vermeme uyarısı gösterdi.
+- Yerel APK sürüm kodu 8, minimum API 26, hedef API 37. ZIP hizalaması ve v2/v3 imzaları doğrulandı. Yayın sertifikası beklenen parmak iziyle eşleşti. Debug bayrağı yok.
+- İmzalı APK ayrı ve temiz API 26 emülatörüne kuruldu. Örnek veriler, rapor önizlemesi, ağ listesi, 7/8 analiz kapsamı, parola ekranı ve eğitim seçimi doğrulandı. Aynı APK tekrar kuruldu ve açıldı. Bu test eski debug sürümünden geçişi kapsamaz.
+- Çıktı `artifacts/WiFiSecurityLab-v1.0.0-release.apk`. SHA-256 değeri `e0549b76e6d0b304517373ab806e600239efc43f07b22078ebb633e79951606e`.
+
+## Dağıtım öncesi
+
+Bağımsız anahtar yedeği ve kurtarma doğrulaması, imzalı sürümün fiziksel cihaz kontrolü, TalkBack testi ve yayın onayı bekliyor. Tabletteki debug kurulumu korunuyor.
+
+## Önceki sürüm · v0.9.0
 
 M7 ile **Özet → Raporu önizle → TXT kaydet** akışı eklendi. Örnek rapor ve başarılı cihaz taraması farklı etiketlenir. Rapor ağ veya cihaz kimliği içermez. [Gizlilik notları](PRIVACY.md) kayıt hedefini ve [karar kaydı](DECISIONS.md) performans ile erişilebilirlik değişikliklerini açıklar.
 
@@ -29,9 +45,3 @@ Android 16 / API 36 üzerinde v0.2.0, uygulama verileri temizlenmeden v0.6.0 deb
 - M5 için kurgusal girdilerle maskeleme denetimi, pencere koruma bayrağı, üretim ve oturum temizliği sınandı.
 - M6 için iki seçenek karşılaştırıldı, üç senaryo tamamlandı, sıfırlama ve ekran yeniden oluşturulduğunda seçimin korunması sınandı.
 - Konum izni reddi ve uygulama ayarlarından geri dönüş doğrulandı. Hassas ve yaklaşık konum izinleri kaldırıldı. Test paketi kaldırıldı, v0.6.0 tablette bırakıldı.
-
-## Sırada
-
-M8 öncesinde TalkBack kontrolü ve imzalama planı gözden geçirilecek. Yayın için ayrıca onay gerekli.
-
-GitHub main, Samsung test kaydı dahil M6 sonuna kadar güncel. v0.6.0 etiketi sürüm commit’inde. M7 yerelde.

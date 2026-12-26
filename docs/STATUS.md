@@ -9,7 +9,16 @@ M7 ile **Özet → Raporu önizle → TXT kaydet** akışı eklendi. Örnek rapo
 - Android 17 / API 37 ilk telefon koşusunda uygulama başlatma zaman aşımı nedeniyle Android tarafından kapatıldı. Aynı sırada sistem uygulamalarında da yanıt vermeme olayları görüldü. Geniş pencerede (1280 × 800 dp) ve telefon tekrarında (1080 × 2400 px) 16’şar test geçti. İlk açılış sorununun kesin nedeni doğrulanmadı.
 - API 26 belge seçicisinde örnek TXT kaydedildi. Önizlemeyle dosyanın 709 baytlık UTF-8 içeriği birebir eşleşti. Bu deneme, son kaynak erişimi düzeltmesinden önce yapıldı. Son derlemede önizleme ve iptal testleri tekrarlandı.
 - Debug derlemesi başarılı. Lint 0 hata ve 5 sürüm uyarısı bildirdi. İmza doğrulandı. APK ve kurgusal TXT örneği yerelde artifacts klasöründe.
-- M7 fiziksel tablet, gerçek tarama ve TalkBack ile manuel okuma testleri bekliyor. M7 testleri yalnızca hedef emülatöre gönderildi.
+
+## M7 Samsung tablet doğrulaması
+
+Android 16 / API 36 üzerinde uygulama verileri temizlenmeden v0.6.0 sürümünden v0.9.0 debug sürümüne geçildi. ReportTest, EducationLabTest, PasswordLabTest, HistoryDatabaseTest, HistoryUiTest ve NavigationTest sınıflarındaki 16 test 29,7 saniyede geçti.
+
+- Android dosya seçicisinde iptal edildiğinde önizleme korundu. Yerel İndirilenler klasörüne kaydedilen 709 baytlık kurgusal UTF-8 raporun SHA-256 özeti önizlemeyle eşleşti. Test dosyası kaldırıldı.
+- Başarılı gerçek tarama sonrasında cihaz raporu açıldı. Kaynak, puanlama ve öneri alanları doğrulandı. Önizlemede örnek etiketi veya MAC adresi biçiminde bir değer bulunmadı. Gerçek rapor dışa aktarılmadı.
+- Tarama ve önizleme oturumunda gfxinfo 275 kareden 9 tanesini gecikmeli bildirdi (%3,27). 95. yüzdelik 11 ms idi. Bu tek debug oturumu karşılaştırmalı performans ölçümü değildir.
+- Test paketi kaldırıldı. Başlangıçta açık olan konum izinleri ve kapalı olan geçmiş tercihi korundu. Uygulama boş özet ekranında bırakıldı.
+- TalkBack ile manuel sesli okuma testi bekliyor.
 
 ## Önceki sürüm · v0.6.0 Samsung tablet doğrulaması
 
@@ -23,6 +32,6 @@ Android 16 / API 36 üzerinde v0.2.0, uygulama verileri temizlenmeden v0.6.0 deb
 
 ## Sırada
 
-M8 öncesinde fiziksel cihaz doğrulaması ve imzalama planı gözden geçirilecek. Yayın için ayrıca onay gerekli.
+M8 öncesinde TalkBack kontrolü ve imzalama planı gözden geçirilecek. Yayın için ayrıca onay gerekli.
 
 GitHub main, Samsung test kaydı dahil M6 sonuna kadar güncel. v0.6.0 etiketi sürüm commit’inde. M7 yerelde.

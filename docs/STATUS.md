@@ -10,9 +10,17 @@ M8, release/1.0.0 dalında. [Sürüm notları](RELEASE_NOTES.md) ve [imzalama k�
 - İmzalı APK ayrı ve temiz API 26 emülatörüne kuruldu. Örnek veriler, rapor önizlemesi, ağ listesi, 7/8 analiz kapsamı, parola ekranı ve eğitim seçimi doğrulandı. Aynı APK tekrar kuruldu ve açıldı. Bu test eski debug sürümünden geçişi kapsamaz.
 - Çıktı `artifacts/WiFiSecurityLab-v1.0.0-release.apk`. SHA-256 değeri `e0549b76e6d0b304517373ab806e600239efc43f07b22078ebb633e79951606e`.
 
+## M8 fiziksel cihaz ve erişilebilirlik doğrulaması
+
+- Samsung tablet (Android 16, API 36) üzerinde önceki debug kurulumu ve uygulama içi verileri onayla kaldırıldı. İmzalı 1.0.0 temiz kuruldu. İlk açılışta 653 ms ölçüldü. Bu tek ölçüm performans kıyaslaması değildir. Kurulu APK ile yerel yayın çıktısının SHA-256 değerleri eşleşti.
+- Doğrudan yayın uygulamasında örnek ağlar, 7/8 analiz kapsamı, rapor önizlemesi, parola üretimi, sekme değişiminde temizleme, eğitim seçimi ve geçmişin kapalı olduğu kontrol edildi. Örnek rapor metninin özeti referans dosyayla eşleşti. FLAG_SECURE parola ekranında etkin, özette devre dışıydı.
+- Geçici konum izinleriyle gerçek Wi-Fi taraması ve cihaz raporu önizlemesi doğrulandı. Raporda örnek etiketi ve MAC adresi biçiminde değer görülmedi. Gerçek rapor kaydedilmedi. Konum izinleri kaldırıldı ve geçmiş kapalı bırakıldı.
+- Yatay düzende 1408 × 880 dp ve sistem yazı ölçeği 1,15 ile Özet, rapor penceresi, Ağlar, Analiz, Parola ve Eğitim görünümlerinde 68 etkin tıklanabilir öğe gözlendi. Tekrarlanan gezinti öğeleri sayıya dahildir. Her öğe odaklanabilir durumdaydı, kendi üzerinde veya alt öğelerinde metin ya da açıklama vardı ve sınırları en az 48 × 48 dp idi.
+- Samsung TalkBack ilk açılışta eğitim ekranını gösterdi. Uygulamaya dönülerek TalkBack servisi ve dokunarak keşif etkinliği doğrulandı. Sekme tuşuyla odak hareketi denendi. Kullanıcı uygulama etiketlerini anlaşılır duyduğunu bildirdi. Önceki erişilebilirlik ayarları geri yüklendi. Bu kontrol tüm ekranlarda sesli okuma sırasını veya tüm erişilebilirlik gereksinimlerini kapsamaz.
+
 ## Dağıtım öncesi
 
-Bağımsız anahtar yedeği ve kurtarma doğrulaması, imzalı sürümün fiziksel cihaz kontrolü, TalkBack testi ve yayın onayı bekliyor. Tabletteki debug kurulumu korunuyor.
+Yayın anahtarının bağımsız parolalı PKCS12 yedeği depo dışında oluşturuldu. Yedekten açılan özel anahtarla imzalanan rastgele test verisi asıl yayın sertifikasıyla doğrulandı. Yedek aynı bilgisayarda olduğundan ayrıca çevrimdışı kopya önerilir. Dağıtım ve yayın için onay bekleniyor.
 
 ## Önceki sürüm · v0.9.0
 
@@ -34,7 +42,7 @@ Android 16 / API 36 üzerinde uygulama verileri temizlenmeden v0.6.0 sürümünd
 - Başarılı gerçek tarama sonrasında cihaz raporu açıldı. Kaynak, puanlama ve öneri alanları doğrulandı. Önizlemede örnek etiketi veya MAC adresi biçiminde bir değer bulunmadı. Gerçek rapor dışa aktarılmadı.
 - Tarama ve önizleme oturumunda gfxinfo 275 kareden 9 tanesini gecikmeli bildirdi (%3,27). 95. yüzdelik 11 ms idi. Bu tek debug oturumu karşılaştırmalı performans ölçümü değildir.
 - Test paketi kaldırıldı. Başlangıçta açık olan konum izinleri ve kapalı olan geçmiş tercihi korundu. Uygulama boş özet ekranında bırakıldı.
-- TalkBack ile manuel sesli okuma testi bekliyor.
+- Bu sürümde ertelenen TalkBack kontrolü M8 fiziksel cihaz doğrulamasında gerçekleştirildi.
 
 ## Önceki sürüm · v0.6.0 Samsung tablet doğrulaması
 

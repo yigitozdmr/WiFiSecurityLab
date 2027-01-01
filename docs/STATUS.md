@@ -2,6 +2,12 @@
 
 [GitHub sürümü](https://github.com/yigitozdmr/WiFiSecurityLab/releases/tag/v1.0.0) · [Türkçe sürüm notları](RELEASE_NOTES.md) · [İmzalama kılavuzu](RELEASE.md)
 
+## M10 · Düzeltme rehberi (yayımlanmadı)
+
+- Debug derlemesi ve 48 JVM testi geçti. Lint 0 hata ve 20 uyarı verdi. Önceki adıma göre 3 yeni uyarı var: Türkçe metinlerde iki hatalı yazım uyarısı ve bir Kotlin yazım önerisi.
+- Samsung SM-X400 tablette (Android 16, yatay) 21 cihaz testinin ilk koşusunda 19'u geçti, 1'i kaldı, DeviceScanTest gerçek tarama kapalı olduğu için atlandı. Kalan layoutFitsWindow testi, aşağı kayan iki sütunlu bölümü kaydırmadan arıyordu. Test kaydırma adımıyla güncellendi ve tek başına yeniden koşulduğunda geçti. Tüm takım yeniden koşulmadı.
+- Modem menüleri gerçek bir modemde denenmedi. Sorunlu bir gerçek ağda düzeltme ve tekrar kontrol akışı henüz doğrulanmadı.
+
 ## M9 · Benim ağım (yayımlanmadı)
 
 - Debug derlemesi ve 41 JVM testi geçti. Lint 0 hata ve 17 uyarı verdi. 15 uyarı kütüphane sürümleriyle ilgili. Bu değişiklikten gelen 2 uyarı, sayı içeren metinlerde çoğul biçim önerisidir. Türkçede sayıdan sonra tekil biçim kullanıldığı için metinler korundu.

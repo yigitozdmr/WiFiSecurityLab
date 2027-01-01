@@ -76,3 +76,4 @@ Protokol ayrımları için [Android WPA3 ve Enhanced Open](https://source.androi
 - Aynı adla hem parolalı hem parolasız yayın görülürse uyarı verilir. Bu gözlem sahte ağ kanıtı değildir.
 - Kurumsal, OWE ve belirsiz ağlarda olumlu sonuç gösterilmez.
 - API 33 altında WPS ilan eden açık ağlar belirsiz görünüyordu. Sınıflandırma bu ağları açık olarak gösterecek şekilde düzeltildi.
+- Debug derlemesi `dev.wifisecuritylab.app.debug` kimliğini kullanır. Böylece testler, cihazdaki imzalı sürümü ve verilerini kaldırmadan çalışır.

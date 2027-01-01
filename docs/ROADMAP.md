@@ -10,5 +10,6 @@
 | M6 · 0.6 | Yalıtılmış savunma eğitimi ve sentetik senaryolar |
 | M7 · 0.9 | Maskelenmiş raporlar, performans, erişilebilirlik ve uyumluluk |
 | M8 · 1.0 | Onaylı imzalama, sürüm doğrulaması ve dağıtım |
+| M9 · 1.1 | Benim ağım: bağlı ağı tanıma, sorunlar ve kısa çözüm önerileri |
 
 M2 öncesinde [tarama kısıtlarını](https://developer.android.com/develop/connectivity/wifi/wifi-scan) ve [izinleri](https://developer.android.com/develop/connectivity/wifi/wifi-permissions) yeniden doğrula. Samsung tablet üzerinde izin reddi, konum kapalı, tarama reddi ve yeniden açılış senaryolarını dene.

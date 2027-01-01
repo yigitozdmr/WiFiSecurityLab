@@ -18,6 +18,12 @@ WifiScanner, Android verilerini Protocol ve LegacyOption değerlerine dönüşt�
 
 Overview, AnalysisReport nesnesini ilk kullanımda oluşturur ve aynı veri kümesi için bellekte tutar. Yeni sonuçlar geldiğinde filtre ve açık ayrıntılar sıfırlanır. Sonuçlar yenilenemezse tarama ekranının önceki veri uyarısı ve zaman damgası geçerlidir. Analiz yeni bir tarama başlatmaz ve kayıt oluşturmaz.
 
+## Benim ağım
+
+WifiScanner güncel tarama sonuçlarını aldıktan sonra bağlı erişim noktasının BSSID değerini okur. connectionOf bu değeri yalnızca güncel kayıtlarla eşleştirir ve None, Unverified veya Known döndürür. Eski kayıtlardan sonuç üretilmez.
+
+domain/home içindeki checkHome, Android bağımlılığı olmadan bağlı ağı ve aynı adı taşıyan erişim noktalarını değerlendirir. HomeIssue sırası düzeltme önceliğini belirtir. feature/home bu sonucu Türkçe kaynaklarla gösterir. Rapor ve geçmiş bağlantı bilgisini okumaz.
+
 ## M4 dashboard ve geçmiş
 
 Risk dağılımı M3 AnalysisReport sonuçlarını, sinyal grafiği ve satır simgeleri aynı Signal eşiklerini kullanır. Özet ekranı yalnızca mevcut taramayı gösterir. Geçmiş görünümü ayrı bir navigasyon hedefidir.

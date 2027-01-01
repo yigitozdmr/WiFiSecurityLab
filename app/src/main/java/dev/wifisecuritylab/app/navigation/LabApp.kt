@@ -50,6 +50,7 @@ fun LabApp(model: OverviewViewModel = viewModel()) {
     val state by model.state.collectAsStateWithLifecycle()
     val history by model.history.collectAsStateWithLifecycle(initialValue = null)
     val historyError by model.historyError.collectAsStateWithLifecycle()
+    val home by model.home.collectAsStateWithLifecycle()
     val overview = state.overview
     val startScan = rememberScanAction(model)
     MaterialTheme(colorScheme = LabColors) {
@@ -89,7 +90,10 @@ fun LabApp(model: OverviewViewModel = viewModel()) {
                                         if (page == Page.Home) {
                                             ScanControls(state, startScan, model::showExamples,
                                                 R.string.home_intro, R.string.check_network)
-                                            if (state.demo || state.refreshedAtMs != null) MyNetwork(overview)
+                                            if (state.demo || state.refreshedAtMs != null) {
+                                                MyNetwork(state, home, model::answerOwnership, startScan,
+                                                    onPassword = { navigate(Page.Password) })
+                                            }
                                         } else if (page == Page.Networks || page == Page.Analysis) {
                                             ScanControls(state, startScan, model::showExamples)
                                         }

@@ -12,5 +12,6 @@
 | M8 · 1.0 | Onaylı imzalama, sürüm doğrulaması ve dağıtım |
 | M9 · 1.1 | Benim ağım: bağlı ağı tanıma, sorunlar ve kısa çözüm önerileri |
 | M10 · 1.1 | Düzeltme rehberi: ağ sahipliği, modem adımları, tekrar kontrol ve ortak ağ önerileri |
+| M11 · 1.1 | Sade arayüz: üç sekme, kısa metinler, açık ve koyu tema, adım adım düzeltme |
 
 M2 öncesinde [tarama kısıtlarını](https://developer.android.com/develop/connectivity/wifi/wifi-scan) ve [izinleri](https://developer.android.com/develop/connectivity/wifi/wifi-permissions) yeniden doğrula. Samsung tablet üzerinde izin reddi, konum kapalı, tarama reddi ve yeniden açılış senaryolarını dene.

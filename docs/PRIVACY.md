@@ -2,9 +2,9 @@
 
 Cihaz modu açılışta tarama yapmaz. Android'in Wi-Fi taraması hassas konum izni gerektirir. Uygulama konum koordinatı okumaz. İnternet ve arka plan konumu izni yoktur.
 
-SSID ve BSSID konum hakkında ipucu verebilir. BSSID satır açıldığında görünür. Ağ ayrıntıları yalnızca oturum belleğinde bulunur. Temizle düğmesi, mod değişimi, izin kaybı veya süreç sonu bu ayrıntıları kaldırır. Ağ verileri uygulama günlüklerine yazılmaz.
+SSID ve BSSID konum hakkında ipucu verebilir. BSSID satır açıldığında görünür. Ağ ayrıntıları yalnızca oturum belleğinde bulunur. Çevrem ekranındaki Temizle düğmesi, mod değişimi, izin kaybı veya süreç sonu bu ayrıntıları kaldırır. Ağ verileri uygulama günlüklerine yazılmaz.
 
-Benim ağım sonucu için tarama sırasında bağlı erişim noktasının BSSID değeri okunur ve güncel sonuçlarla eşleştirilir. Modem adresini gösterebilmek için bağlantının yerel ağ geçidi de okunur. Bu bilgiler, "Bu ağ sizin mi?" cevabı ve önceki kontrolle karşılaştırma yalnızca oturum belleğinde kalır. Rapora ve geçmişe eklenmez. Modem sayfası yalnızca düğmeye bastığınızda tarayıcınızda açılır.
+Ağım sonucu için tarama sırasında bağlı erişim noktasının BSSID değeri okunur ve güncel sonuçlarla eşleştirilir. Modem adresini gösterebilmek için bağlantının yerel ağ geçidi de okunur. Bu bilgiler, "Bu ağ senin mi?" cevabı ve önceki kontrolle karşılaştırma yalnızca oturum belleğinde kalır. Rapora ve geçmişe eklenmez. Modem sayfası yalnızca düğmeye bastığınızda tarayıcınızda açılır.
 
 Geçmiş varsayılan olarak kapalıdır. Açıldıktan sonra en son 30 başarılı cihaz taramasının zamanı, toplam erişim noktası, açık ağ, yüksek veya kritik riskli ağ ve puanlanamayan ağ sayıları cihazda saklanır. Bu zamanlar kullanım alışkanlıkları hakkında ipucu verebilir. Kayıtlar uygulamanın özel Room veritabanındadır. Ayrı bir veritabanı şifrelemesi uygulanmaz. Yedekleme ve cihaz aktarımı devre dışıdır.
 

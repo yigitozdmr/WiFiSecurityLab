@@ -68,7 +68,7 @@ Protokol ayrımları için [Android WPA3 ve Enhanced Open](https://source.androi
 
 ## v1.1 · Benim ağım
 
-- Proje sahibi uygulamanın yönünü ev Wi-Fi güvenliği yardımcısı olarak belirledi. Özet ekranı önce bağlı olunan ağı, sonra çevredeki ağları gösterir.
+- Proje sahibi uygulamanın yönünü ev Wi-Fi güvenliği yardımcısı olarak belirledi. İlk sürümde özet ekranı önce bağlı olunan ağı, sonra çevredeki ağları gösteriyordu. Bu düzen sade arayüz kararıyla değişti.
 - Bağlı ağ için WifiManager.connectionInfo kullanılır. Bu çağrı API 31'den beri kullanımdan kaldırılmak üzere işaretlidir. Mevcut izinlerle çalıştığı için seçildi. ConnectivityManager yolu ACCESS_NETWORK_STATE iznini gerektirir.
 - Ağ adı ve BSSID kaydedilmez. Ev ağını hatırlamak ayrı bir gizlilik kararı gerektirir.
 - Modemler aynı adı birden çok bantta yayınlayabilir. Bir banttaki zayıf ayar tüm ağın sorunu sayılır. Gizli adlar gruplanmaz. Aynı adı taşıyan ilgisiz bir ağ da gruba girebilir.
@@ -85,3 +85,13 @@ Protokol ayrımları için [Android WPA3 ve Enhanced Open](https://source.androi
 - Menü adları üretici veya internet sağlayıcısı kılavuzlarından alındı: [TP-Link Archer AX73](https://www.tp-link.com/us/user-guides/archer-ax73_v1/chapter-6-wireless-settings), [TP-Link EX520v](https://turktelekom.com.tr/tt-destek/Documents/TP-Link-EX520v-fiber-modem-kullanim-kilavuzu.pdf), [Vestel EGW9350](https://www.turktelekom.com.tr/tt-destek/Documents/Vestel-EGW9350-fiber-modem-kullanim-kilavuzu.pdf), [Huawei LG8245X6](https://www.turktelekom.com.tr/tt-destek/Documents/Huawei-LG8245X6-50-fiber-modem-kullanim-kilavuzu.pdf), [Keenetic](https://docs.keenetic.com/eu/hero/kn-1011/tr/14705-latest-wi-fi-security--wpa3-and-owe-setup.html). Menüler gerçek modemlerde denenmedi.
 - WPS menüsü yalnızca TP-Link kılavuzunda bulundu. Huawei kılavuzu şifreleme türünün yerini göstermiyor. Diğer modellerde metin bu belirsizliği belirtir.
 - Ortak ağ önerileri [FTC](https://consumer.ftc.gov/articles/are-public-wi-fi-networks-safe-what-you-need-know) ve [EFF](https://www.eff.org/deeplinks/2020/01/why-public-wi-fi-lot-safer-you-think) açıklamalarına dayanır. Çoğu trafik şifreli olduğu için ortak ağlar genel olarak tehlikeli diye sunulmaz.
+
+## v1.1 · Sade arayüz
+
+- Proje sahibi metinlerin uzun ve fazla olduğunu belirtti. Her ekranda tek başlık, tek kısa satır ve en fazla bir dolgulu ana düğme kullanılır. Ayrıntı dokununca açılır. Uygulama metinleri "sen" diliyle yazılır.
+- Ana ekran yalnızca bağlı ağı gösterir. Çevredeki ağlar ve analiz Çevrem sekmesine, diğer araçlar Araçlar sekmesine taşındı. Hiçbir özellik kaldırılmadı.
+- Sonuç, renk yanında simge ve sözle gösterilir. "Ağın güvende" denmez. Tarama yalnızca ilan edilen ayarları gördüğü için "Sorun görünmüyor" kullanılır.
+- Renkler sistem temasını izler. Dinamik renk kullanılmaz. Böylece uyarı ve sonuç renklerinin kontrastı testle doğrulanabilir.
+- Düzeltme adımları tek tek gösterilir. Kaynağı bulunmayan modem menüsü için yol uydurulmaz, kısa bir arama önerisi yazılır.
+- Yalnızca WPA3 önerisi olan kendi ağında ana düğme "Tekrar kontrol et" olarak kalır. WPA3 adımları metin düğmesiyle açılır.
+- Parola ekranında üretici ilk sırada yer alır. Araçlar menüsündeki başlık parola oluşturmayı vaat eder.

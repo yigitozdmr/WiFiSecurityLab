@@ -2,6 +2,14 @@
 
 [GitHub sürümü](https://github.com/yigitozdmr/WiFiSecurityLab/releases/tag/v1.0.0) · [Türkçe sürüm notları](RELEASE_NOTES.md) · [İmzalama kılavuzu](RELEASE.md)
 
+## M11 · Sade arayüz (yayımlanmadı)
+
+- Debug derlemesi ve 53 JVM testi geçti. Lint 0 hata ve 22 uyarı verdi. 15 uyarı kütüphane sürümleriyle ilgili. Kalanı çoğul biçim ve yazım önerileri ile bir Kotlin yazım önerisidir.
+- Samsung SM-X400 tablette (Android 16, yatay) 28 cihaz testinin 26'sı geçti, 1'i kaldı, DeviceScanTest gerçek tarama kapalı olduğu için atlandı. Kalan risk filtresi testi, ekran dışında kalan filtre satırına dokunuyordu. Test satırı önce görünür alana getirecek şekilde düzeltildi ve tek başına yeniden koşulduğunda geçti. Tüm takım yeniden koşulmadı.
+- Bu koşudan önceki bir deneme, tabletin ekranı kapalı olduğu için geçersiz sayıldı.
+- Telefon görünümü tablette 360 × 740 dp'lik alanda, normal ve %200 yazı boyutuyla, açık ve koyu temada incelendi. Ayrı bir telefon veya emülatörde çalıştırılmadı.
+- Yeni arayüzle gerçek tarama ve gerçek modemde düzeltme henüz denenmedi.
+
 ## M10 · Düzeltme rehberi (yayımlanmadı)
 
 - Debug derlemesi ve 48 JVM testi geçti. Lint 0 hata ve 20 uyarı verdi. Önceki adıma göre 3 yeni uyarı var: Türkçe metinlerde iki hatalı yazım uyarısı ve bir Kotlin yazım önerisi.

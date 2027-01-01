@@ -55,7 +55,8 @@ fun EducationLab(expanded: Boolean) {
     Text(stringResource(R.string.lab_progress, practice.resolved, Exercise.entries.size))
     LinearProgressIndicator(
         progress = { practice.resolved.toFloat() / Exercise.entries.size },
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth(),
+        drawStopIndicator = {},
     )
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Exercise.entries.forEach { exercise ->

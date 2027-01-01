@@ -11,6 +11,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import dev.wifisecuritylab.app.R
+import dev.wifisecuritylab.app.core.designsystem.LocalStatusColors
 import dev.wifisecuritylab.app.core.designsystem.Panel
 import dev.wifisecuritylab.app.domain.analysis.*
 import dev.wifisecuritylab.app.domain.wifi.*
@@ -27,8 +28,8 @@ internal val Risk.label get() = when (this) {
 internal val Risk.color @Composable @ReadOnlyComposable get() = when (this) {
     Risk.CRITICAL -> MaterialTheme.colorScheme.error
     Risk.HIGH, Risk.MODERATE -> MaterialTheme.colorScheme.tertiary
-    Risk.IMPROVABLE -> MaterialTheme.colorScheme.secondary
-    Risk.LOW -> MaterialTheme.colorScheme.primary
+    Risk.IMPROVABLE -> MaterialTheme.colorScheme.primary
+    Risk.LOW -> LocalStatusColors.current.good
     Risk.UNRATED -> MaterialTheme.colorScheme.onSurfaceVariant
 }
 

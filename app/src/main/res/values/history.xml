@@ -21,4 +21,7 @@
     <string name="priority_tip">Önce kendi ağında parola olup olmadığına, sonra WEP, WPA ve TKIP seçeneklerine bak.</string>
     <string name="unknown_tip">Puanlanamayan ağların ayarlarını ayrıca kontrol et.</string>
     <string name="all_rated_tip">Puan, parola gücünü ve modemin güncelliğini kapsamaz.</string>
+    <string name="priority_short">Önce kendi ağının ayarına bak.</string>
+    <string name="unknown_short">Belirsiz ağları ayrıca kontrol et.</string>
+    <string name="all_rated_short">Puan, parola gücünü kapsamaz.</string>
 </resources>

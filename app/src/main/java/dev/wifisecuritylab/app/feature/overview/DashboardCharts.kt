@@ -27,11 +27,12 @@ internal fun RiskSummary(data: Overview) {
             counts[risk]?.let { CountBar(stringResource(risk.label), it, data.networks.size, risk.color) }
         }
         val tip = when {
-            priority > 0 -> R.string.priority_tip
-            Risk.UNRATED in counts -> R.string.unknown_tip
-            else -> R.string.all_rated_tip
+            priority > 0 -> R.string.priority_short
+            Risk.UNRATED in counts -> R.string.unknown_short
+            else -> R.string.all_rated_short
         }
-        Text(stringResource(tip), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(stringResource(tip), style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -53,6 +54,6 @@ internal fun CountBar(label: String, count: Int, total: Int, color: Color) {
             Text(count.toString(), color = color)
         }
         LinearProgressIndicator(progress = { count.toFloat() / total.coerceAtLeast(1) },
-            modifier = Modifier.fillMaxWidth(), color = color)
+            modifier = Modifier.fillMaxWidth(), color = color, drawStopIndicator = {})
     }
 }

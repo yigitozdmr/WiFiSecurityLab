@@ -17,7 +17,8 @@ class EducationLabTest {
     }
 
     @Test fun compareCorrectAndReset() {
-        ui.onNodeWithTag("nav-Education").performClick()
+        ui.onNodeWithTag("nav-Tools").performClick()
+        ui.onNodeWithTag("tool-Education").performClick()
         if (ui.activity.resources.configuration.screenWidthDp >= 840) {
             ui.onNodeWithTag("education-wide").assertExists()
         }
@@ -38,7 +39,8 @@ class EducationLabTest {
     }
 
     @Test fun selectedCaseSurvivesRecreation() {
-        ui.onNodeWithTag("nav-Education").performClick()
+        ui.onNodeWithTag("nav-Tools").performClick()
+        ui.onNodeWithTag("tool-Education").performClick()
         choose("WPA2 ve WPA3")
         choose("WPA2/WPA3 geçiş modu")
         ui.activityRule.scenario.recreate()

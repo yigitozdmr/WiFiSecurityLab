@@ -11,7 +11,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import dev.wifisecuritylab.app.R
-import dev.wifisecuritylab.app.core.designsystem.LabColors
+import dev.wifisecuritylab.app.core.designsystem.LocalStatusColors
 import dev.wifisecuritylab.app.core.designsystem.Panel
 import dev.wifisecuritylab.app.domain.analysis.*
 import dev.wifisecuritylab.app.domain.wifi.*
@@ -25,12 +25,12 @@ internal val Risk.label get() = when (this) {
     Risk.UNRATED -> R.string.risk_unrated
 }
 
-internal val Risk.color get() = when (this) {
-    Risk.CRITICAL -> LabColors.error
-    Risk.HIGH, Risk.MODERATE -> LabColors.tertiary
-    Risk.IMPROVABLE -> LabColors.secondary
-    Risk.LOW -> LabColors.primary
-    Risk.UNRATED -> LabColors.onSurfaceVariant
+internal val Risk.color @Composable @ReadOnlyComposable get() = when (this) {
+    Risk.CRITICAL -> MaterialTheme.colorScheme.error
+    Risk.HIGH, Risk.MODERATE -> MaterialTheme.colorScheme.tertiary
+    Risk.IMPROVABLE -> MaterialTheme.colorScheme.primary
+    Risk.LOW -> LocalStatusColors.current.good
+    Risk.UNRATED -> MaterialTheme.colorScheme.onSurfaceVariant
 }
 
 internal val Protocol.explanation get() = when (this) {
@@ -83,9 +83,9 @@ private fun Coverage(report: AnalysisReport) {
     Panel {
         Text(stringResource(R.string.coverage), style = MaterialTheme.typography.titleMedium)
         Text(stringResource(R.string.ratio, report.ratedCount, report.entries.size),
-            style = MaterialTheme.typography.headlineLarge, color = LabColors.primary)
+            style = MaterialTheme.typography.headlineLarge, color = MaterialTheme.colorScheme.primary)
         Text(stringResource(R.string.finding, report.entries.count { it.second.protocol == Protocol.OPEN }))
-        Text(stringResource(R.string.scope), color = LabColors.onSurfaceVariant)
+        Text(stringResource(R.string.scope), color = MaterialTheme.colorScheme.onSurfaceVariant)
         TextButton(onClick = { expanded = !expanded }) { Text(stringResource(R.string.method)) }
         if (expanded) Text(stringResource(R.string.method_text))
     }
@@ -95,7 +95,7 @@ private fun Coverage(report: AnalysisReport) {
 private fun Finding(point: AccessPoint, assessment: Assessment) {
     var expanded by remember { mutableStateOf(false) }
     val risk = assessment.risk
-    Panel {
+    Panel(Modifier.testTag("finding")) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(point.name.ifBlank { stringResource(R.string.hidden) }, Modifier.weight(1f),
                 style = MaterialTheme.typography.titleMedium)
@@ -106,7 +106,7 @@ private fun Finding(point: AccessPoint, assessment: Assessment) {
         }
         Text(stringResource(risk.label), color = risk.color)
         Text(stringResource(R.string.details, point.channel?.toString() ?: "—", stringResource(point.protocol.title)),
-            color = LabColors.onSurfaceVariant)
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
         OutlinedButton(onClick = { expanded = !expanded }, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(if (expanded) R.string.hide_details else R.string.show_details))
         }
@@ -118,12 +118,12 @@ private fun Finding(point: AccessPoint, assessment: Assessment) {
 private fun Evidence(point: AccessPoint, assessment: Assessment) {
     val protocol = stringResource(point.protocol.title)
     val legacy = assessment.legacy.joinToString(" / ") { it.name }
-    Text(stringResource(R.string.observation), color = LabColors.primary)
+    Text(stringResource(R.string.observation), color = MaterialTheme.colorScheme.primary)
     Text(listOf(protocol, legacy).filter { it.isNotBlank() }.distinct().joinToString(" · "))
     point.bssid?.let { Text(stringResource(R.string.bssid, it)) }
     point.seenAtMs?.let { Text(stringResource(R.string.seen, formatTime(it))) }
-    HorizontalDivider(color = LabColors.surfaceVariant)
-    Text(stringResource(R.string.interpretation), color = LabColors.primary)
+    HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
+    Text(stringResource(R.string.interpretation), color = MaterialTheme.colorScheme.primary)
     Text(stringResource(point.protocol.explanation))
     assessment.baseScore?.let {
         Text(stringResource(R.string.base_points, protocol, it))
@@ -131,7 +131,7 @@ private fun Evidence(point: AccessPoint, assessment: Assessment) {
             Text(stringResource(R.string.legacy_cap, legacy, Assessment.LEGACY_LIMIT))
         }
     }
-    Text(stringResource(R.string.guidance), color = LabColors.primary)
+    Text(stringResource(R.string.guidance), color = MaterialTheme.colorScheme.primary)
     if (assessment.legacy.isNotEmpty()) Text(stringResource(R.string.legacy_advice))
     Text(stringResource(point.protocol.advice))
 }

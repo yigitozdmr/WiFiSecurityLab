@@ -18,11 +18,14 @@ class DeviceScanTest {
         val app = ui.activity.packageName
         automation.grantRuntimePermission(app, Manifest.permission.ACCESS_COARSE_LOCATION)
         automation.grantRuntimePermission(app, Manifest.permission.ACCESS_FINE_LOCATION)
-        ui.onNodeWithText("Ağımı kontrol et").performClick()
+        ui.onNodeWithText("Kontrol et").performClick()
+        ui.onNodeWithTag("nav-Networks").performClick()
         ui.waitUntil(timeoutMillis = 30_000) {
             ui.onAllNodesWithTag("scan-FRESH").fetchSemanticsNodes().isNotEmpty()
         }
-        ui.onNodeWithText("Temizle").performClick()
+        ui.onNodeWithText("Temizle").performScrollTo().performClick()
+        ui.onNodeWithTag("scan-IDLE").assertExists()
+        ui.onNodeWithTag("nav-Home").performClick()
         ui.onNodeWithTag("scan-IDLE").assertExists()
     }
 }

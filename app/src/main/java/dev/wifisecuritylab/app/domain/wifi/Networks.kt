@@ -82,15 +82,23 @@ fun classify(capabilities: String, sae: Boolean = false, psk: Boolean = false,
 sealed interface Connection {
     data object None : Connection
     data object Unverified : Connection
-    data class Known(val point: AccessPoint) : Connection
+    data class Known(val point: AccessPoint, val gateway: String? = null) : Connection
 }
 
 private const val NO_BSSID = "00:00:00:00:00:00"
 
-fun connectionOf(bssid: String?, points: List<AccessPoint>): Connection {
+fun connectionOf(bssid: String?, points: List<AccessPoint>, gateway: String? = null): Connection {
     if (bssid == null || bssid == NO_BSSID) return Connection.None
     val point = points.firstOrNull { it.bssid.equals(bssid, ignoreCase = true) }
-    return point?.let(Connection::Known) ?: Connection.Unverified
+    return point?.let { Connection.Known(it, gateway) } ?: Connection.Unverified
+}
+
+/** Formats Android's little-endian address. Only private addresses can belong to a home router. */
+fun privateGateway(address: Int): String? {
+    val parts = List(4) { address ushr (it * 8) and 0xff }
+    val private = parts[0] == 10 || (parts[0] == 172 && parts[1] in 16..31) ||
+        (parts[0] == 192 && parts[1] == 168)
+    return if (private) parts.joinToString(".") else null
 }
 
 data class Overview(

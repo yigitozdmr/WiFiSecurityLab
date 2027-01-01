@@ -4,7 +4,7 @@ Tek `:app` modülü içinde Compose, Navigation Compose, Hilt ve ViewModel kulla
 
 DemoCatalog yalnızca kurgusal AccessPoint nesneleri üretir. Overview protokol sayılarını ve en yüksek dBm değerini türetir. Kullanıcı örnekleri kapatınca tüm ekranlar aynı boş duruma geçer.
 
-600 dp altında alt navigasyon, 600 dp ve üzerinde yan navigasyon, 840 dp ve üzerinde çift sütunlu özet kullanılır. Eşikler kullanılabilir pencere genişliğine uygulanır.
+600 dp altında alt navigasyon, 600 dp ve üzerinde yan navigasyon, 840 dp ve üzerinde çift sütunlu analiz kullanılır. Eşikler kullanılabilir pencere genişliğine uygulanır.
 
 M2'de uygulama cihaz modunda açılır. OverviewViewModel, Scanner üzerinden tek bir istek çalıştırır. Hilt ile sağlanan WifiScanner dinleyiciyi isteğin öncesinde kaydeder ve işlem bittiğinde, 20 saniye dolduğunda veya uygulama durduğunda kaldırır. Android 9+ için uygulama içi kota kayan 120 saniyede dört istektir. Sistem ayrıca kısıtlayabilir.
 
@@ -24,9 +24,23 @@ WifiScanner güncel tarama sonuçlarını aldıktan sonra bağlı erişim noktas
 
 domain/home içindeki checkHome, Android bağımlılığı olmadan bağlı ağı ve aynı adı taşıyan erişim noktalarını değerlendirir. HomeIssue sırası düzeltme önceliğini belirtir. feature/home bu sonucu Türkçe kaynaklarla gösterir. Rapor ve geçmiş bağlantı bilgisini okumaz.
 
+HomeSession aynı ağın art arda yapılan kontrollerini ve "Bu ağ senin mi?" cevabını bellekte tutar. Bağlantı geçici olarak koparsa oturum korunur. Başka bir ağa geçildiğinde cevap ve karşılaştırma sıfırlanır. Önceki kontrolde görülen bir bant yeni taramada yoksa hiçbir sorun düzelmiş sayılmaz. HomeScreen cevaba göre kontrol listesini veya ortak ağ önerilerini gösterir.
+
+Kontrolden önceki bütün durumlar ScanPage içinde tek simge, başlık ve düğmeyle gösterilir. Ağım ve boş Çevrem ekranı bu bileşeni ortak kullanır. Yenileme başarısız olursa eski sonuç güncel gibi gösterilmez, zamanıyla birlikte "Önceki sonuç" satırında kalır.
+
+domain/home içindeki fixSteps, sorunlardan düzeltme adımlarını üretir. FixFlow her adımı ayrı ekranda gösterir. Adım numarası ve modem seçimi ekran döndürmede korunur. Son adım yeni taramayı başlatır. Örnek veride tarama yapılmaz.
+
+## Gezinme ve tema
+
+LabApp üç ana hedef içerir: Home, Networks ve Tools. Parola, eğitim, geçmiş ve ayarlar Tools altındaki alt sayfalardır. Düzeltme akışında alt menü gizlenir, yan menü kalır. Menüler sistem çubuğu alanını kendi renkleriyle doldurur, içerik bu alanın dışında tutulur.
+
+FocusPage ana düğmeleri kayan içeriğin altında sabit tutar. Yazı ölçeği 1,3'ü aşarsa veya alan 360 dp'den alçaksa düğmeler içerikle birlikte kayar. DemoBar kayan alanın dışında durur. Çevrem, ağ listesini ve analizi iki bölümde gösterir.
+
+LabTheme sistemin açık veya koyu ayarını izler. Material rollerinde karşılığı olmayan sonuç renkleri LocalStatusColors ile taşınır. ThemeTest iki temada metin kontrastını doğrular.
+
 ## M4 dashboard ve geçmiş
 
-Risk dağılımı M3 AnalysisReport sonuçlarını, sinyal grafiği ve satır simgeleri aynı Signal eşiklerini kullanır. Özet ekranı yalnızca mevcut taramayı gösterir. Geçmiş görünümü ayrı bir navigasyon hedefidir.
+Risk dağılımı M3 AnalysisReport sonuçlarını, sinyal grafiği ve satır simgeleri aynı Signal eşiklerini kullanır. Analiz bölümü yalnızca mevcut taramayı gösterir. Geçmiş, Araçlar altındaki ayrı bir sayfadır.
 
 OverviewViewModel bir tarama tamamlandığında summaryOrNull ile kalıcı şemaya uygun toplu sayaçları üretir. ScanHistory arabirimi ham ağ nesnesi kabul etmez. LocalHistory, Room sorgularını Flow üzerinden arayüze iletir. HistoryDao yazma işleminde kayıt iznini yeniden okur ve kayıt sayısını aynı işlemde sınırlar. Kapatma ve silme de tek işlemde tamamlanır.
 

@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.wifisecuritylab.app.data.wifi.Scanner
 import dev.wifisecuritylab.app.domain.history.*
+import dev.wifisecuritylab.app.domain.home.HomeSession
 import dev.wifisecuritylab.app.domain.wifi.*
 import javax.inject.Inject
 import kotlinx.coroutines.Job
@@ -62,10 +63,18 @@ class OverviewViewModel @Inject constructor(
 
     private val _state = MutableStateFlow(ScanState())
     val state = _state.asStateFlow()
+    private val _home = MutableStateFlow(HomeSession())
+    val home = _home.asStateFlow()
     private var scanJob: Job? = null
+
+    /** Null asks the question again. */
+    fun answerOwnership(owned: Boolean?) {
+        _home.value = _home.value.copy(owned = owned)
+    }
 
     fun showExamples(enabled: Boolean) {
         scanJob?.cancel()
+        _home.value = if (enabled) HomeSession().after(samples.overview) else HomeSession()
         _state.value = if (enabled) ScanState(overview = samples.overview, demo = true) else ScanState()
     }
 
@@ -75,6 +84,8 @@ class OverviewViewModel @Inject constructor(
         _state.value = previous.copy(status = ScanStatus.SCANNING, retryAtElapsedMs = null)
         scanJob = viewModelScope.launch {
             val result = scanner.scan(previous)
+            if (result.status == ScanStatus.DENIED) _home.value = HomeSession()
+            if (result.status == ScanStatus.FRESH) _home.value = _home.value.after(result.overview)
             _state.value = result
             result.summaryOrNull()?.let { summary -> updateHistory { store.record(summary) } }
         }
@@ -83,6 +94,7 @@ class OverviewViewModel @Inject constructor(
     fun permissionLost() {
         if (state.value.demo) return
         scanJob?.cancel()
+        _home.value = HomeSession()
         _state.value = ScanState(ScanStatus.DENIED)
     }
 

@@ -1,55 +1,89 @@
 package dev.wifisecuritylab.app.core.designsystem
 
-import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.*
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
-import dev.wifisecuritylab.app.R
 
-val LabColors = darkColorScheme(
-    primary = Color(0xFF49DBED),
-    onPrimary = Color(0xFF06232D),
-    secondary = Color(0xFFA5AEFF),
-    secondaryContainer = Color(0xFF163B49),
-    onSecondaryContainer = Color(0xFF72ECFF),
-    tertiary = Color(0xFFFFBF75),
-    background = Color(0xFF090E17),
-    surface = Color(0xFF111A28),
-    surfaceContainer = Color(0xFF111A28),
-    surfaceVariant = Color(0xFF202E42),
-    onSurface = Color(0xFFF1F5F9),
-    onBackground = Color(0xFFF1F5F9),
-    onSurfaceVariant = Color(0xFFABBBD0),
+internal val LightColors = lightColorScheme(
+    primary = Color(0xFF2457E6),
+    onPrimary = Color(0xFFFFFFFF),
+    secondary = Color(0xFF12338F),
+    onSecondary = Color(0xFFFFFFFF),
+    secondaryContainer = Color(0xFFDFE7FF),
+    onSecondaryContainer = Color(0xFF12338F),
+    tertiary = Color(0xFFA65300),
+    background = Color(0xFFF5F7FC),
+    onBackground = Color(0xFF141B2B),
+    surface = Color(0xFFFFFFFF),
+    onSurface = Color(0xFF141B2B),
+    onSurfaceVariant = Color(0xFF5B657C),
+    surfaceVariant = Color(0xFFE3E8F2),
+    surfaceContainer = Color(0xFFFFFFFF),
+    surfaceContainerHigh = Color(0xFFFFFFFF),
+    surfaceContainerHighest = Color(0xFFE3E8F2),
+    outline = Color(0xFF7A849B),
+    outlineVariant = Color(0xFFE3E8F2),
 )
 
-@Composable
-fun Panel(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
-    Surface(modifier.fillMaxWidth(), shape = RoundedCornerShape(22.dp)) {
-        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
-    }
-}
+internal val DarkColors = darkColorScheme(
+    primary = Color(0xFF9DB8FF),
+    onPrimary = Color(0xFF0B245F),
+    secondary = Color(0xFFDCE6FF),
+    onSecondary = Color(0xFF0B245F),
+    secondaryContainer = Color(0xFF26365F),
+    onSecondaryContainer = Color(0xFFDCE6FF),
+    tertiary = Color(0xFFFFC27A),
+    background = Color(0xFF0F1420),
+    onBackground = Color(0xFFEFF3FB),
+    surface = Color(0xFF1A2132),
+    onSurface = Color(0xFFEFF3FB),
+    onSurfaceVariant = Color(0xFFA9B4CA),
+    surfaceVariant = Color(0xFF2A3347),
+    surfaceContainer = Color(0xFF1A2132),
+    surfaceContainerHigh = Color(0xFF1A2132),
+    surfaceContainerHighest = Color(0xFF2A3347),
+    outline = Color(0xFF7C88A3),
+    outlineVariant = Color(0xFF2A3347),
+)
 
-@Composable
-fun Notice(title: Int, body: Int) {
-    Panel {
-        Text(stringResource(title), style = MaterialTheme.typography.titleLarge)
-        Text(stringResource(body), color = LabColors.onSurfaceVariant)
-    }
-}
+/** Result colours that Material has no role for. Always shown together with an icon and words. */
+@Immutable
+data class StatusColors(
+    val good: Color,
+    val goodContainer: Color,
+    val warn: Color,
+    val warnContainer: Color,
+    val warnDisc: Color,
+)
 
-@Composable
-fun LoadingPanel() {
-    Panel { LinearProgressIndicator(Modifier.fillMaxWidth()) }
-}
+internal val LightStatus = StatusColors(
+    good = Color(0xFF0E6B4B),
+    goodContainer = Color(0xFFD6F3E6),
+    warn = Color(0xFFA65300),
+    warnContainer = Color(0xFFFFE7CC),
+    warnDisc = Color(0xFFD96A00),
+)
 
+internal val DarkStatus = StatusColors(
+    good = Color(0xFF63DBA6),
+    goodContainer = Color(0xFF153A2E),
+    warn = Color(0xFFFFC27A),
+    warnContainer = Color(0xFF44301A),
+    warnDisc = Color(0xFFFFC27A),
+)
+
+val LocalStatusColors = staticCompositionLocalOf { LightStatus }
+
+/** Follows the system setting. Keep the window colours in values and values-night in step. */
 @Composable
-fun ErrorPanel(retry: () -> Unit) {
-    Panel {
-        Text(stringResource(R.string.load_error), color = LabColors.error)
-        OutlinedButton(onClick = retry) { Text(stringResource(R.string.retry)) }
+fun LabTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
+    CompositionLocalProvider(LocalStatusColors provides if (dark) DarkStatus else LightStatus) {
+        MaterialTheme(colorScheme = if (dark) DarkColors else LightColors, content = content)
     }
 }

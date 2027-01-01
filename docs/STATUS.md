@@ -2,6 +2,28 @@
 
 [GitHub sürümü](https://github.com/yigitozdmr/WiFiSecurityLab/releases/tag/v1.0.0) · [Türkçe sürüm notları](RELEASE_NOTES.md) · [İmzalama kılavuzu](RELEASE.md)
 
+## M11 · Sade arayüz (yayımlanmadı)
+
+- Debug derlemesi ve 53 JVM testi geçti. Lint 0 hata ve 22 uyarı verdi. 15 uyarı kütüphane sürümleriyle ilgili. Kalanı çoğul biçim ve yazım önerileri ile bir Kotlin yazım önerisidir.
+- Samsung SM-X400 tablette (Android 16, yatay) 28 cihaz testinin 26'sı geçti, 1'i kaldı, DeviceScanTest gerçek tarama kapalı olduğu için atlandı. Kalan risk filtresi testi, ekran dışında kalan filtre satırına dokunuyordu. Test satırı önce görünür alana getirecek şekilde düzeltildi ve tek başına yeniden koşulduğunda geçti. Tüm takım yeniden koşulmadı.
+- Bu koşudan önceki bir deneme, tabletin ekranı kapalı olduğu için geçersiz sayıldı.
+- Telefon görünümü tablette 360 × 740 dp'lik alanda, normal ve %200 yazı boyutuyla, açık ve koyu temada incelendi. Ayrı bir telefon veya emülatörde çalıştırılmadı.
+- Yeni arayüzle gerçek tarama ve gerçek modemde düzeltme henüz denenmedi.
+
+### Görsel düzeltmeler
+
+- Ana düğmeler ve örnek etiketi sabitlendi, menüler ekran kenarına uzatıldı, modem menüsü numaralı listeye dönüştü, analiz renkleri ayrıldı.
+- Debug derlemesi ve 53 JVM testi geçti. Lint 0 hata ve 22 uyarı verdi.
+- Android 8.0 / API 26 emülatöründe telefon (480 × 853 dp) ve geniş pencere (1408 × 880 dp) düzenlerinde 31'er test çalıştırıldı. Her düzende 30 test geçti, DeviceScanTest gerçek tarama kapalı olduğu için atlandı.
+- Samsung SM-X400 tablette (Android 16, yatay) etkilenen üç sınıftaki 22 test başlatıldı. 14 test geçti. Ekran zaman aşımıyla kapandığı için 8 test arayüze erişemeden kaldı ve sonuçları geçersiz sayıldı. Bu 8 test emülatörde geçti, tablette yeniden koşulmadı.
+- API 37 emülatörü bellek yetersizliğinden açılmadı.
+
+## M10 · Düzeltme rehberi (yayımlanmadı)
+
+- Debug derlemesi ve 48 JVM testi geçti. Lint 0 hata ve 20 uyarı verdi. Önceki adıma göre 3 yeni uyarı var: Türkçe metinlerde iki hatalı yazım uyarısı ve bir Kotlin yazım önerisi.
+- Samsung SM-X400 tablette (Android 16, yatay) 21 cihaz testinin ilk koşusunda 19'u geçti, 1'i kaldı, DeviceScanTest gerçek tarama kapalı olduğu için atlandı. Kalan layoutFitsWindow testi, aşağı kayan iki sütunlu bölümü kaydırmadan arıyordu. Test kaydırma adımıyla güncellendi ve tek başına yeniden koşulduğunda geçti. Tüm takım yeniden koşulmadı.
+- Modem menüleri gerçek bir modemde denenmedi. Sorunlu bir gerçek ağda düzeltme ve tekrar kontrol akışı henüz doğrulanmadı.
+
 ## M9 · Benim ağım (yayımlanmadı)
 
 - Debug derlemesi ve 41 JVM testi geçti. Lint 0 hata ve 17 uyarı verdi. 15 uyarı kütüphane sürümleriyle ilgili. Bu değişiklikten gelen 2 uyarı, sayı içeren metinlerde çoğul biçim önerisidir. Türkçede sayıdan sonra tekil biçim kullanıldığı için metinler korundu.

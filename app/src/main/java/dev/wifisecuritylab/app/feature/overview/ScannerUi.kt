@@ -2,6 +2,8 @@ package dev.wifisecuritylab.app.feature.overview
 
 import android.Manifest.permission.ACCESS_COARSE_LOCATION
 import android.Manifest.permission.ACCESS_FINE_LOCATION
+import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -9,16 +11,18 @@ import android.os.SystemClock
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LifecycleStartEffect
@@ -31,7 +35,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
 fun formatTime(ms: Long): String = Instant.ofEpochMilli(ms).atZone(ZoneId.systemDefault())
-    .format(DateTimeFormatter.ofPattern("dd.MM · HH:mm:ss"))
+    .format(DateTimeFormatter.ofPattern("dd.MM · HH:mm"))
 
 @Composable
 fun rememberScanAction(model: OverviewViewModel): () -> Unit {
@@ -59,119 +63,113 @@ fun rememberScanAction(model: OverviewViewModel): () -> Unit {
     }
 }
 
+internal class ScanProblem(@get:DrawableRes val icon: Int, @get:StringRes val title: Int, @get:StringRes val line: Int)
+
+internal val ScanStatus.problem get() = when (this) {
+    ScanStatus.IDLE, ScanStatus.SCANNING, ScanStatus.FRESH -> null
+    ScanStatus.DENIED -> ScanProblem(R.drawable.ic_pin, R.string.denied, R.string.denied_line)
+    ScanStatus.LOCATION_OFF -> ScanProblem(R.drawable.ic_pin, R.string.location_off, R.string.location_off_line)
+    ScanStatus.WIFI_OFF -> ScanProblem(R.drawable.ic_wifi, R.string.wifi_off, R.string.wifi_off_line)
+    ScanStatus.LIMITED -> ScanProblem(R.drawable.ic_history, R.string.limited, R.string.limited_line)
+    ScanStatus.UNSUPPORTED -> ScanProblem(R.drawable.ic_wifi, R.string.unsupported, R.string.unsupported_line)
+    ScanStatus.REJECTED -> ScanProblem(R.drawable.ic_question, R.string.no_result, R.string.rejected)
+    ScanStatus.TIMEOUT -> ScanProblem(R.drawable.ic_question, R.string.no_result, R.string.timeout)
+    ScanStatus.STALE -> ScanProblem(R.drawable.ic_question, R.string.no_result, R.string.stale)
+    ScanStatus.EMPTY -> ScanProblem(R.drawable.ic_question, R.string.no_result, R.string.empty_scan)
+    ScanStatus.INTERRUPTED -> ScanProblem(R.drawable.ic_question, R.string.no_result, R.string.interrupted)
+    ScanStatus.ERROR -> ScanProblem(R.drawable.ic_question, R.string.no_result, R.string.scan_error)
+}
+
+/** Seconds until Android's scan limit allows another request. */
 @Composable
-fun ScanControls(
-    state: ScanState,
-    scan: () -> Unit,
-    examples: (Boolean) -> Unit,
-    @StringRes intro: Int = R.string.no_scan,
-    @StringRes start: Int = R.string.scan,
-) {
-    if (state.demo) {
-        Text(stringResource(R.string.demo_note), color = LabColors.onSurfaceVariant)
-        TextButton(onClick = { examples(false) }) { Text(stringResource(R.string.device_mode)) }
-        return
-    }
-    val busy = state.status == ScanStatus.SCANNING
-    val retry = state.retryAtElapsedMs
-    val remaining by produceState(0L, retry) {
-        if (retry != null) do {
-            value = ((retry - SystemClock.elapsedRealtime() + 999) / 1000).coerceAtLeast(0)
+internal fun rememberWait(retryAt: Long?): Long {
+    val remaining by produceState(0L, retryAt) {
+        value = 0
+        if (retryAt != null) do {
+            value = ((retryAt - SystemClock.elapsedRealtime() + 999) / 1000).coerceAtLeast(0)
             if (value > 0) delay(1000)
         } while (value > 0)
     }
-    Panel(Modifier.testTag("scan-${state.status}")) {
-        val message = when (state.status) {
-            ScanStatus.IDLE -> intro
-            ScanStatus.SCANNING -> R.string.scanning
-            ScanStatus.EMPTY -> R.string.empty_scan
-            ScanStatus.STALE -> R.string.stale
-            ScanStatus.DENIED -> R.string.denied
-            ScanStatus.LOCATION_OFF -> R.string.location_off
-            ScanStatus.WIFI_OFF -> R.string.wifi_off
-            ScanStatus.UNSUPPORTED -> R.string.unsupported
-            ScanStatus.LIMITED -> if (remaining > 0) R.string.limited else R.string.ready
-            ScanStatus.REJECTED -> R.string.rejected
-            ScanStatus.TIMEOUT -> R.string.timeout
-            ScanStatus.INTERRUPTED -> R.string.interrupted
-            ScanStatus.ERROR -> R.string.load_error
-            ScanStatus.FRESH -> null
+    return remaining
+}
+
+/** Everything before a fresh result: the start, the running scan, or the one thing that blocks it. */
+@Composable
+fun ScanPage(
+    state: ScanState,
+    scan: () -> Unit,
+    examples: (Boolean) -> Unit,
+    @StringRes title: Int,
+    @StringRes line: Int,
+    @StringRes start: Int,
+    old: @Composable () -> Unit = {},
+) {
+    val problem = state.status.problem
+    val wait = rememberWait(state.retryAtElapsedMs)
+    FocusPage(Modifier.testTag("scan-${state.status}"), bottom = {
+        when {
+            state.status == ScanStatus.SCANNING || state.status == ScanStatus.UNSUPPORTED -> Unit
+            problem == null -> PrimaryButton(start, scan)
+            else -> ProblemActions(state.status, wait, scan)
         }
-        message?.let { Text(stringResource(it, remaining)) }
-        if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
-        state.refreshedAtMs?.let {
-            if (state.overview.networks.isNotEmpty() && state.status != ScanStatus.FRESH) {
-                Text(stringResource(R.string.previous), color = LabColors.tertiary)
-            }
-            Text(stringResource(R.string.last_scan, formatTime(it)), color = LabColors.primary)
+        if (state.status != ScanStatus.SCANNING && state.refreshedAtMs == null) {
+            TextButton({ examples(true) }) { Text(stringResource(R.string.show_samples)) }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = scan, enabled = !busy && remaining == 0L && state.status != ScanStatus.UNSUPPORTED) {
-                Text(stringResource(if (state.refreshedAtMs == null) start else R.string.refresh))
-            }
-            if (state.refreshedAtMs != null) {
-                TextButton(onClick = { examples(false) }) { Text(stringResource(R.string.clear)) }
-            }
+        if (state.status == ScanStatus.IDLE) PermissionNote()
+    }) {
+        when {
+            state.status == ScanStatus.SCANNING -> Hero(R.drawable.ic_wifi, Tone.INFO,
+                stringResource(R.string.scanning), stringResource(R.string.scanning_line), busy = true)
+            problem == null -> Hero(R.drawable.ic_wifi, Tone.INFO, stringResource(title), stringResource(line))
+            else -> Hero(problem.icon, Tone.NEUTRAL, stringResource(problem.title),
+                if (state.status == ScanStatus.LIMITED && wait == 0L) stringResource(R.string.ready)
+                else stringResource(problem.line, wait))
         }
-        SettingsLink(state.status)
-    }
-    if (state.status == ScanStatus.IDLE) Text(stringResource(R.string.empty))
-    if (!busy && state.refreshedAtMs == null) {
-        OutlinedButton(onClick = { examples(true) }) { Text(stringResource(R.string.show_samples)) }
+        if (problem != null) old()
     }
 }
 
 @Composable
-private fun SettingsLink(status: ScanStatus) {
+private fun ProblemActions(status: ScanStatus, wait: Long, scan: () -> Unit) {
     val context = LocalContext.current
-    val intent = when (status) {
-        ScanStatus.LOCATION_OFF -> Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)
-        ScanStatus.WIFI_OFF -> Intent(Settings.ACTION_WIFI_SETTINGS)
-        ScanStatus.DENIED -> Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-            Uri.fromParts("package", context.packageName, null))
-        else -> return
+    val settings = status.settings(context)
+    if (settings == null) {
+        PrimaryButton(R.string.retry, scan, enabled = wait == 0L)
+    } else {
+        PrimaryButton(R.string.open_settings, {
+            try {
+                context.startActivity(settings)
+            } catch (_: ActivityNotFoundException) {
+                context.startActivity(Intent(Settings.ACTION_SETTINGS))
+            }
+        })
+        TextButton(scan) { Text(stringResource(R.string.retry)) }
     }
-    TextButton(onClick = {
-        try {
-            context.startActivity(intent)
-        } catch (_: android.content.ActivityNotFoundException) {
-            context.startActivity(Intent(Settings.ACTION_SETTINGS))
-        }
-    }) { Text(stringResource(R.string.settings)) }
 }
 
-private val Band.label get() = when (this) {
-    Band.LOW -> R.string.band_low
-    Band.FIVE -> R.string.band_five
-    Band.SIX -> R.string.band_six
-    Band.OTHER -> R.string.unknown
+private fun ScanStatus.settings(context: Context): Intent? = when (this) {
+    ScanStatus.LOCATION_OFF -> Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)
+    ScanStatus.WIFI_OFF -> Intent(Settings.ACTION_WIFI_SETTINGS)
+    ScanStatus.DENIED -> Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+        Uri.fromParts("package", context.packageName, null))
+    else -> null
 }
 
 @Composable
-fun NetworkExplorer(data: Overview) {
-    var band by remember(data) { mutableStateOf<Band?>(null) }
-    var byName by remember { mutableStateOf(false) }
-    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        FilterChip(band == null, { band = null }, { Text(stringResource(R.string.all_bands)) })
-        remember(data) { data.networks.map { it.band }.distinct() }.forEach { option ->
-            FilterChip(band == option, { band = option }, { Text(stringResource(option.label)) })
-        }
-    }
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        FilterChip(!byName, { byName = false }, { Text(stringResource(R.string.sort_signal)) })
-        FilterChip(byName, { byName = true }, { Text(stringResource(R.string.sort_name)) })
-    }
-    val points = remember(data, band, byName) {
-        val filtered = data.networks.filter { band == null || it.band == band }
-        if (byName) filtered.sortedBy { it.name.lowercase() } else filtered.sortedByDescending { it.dbm }
-    }
-    NetworkList(points)
-    Panel {
-        Text(stringResource(R.string.channels), style = MaterialTheme.typography.titleMedium)
-        Text(stringResource(R.string.channel_note), color = LabColors.onSurfaceVariant)
-        data.channels.filter { band == null || it.key.first == band }.forEach { (channel, count) ->
-            Text(stringResource(R.string.channel_count, stringResource(channel.first.label), channel.second, count))
-            LinearProgressIndicator(progress = { count.toFloat() / points.size }, modifier = Modifier.fillMaxWidth())
-        }
+private fun PermissionNote() {
+    var open by rememberSaveable { mutableStateOf(false) }
+    Text(stringResource(R.string.permission_note), style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+    TextButton({ open = !open }) { Text(stringResource(R.string.why)) }
+    if (open) Text(stringResource(R.string.why_text), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+}
+
+/** Keeps example data recognisable. Place it above the scrolling content so that it stays visible. */
+@Composable
+fun DemoBar(examples: (Boolean) -> Unit, modifier: Modifier = Modifier) {
+    Row(modifier.fillMaxWidth().padding(start = 20.dp, top = 4.dp, end = 20.dp).testTag("demo-bar"), verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween) {
+        Badge(R.string.demo)
+        TextButton({ examples(false) }) { Text(stringResource(R.string.leave_samples)) }
     }
 }

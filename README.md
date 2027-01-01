@@ -1,6 +1,6 @@
 # WiFi Security Lab
 
-Android için çevrimdışı Wi-Fi güvenliği eğitim ve değerlendirme uygulaması. Wi-Fi taramasını kullanıcı başlatır. Uygulama erişim noktalarını, sinyal gücünü, bant ve kanal dağılımını ve ilan edilen protokolleri gösterir. Parola laboratuvarı taramadan bağımsız çalışır.
+Android için çevrimdışı Wi-Fi güvenliği eğitim ve değerlendirme uygulaması. Wi-Fi taramasını kullanıcı başlatır. Uygulama erişim noktalarını, sinyal gücünü, bant ve kanal dağılımını ve ilan edilen protokolleri gösterir. Parola aracı taramadan bağımsız çalışır.
 
 [**v1.0.0 sürümünü indir**](https://github.com/yigitozdmr/WiFiSecurityLab/releases/tag/v1.0.0) · [Türkçe sürüm notları](docs/RELEASE_NOTES.md)
 
@@ -14,7 +14,7 @@ adb devices
 .\gradlew.bat connectedDebugAndroidTest
 ```
 
-Son komut bağlı ve yetkilendirilmiş bir Android cihaz veya emülatör gerektirir. APK çıktısı `app/build/outputs/apk/debug/app-debug.apk` konumundadır. Minimum Android sürümü 8.0 (API 26).
+Son komut bağlı ve yetkilendirilmiş bir Android cihaz veya emülatör gerektirir. APK çıktısı `app/build/outputs/apk/debug/app-debug.apk` konumundadır. Minimum Android sürümü 8.0 (API 26). Debug derlemesi cihazda **WiFi Lab (deneme)** adıyla görünür.
 
 ## Yayın APK’sı
 
@@ -22,44 +22,46 @@ Son komut bağlı ve yetkilendirilmiş bir Android cihaz veya emülatör gerekti
 
 ## Uygulama turu
 
-Evinizin Wi-Fi’ına bağlanın. Özet ekranında **Ağımı kontrol et** düğmesine basıp hassas konum izni verin. Wi-Fi ve konum hizmetleri açık olmalıdır. **Benim ağım** bölümü bağlı olduğunuz ağı tanır ve bulduğu sorunları nedeni ve çözüm önerisiyle listeler. Aynı adı kullanan erişim noktaları birlikte kontrol edilir. Sonuç yalnızca ilan edilen ayarları kapsar. Wi-Fi parolasının gücünü, modemin yönetim parolasını ve güncellemelerini ölçmez.
+Uygulamanın üç sekmesi vardır: **Ağım**, **Çevrem** ve **Araçlar**. Renkler telefonun açık veya koyu temasını izler.
 
-Ağlar ekranında bant ya da sıralama seçin. Ayrıntılar için bir satıra dokunun. Kanal dağılımı birincil kanaldaki erişim noktalarını sayar. Temizle düğmesi sonuçları bellekten kaldırır.
+**Ağım.** Evinizin Wi-Fi’ına bağlanın, **Kontrol et** düğmesine basın ve hassas konum izni verin. Wi-Fi ve konum açık olmalıdır. Uygulama bağlı olduğunuz ağı tanır ve bulduğu sorunları listeler. Nedenini görmek için bir satıra dokunun. Aynı adı kullanan erişim noktaları birlikte kontrol edilir. Sonuç yalnızca ilan edilen ayarları kapsar. Wi-Fi parolasının gücünü, modemin yönetim parolasını ve güncellemelerini ölçmez.
 
-İzin vermeden denemek için Örnekleri göster düğmesini kullanın. Bu modda yalnızca kurgusal veriler görüntülenir. Cihaz moduna dönüş tarama başlatmaz.
+**Bu ağ senin mi?** sorusuna **Evet** derseniz **Düzeltmeye başla** düğmesi modeminize göre adımları tek tek gösterir. Son adımdaki **Tekrar kontrol et** yeni bir tarama başlatır ve düzelen sorunları yazar. Yurt, okul, iş yeri ve kafe ağlarında **Hayır** derseniz modem adımları yerine korunma önerileri görünür.
 
-Analiz sekmesinde risk düzeyine göre filtreleyin ve **Bulguyu incele** ile gözlem, puan gerekçesi ve öneriyi açın. Örneklerde Lab • Mira eski bir şifreleme seçeneğinin etkisini gösterir. Lab • Ay için protokol belirsizdir. [Puanlama kuralları](docs/DECISIONS.md#protokol-puanı) yalnızca ilan edilen kablosuz korumayı kapsar.
+**Çevrem → Ağlar.** Bant seçin veya adları A-Z sıralayın. Sinyal değeri, kanal ve frekans için bir satıra dokunun. **Temizle** sonuçları bellekten kaldırır.
 
-Özet sayfasında risk, protokol ve sinyal dağılımlarını inceleyin. Sağ üstteki saat simgesinden veya Ayarlar → Tarama geçmişi üzerinden kayıt tercihini yönetin. Geçmiş ilk açılışta kapalıdır. Açıldığında son 30 başarılı cihaz taramasının zamanı ve toplu sayıları saklanır. Örnek modundaki veriler kaydedilmez.
+**Çevrem → Analiz.** Risk, protokol, sinyal ve kanal dağılımlarını inceleyin. Risk düzeyine göre filtreleyin. **Ayrıntı** ile gözlemi, puan gerekçesini ve öneriyi açın. Kanal dağılımı birincil kanaldaki erişim noktalarını sayar. [Puanlama kuralları](docs/DECISIONS.md#protokol-puanı) yalnızca ilan edilen kablosuz korumayı kapsar.
 
-Tarama ekranında **Temizle** sonucun bellekteki ayrıntılarını kaldırır. Geçmiş ekranından tek kayıt veya tüm kayıtlar ayrıca silinebilir. Tümünü silmek kayıt tercihini değiştirmez. Geçmişi kapatmayı onaylamak tüm özetleri de siler.
+**Örnek veri.** İzin vermeden denemek için **Örnek sonucu gör** seçeneğini kullanın. Bu modda yalnızca kurgusal veriler görünür ve **Örnek veri** etiketi gösterilir. Lab • Mira eski bir şifreleme seçeneğinin etkisini gösterir. Lab • Ay için protokol belirsizdir. **Örnekten çık** tarama başlatmaz.
+
+**Araçlar → Geçmiş.** Geçmiş ilk açılışta kapalıdır. Açıldığında son 30 başarılı cihaz taramasının zamanı ve toplu sayıları saklanır. Örnek veriler kaydedilmez. Tek kayıt veya tüm kayıtlar silinebilir. Tümünü silmek kayıt tercihini değiştirmez. Geçmişi kapatmayı onaylamak tüm özetleri de siler.
 
 ## Maskelenmiş rapor
 
-**Özet → Örnekleri göster → Raporu önizle** ile örnek raporu inceleyin. Cihaz modunda bu düğme yalnızca sonuç içeren başarılı taramadan sonra görünür. Yenileme sürerken veya başarısız olduğunda önceki verilerden rapor alınamaz.
+**Örnek sonucu gör → Çevrem → Analiz → Raporu önizle** ile örnek raporu inceleyin. Cihaz modunda bu düğme yalnızca sonuç içeren başarılı taramadan sonra görünür. Yenileme sürerken veya başarısız olduğunda önceki verilerden rapor alınamaz.
 
 **TXT kaydet** ile Android dosya seçicisini açın. Hedefi seçip kaydı onaylayın. Önizlenen metin UTF-8 olarak yazılır. İptal ederseniz önizlemeye dönersiniz. Kaydedilen dosyayı geçmiş ekranından silemezsiniz. [Gizlilik notlarını](docs/PRIVACY.md) inceleyin.
 
-## Parola laboratuvarı
+## Parola aracı
 
-**Parola** sekmesinde kurgusal bir örnek girin. Uzunluk ve farklı karakter sayısını, bulunan kalıpları ve önerileri inceleyin. Wi-Fi veya konum izni gerekmez. Gerçek hesap bilgilerinizi kullanmayın.
+**Araçlar → Güçlü parola oluştur** ekranında 16, 20, 24 veya 32 karakter seçip **Parola üret** düğmesine dokunun. Bu işlem mevcut girdiyi değiştirir. Sonucu **Göster** ile inceleyin. Üretim yöntemine dayanan teorik entropi ve varsayımsal süre yalnızca uygulamanın ürettiği değer için gösterilir.
 
-16, 20, 24 veya 32 karakter seçip **Parola üret** düğmesine dokunun. Bu işlem mevcut girdiyi değiştirir. Sonucu **Göster** ile inceleyin. Üretim yöntemine dayanan teorik entropi ve varsayımsal süre yalnızca uygulamanın ürettiği değer için gösterilir. **Temizle** ile yeniden metin girebilirsiniz. Başka sekmeye geçmek veya uygulamadan ayrılmak parolayı temizler.
+Kendi örneğinizi yazmak için **Temizle** düğmesine basın ve kurgusal bir metin girin. Uzunluk, farklı karakter sayısı, bulunan kalıplar ve öneriler görünür. Wi-Fi veya konum izni gerekmez. Gerçek hesap bilgilerinizi kullanmayın. Ekrandan çıkmak veya uygulamadan ayrılmak parolayı temizler.
 
 ## Android Studio ile deneme
 
 1. **File → Open** ile `settings.gradle.kts` dosyasını içeren proje klasörünü açın. Gradle eşitlemesini bekleyin.
 2. **Tools → Device Manager** içinden bir sanal cihaz başlatın. Üst araç çubuğunda **app** yapılandırmasını ve cihazı seçip **Run ▶** düğmesine basın.
-3. **Örnekleri göster** ile tarama izni vermeden Özet, Ağlar ve Analiz ekranlarını deneyin. **Eğitim** ekranına örnek modunu açmadan da girebilirsiniz.
+3. **Örnek sonucu gör** ile tarama izni vermeden Ağım ve Çevrem ekranlarını deneyin. **Araçlar → Kendini dene** ekranına örnek modunu açmadan da girebilirsiniz.
 4. Otomatik test için proje görünümünde `app/src/androidTest/java/dev/wifisecuritylab/app/EducationLabTest.kt` dosyasını açın. Sınıf yanındaki yeşil üçgenden **Run** seçin. İki testin de geçtiğini kontrol edin. `app/src/test` altındaki birim testleri için emülatör gerekmez.
 
 [Emülatörü çalıştırma](https://developer.android.com/studio/run/emulator) · [Android Studio test kılavuzu](https://developer.android.com/studio/test/test-in-android-studio)
 
 ## Güvenlik eğitimi
 
-**Eğitim** sekmesinde kurgusal bir olay seçin. Kaba kuvvet senaryosunda önce **Yalnızca bildirim gönder** seçeneğine, ardından **Deneme sıklığını sınırla** seçeneğine dokunun. İki sonucun nasıl değiştiğini karşılaştırın. **Sonraki senaryo** henüz çözülmeyen bir olaya geçer. Sözlük saldırısı ve WPA2/WPA3 senaryolarını da çözün. **Baştan başla** bütün seçimleri temizler.
+**Araçlar → Kendini dene** ekranında kurgusal bir olay seçin. Kaba kuvvet senaryosunda önce **Yalnızca bildirim gönder** seçeneğine, ardından **Deneme sıklığını sınırla** seçeneğine dokunun. İki sonucun nasıl değiştiğini karşılaştırın. **Sonraki senaryo** henüz çözülmeyen bir olaya geçer. Sözlük saldırısı ve WPA2/WPA3 senaryolarını da çözün. **Baştan başla** bütün seçimleri temizler.
 
-Senaryolar parola girişi, tarama veya ağ bağlantısı gerektirmez. İlerleme eğitim ekranına aittir ve sekmeden çıkıldığında sıfırlanır.
+Senaryolar parola girişi, tarama veya ağ bağlantısı gerektirmez. İlerleme bu ekrana aittir ve ekrandan çıkıldığında sıfırlanır.
 
 ## Test sınırları
 

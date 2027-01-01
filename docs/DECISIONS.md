@@ -94,4 +94,8 @@ Protokol ayrımları için [Android WPA3 ve Enhanced Open](https://source.androi
 - Renkler sistem temasını izler. Dinamik renk kullanılmaz. Böylece uyarı ve sonuç renklerinin kontrastı testle doğrulanabilir.
 - Düzeltme adımları tek tek gösterilir. Kaynağı bulunmayan modem menüsü için yol uydurulmaz, kısa bir arama önerisi yazılır.
 - Yalnızca WPA3 önerisi olan kendi ağında ana düğme "Tekrar kontrol et" olarak kalır. WPA3 adımları metin düğmesiyle açılır.
+- Ana düğmeler telefonda kaydırmadan görünür. Büyük yazıda içeriği kapatmamaları için sabitlenmez. "Örnek veri" etiketi kaydırınca da ekranda kalır.
+- Modem menüsü numaralı bir liste olarak gösterilir. Menü adları kaynaktaki gibi bırakılır.
+- Analizde "İyileştirilebilir" mavi, "Düşük risk" yeşildir. Her çubukta ad ve sayı da bulunur.
+- Debug derlemesi cihazda "WiFi Lab (deneme)" adıyla görünür. Yayın adı değişmedi.
 - Parola ekranında üretici ilk sırada yer alır. Araçlar menüsündeki başlık parola oluşturmayı vaat eder.

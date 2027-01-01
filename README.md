@@ -14,7 +14,7 @@ adb devices
 .\gradlew.bat connectedDebugAndroidTest
 ```
 
-Son komut bağlı ve yetkilendirilmiş bir Android cihaz veya emülatör gerektirir. APK çıktısı `app/build/outputs/apk/debug/app-debug.apk` konumundadır. Minimum Android sürümü 8.0 (API 26).
+Son komut bağlı ve yetkilendirilmiş bir Android cihaz veya emülatör gerektirir. APK çıktısı `app/build/outputs/apk/debug/app-debug.apk` konumundadır. Minimum Android sürümü 8.0 (API 26). Debug derlemesi cihazda **WiFi Lab (deneme)** adıyla görünür.
 
 ## Yayın APK’sı
 

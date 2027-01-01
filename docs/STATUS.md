@@ -10,6 +10,14 @@
 - Telefon görünümü tablette 360 × 740 dp'lik alanda, normal ve %200 yazı boyutuyla, açık ve koyu temada incelendi. Ayrı bir telefon veya emülatörde çalıştırılmadı.
 - Yeni arayüzle gerçek tarama ve gerçek modemde düzeltme henüz denenmedi.
 
+### Görsel düzeltmeler
+
+- Ana düğmeler ve örnek etiketi sabitlendi, menüler ekran kenarına uzatıldı, modem menüsü numaralı listeye dönüştü, analiz renkleri ayrıldı.
+- Debug derlemesi ve 53 JVM testi geçti. Lint 0 hata ve 22 uyarı verdi.
+- Android 8.0 / API 26 emülatöründe telefon (480 × 853 dp) ve geniş pencere (1408 × 880 dp) düzenlerinde 31'er test çalıştırıldı. Her düzende 30 test geçti, DeviceScanTest gerçek tarama kapalı olduğu için atlandı.
+- Samsung SM-X400 tablette (Android 16, yatay) etkilenen üç sınıftaki 22 test başlatıldı. 14 test geçti. Ekran zaman aşımıyla kapandığı için 8 test arayüze erişemeden kaldı ve sonuçları geçersiz sayıldı. Bu 8 test emülatörde geçti, tablette yeniden koşulmadı.
+- API 37 emülatörü bellek yetersizliğinden açılmadı.
+
 ## M10 · Düzeltme rehberi (yayımlanmadı)
 
 - Debug derlemesi ve 48 JVM testi geçti. Lint 0 hata ve 20 uyarı verdi. Önceki adıma göre 3 yeni uyarı var: Türkçe metinlerde iki hatalı yazım uyarısı ve bir Kotlin yazım önerisi.

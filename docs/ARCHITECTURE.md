@@ -32,7 +32,9 @@ domain/home içindeki fixSteps, sorunlardan düzeltme adımlarını üretir. Fix
 
 ## Gezinme ve tema
 
-LabApp üç ana hedef içerir: Home, Networks ve Tools. Parola, eğitim, geçmiş ve ayarlar Tools altındaki alt sayfalardır. Düzeltme akışında menü gizlenir. Çevrem, ağ listesini ve analizi iki bölümde gösterir.
+LabApp üç ana hedef içerir: Home, Networks ve Tools. Parola, eğitim, geçmiş ve ayarlar Tools altındaki alt sayfalardır. Düzeltme akışında alt menü gizlenir, yan menü kalır. Menüler sistem çubuğu alanını kendi renkleriyle doldurur, içerik bu alanın dışında tutulur.
+
+FocusPage ana düğmeleri kayan içeriğin altında sabit tutar. Yazı ölçeği 1,3'ü aşarsa veya alan 360 dp'den alçaksa düğmeler içerikle birlikte kayar. DemoBar kayan alanın dışında durur. Çevrem, ağ listesini ve analizi iki bölümde gösterir.
 
 LabTheme sistemin açık veya koyu ayarını izler. Material rollerinde karşılığı olmayan sonuç renkleri LocalStatusColors ile taşınır. ThemeTest iki temada metin kontrastını doğrular.
 

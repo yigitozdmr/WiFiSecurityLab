@@ -1,7 +1,7 @@
 <resources>
     <color name="navy">#090E17</color>
-    <color name="window">#F4F7FB</color>
-    <color name="accent">#006879</color>
+    <color name="window">#F5F7FC</color>
+    <color name="accent">#2457E6</color>
     <style name="Base.Lab" parent="android:style/Theme.Material.Light.NoActionBar" />
     <style name="Theme.Lab" parent="Base.Lab">
         <item name="android:windowBackground">@color/window</item>

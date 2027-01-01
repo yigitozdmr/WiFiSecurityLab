@@ -43,15 +43,19 @@ class HistoryUiTest {
     }
 
     @Test fun optInDemoIsolationAndDisableConfirmation() {
-        ui.onNodeWithTag("history").performClick()
+        ui.onNodeWithTag("nav-Tools").performClick()
+        ui.onNodeWithTag("tool-History").performClick()
         ui.waitUntil(10_000) { ui.onAllNodesWithTag("history-toggle").fetchSemanticsNodes().isNotEmpty() }
         ui.onNodeWithTag("history-toggle").assertIsOff().performClick()
         ui.waitUntil(10_000) { ui.onAllNodes(hasTestTag("history-toggle") and isOn()).fetchSemanticsNodes().isNotEmpty() }
         ui.onNodeWithTag("nav-Home").performClick()
-        ui.onNodeWithText("Örnekleri göster").performScrollTo().performClick()
+        ui.onNodeWithText("Örnek sonucu gör").performScrollTo().performClick()
+        ui.onNodeWithTag("nav-Networks").performClick()
+        ui.onNodeWithTag("tab-analysis").performClick()
         ui.onNodeWithText("Kritik veya yüksek riskli ağ sayısı 2").performScrollTo().assertIsDisplayed()
         ui.onNodeWithText("Sinyal dağılımı").performScrollTo().assertIsDisplayed()
-        ui.onNodeWithTag("history").performClick()
+        ui.onNodeWithTag("nav-Tools").performClick()
+        ui.onNodeWithTag("tool-History").performClick()
         ui.onNodeWithText("Henüz kayıt yok", substring = true).performScrollTo().assertIsDisplayed()
         ui.onNodeWithTag("history-toggle").performScrollTo().performClick()
         ui.onNodeWithText("Vazgeç").performClick()

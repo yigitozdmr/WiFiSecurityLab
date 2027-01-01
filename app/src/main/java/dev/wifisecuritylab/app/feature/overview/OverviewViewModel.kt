@@ -67,7 +67,8 @@ class OverviewViewModel @Inject constructor(
     val home = _home.asStateFlow()
     private var scanJob: Job? = null
 
-    fun answerOwnership(owned: Boolean) {
+    /** Null asks the question again. */
+    fun answerOwnership(owned: Boolean?) {
         _home.value = _home.value.copy(owned = owned)
     }
 

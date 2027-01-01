@@ -12,7 +12,8 @@ class PasswordLabTest {
     @get:Rule val ui = createAndroidComposeRule<MainActivity>()
 
     private fun openLab() {
-        ui.onNodeWithTag("nav-Password").performClick()
+        ui.onNodeWithTag("nav-Tools").performClick()
+        ui.onNodeWithTag("tool-Password").performClick()
         ui.onNodeWithTag("secret-input").performScrollTo().assertIsDisplayed()
         if (ui.activity.resources.configuration.screenWidthDp >= 840) {
             ui.onNodeWithTag("password-wide").assertIsDisplayed()
@@ -38,7 +39,7 @@ class PasswordLabTest {
         ui.waitForIdle()
         assertWindowSecure(false)
         openLab()
-        ui.onNodeWithText("Parola girin").assertIsDisplayed()
+        ui.onNodeWithText("Parola gir").assertIsDisplayed()
         ui.onNodeWithText("Göster").assertIsNotEnabled()
     }
 
@@ -49,7 +50,7 @@ class PasswordLabTest {
         ui.onNodeWithText("Göster").performScrollTo().assertIsDisplayed()
         ui.activityRule.scenario.moveToState(Lifecycle.State.STARTED)
         ui.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
-        ui.onNodeWithText("Parola girin").performScrollTo().assertIsDisplayed()
+        ui.onNodeWithText("Parola gir").performScrollTo().assertIsDisplayed()
         ui.onNodeWithText("120 bit").assertDoesNotExist()
     }
 
@@ -57,7 +58,7 @@ class PasswordLabTest {
         openLab()
         ui.onNodeWithTag("secret-input").performTextInput("LabSample")
         ui.onNodeWithText("Temizle").performScrollTo().performClick()
-        ui.onNodeWithText("Parola girin").assertIsDisplayed()
+        ui.onNodeWithText("Parola gir").assertIsDisplayed()
         ui.onNodeWithTag("secret-input").performTextInput("LabSample")
         ui.activityRule.scenario.recreate()
         ui.onNodeWithTag("secret-input").performScrollTo().assertIsDisplayed()

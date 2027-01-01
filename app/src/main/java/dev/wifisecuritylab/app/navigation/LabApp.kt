@@ -2,50 +2,52 @@ package dev.wifisecuritylab.app.navigation
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
-import dev.wifisecuritylab.app.feature.report.ReportAction
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.*
 import dev.wifisecuritylab.app.R
 import dev.wifisecuritylab.app.core.designsystem.*
-import dev.wifisecuritylab.app.feature.overview.*
-import dev.wifisecuritylab.app.feature.history.HistoryScreen
-import dev.wifisecuritylab.app.feature.home.MyNetwork
-import dev.wifisecuritylab.app.feature.password.PasswordLab
-import dev.wifisecuritylab.app.feature.education.EducationLab
+import dev.wifisecuritylab.app.domain.wifi.Connection
 import dev.wifisecuritylab.app.domain.wifi.ScanStatus
+import dev.wifisecuritylab.app.feature.education.EducationLab
+import dev.wifisecuritylab.app.feature.history.HistoryScreen
+import dev.wifisecuritylab.app.feature.home.FixFlow
+import dev.wifisecuritylab.app.feature.home.HomeActions
+import dev.wifisecuritylab.app.feature.home.HomeScreen
+import dev.wifisecuritylab.app.feature.overview.*
+import dev.wifisecuritylab.app.feature.password.PasswordLab
 
-private enum class Page(@get:StringRes val label: Int, @get:DrawableRes val icon: Int) {
-    Home(R.string.home, R.drawable.ic_home),
-    Networks(R.string.networks, R.drawable.ic_wifi),
-    Analysis(R.string.analysis, R.drawable.ic_shield),
-    Password(R.string.password, R.drawable.ic_key),
-    Education(R.string.education, R.drawable.ic_book),
-    History(R.string.history, R.drawable.ic_history),
-    Settings(R.string.settings, R.drawable.ic_settings)
+private enum class Page(@get:StringRes val label: Int, @get:DrawableRes val icon: Int, @get:StringRes val line: Int? = null) {
+    Home(R.string.my_network, R.drawable.ic_shield),
+    Networks(R.string.surroundings, R.drawable.ic_wifi),
+    Tools(R.string.tools, R.drawable.ic_tools),
+    Password(R.string.tool_password, R.drawable.ic_key, R.string.tool_password_line),
+    Education(R.string.tool_education, R.drawable.ic_book, R.string.tool_education_line),
+    History(R.string.history, R.drawable.ic_history, R.string.tool_history_line),
+    Settings(R.string.settings, R.drawable.ic_settings, R.string.tool_settings_line),
+    Fix(R.string.fix_title, R.drawable.ic_router),
 }
 
-private val primaryPages = Page.entries.filterNot { it == Page.History || it == Page.Settings }
+private val primaryPages = listOf(Page.Home, Page.Networks, Page.Tools)
+private val toolPages = listOf(Page.Password, Page.Education, Page.History, Page.Settings)
 
 @Composable
 fun LabApp(model: OverviewViewModel = viewModel()) {
@@ -53,7 +55,6 @@ fun LabApp(model: OverviewViewModel = viewModel()) {
     val history by model.history.collectAsStateWithLifecycle(initialValue = null)
     val historyError by model.historyError.collectAsStateWithLifecycle()
     val home by model.home.collectAsStateWithLifecycle()
-    val overview = state.overview
     val startScan = rememberScanAction(model)
     LabTheme {
         Surface(color = MaterialTheme.colorScheme.background) {
@@ -62,74 +63,52 @@ fun LabApp(model: OverviewViewModel = viewModel()) {
                 val expanded = maxWidth >= 840.dp
                 val nav = rememberNavController()
                 val entry by nav.currentBackStackEntryAsState()
-                val current = entry?.destination?.route ?: Page.Home.name
+                val current = Page.entries.firstOrNull { it.name == entry?.destination?.route } ?: Page.Home
                 val navigate: (Page) -> Unit = { page ->
-                    if (current != page.name) nav.navigate(page.name) {
-                        popUpTo(Page.Home.name)
+                    if (current != page) nav.navigate(page.name) {
+                        if (page in primaryPages) popUpTo(Page.Home.name)
                         launchSingleTop = true
                     }
                 }
+                val back: () -> Unit = { nav.popBackStack(Page.Home.name, inclusive = false) }
                 Row {
-                    if (rail) SideBar(current, navigate)
+                    if (rail && current != Page.Fix) SideBar(current, navigate)
                     Column(Modifier.weight(1f)) {
-                        Header(state.demo, { navigate(Page.History) }, { navigate(Page.Settings) })
                         NavHost(nav, Page.Home.name, Modifier.weight(1f)) {
-                            Page.entries.forEach { page ->
+                            composable(Page.Home.name) {
+                                HomeScreen(state, home, HomeActions(startScan, model::showExamples, model::answerOwnership,
+                                    fix = { navigate(Page.Fix) }, password = { navigate(Page.Password) }))
+                            }
+                            composable(Page.Networks.name) {
+                                Surroundings(state, startScan, model::showExamples, expanded)
+                            }
+                            composable(Page.Tools.name) { Tools(navigate) }
+                            composable(Page.Fix.name) {
+                                val check = home.check
+                                if (check == null) {
+                                    LaunchedEffect(Unit) { back() }
+                                } else {
+                                    FixFlow(check.issues, (state.overview.connection as? Connection.Known)?.gateway,
+                                        startScan.takeUnless { state.demo }, back)
+                                }
+                            }
+                            toolPages.forEach { page ->
                                 composable(page.name) {
-                                    Column(
-                                        Modifier.fillMaxSize().verticalScroll(rememberScrollState())
-                                            .padding(horizontal = if (rail) 28.dp else 18.dp, vertical = 12.dp),
-                                        verticalArrangement = Arrangement.spacedBy(16.dp)
-                                    ) {
-                                        val title = when (page) {
-                                            Page.Home -> R.string.my_network
-                                            Page.Password -> R.string.password_title
-                                            Page.Education -> R.string.education_title
-                                            else -> page.label
-                                        }
-                                        Text(stringResource(title), Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineMedium,
-                                            fontWeight = FontWeight.Bold)
-                                        if (page == Page.Home) {
-                                            ScanControls(state, startScan, model::showExamples,
-                                                R.string.home_intro, R.string.check_network)
-                                            if (state.demo || state.refreshedAtMs != null) {
-                                                MyNetwork(state, home, model::answerOwnership, startScan,
-                                                    onPassword = { navigate(Page.Password) })
-                                            }
-                                        } else if (page == Page.Networks || page == Page.Analysis) {
-                                            ScanControls(state, startScan, model::showExamples)
-                                        }
+                                    val wide = page == Page.Password || page == Page.Education
+                                    SubPage(page.label, if (wide) Dp.Unspecified else FocusWidth, { nav.popBackStack() }) {
                                         when (page) {
                                             Page.Password -> PasswordLab(expanded)
                                             Page.Education -> EducationLab(expanded)
-                                            Page.Settings -> {
-                                                Settings(state.demo, model::showExamples)
-                                                OutlinedButton(onClick = { navigate(Page.History) }) {
-                                                    Text(stringResource(R.string.history))
-                                                }
-                                            }
                                             Page.History -> HistoryScreen(history, historyError,
                                                 state.status == ScanStatus.SCANNING,
                                                 model::setHistory, model::deleteScan, model::clearHistory)
-                                            else -> if (overview.networks.isNotEmpty()) when (page) {
-                                                Page.Home -> {
-                                                    Text(stringResource(R.string.nearby), Modifier.semantics { heading() },
-                                                        style = MaterialTheme.typography.titleLarge)
-                                                    ReportAction(state)
-                                                    Dashboard(overview, expanded,
-                                                        onNetworks = { navigate(Page.Networks) },
-                                                        onAnalysis = { navigate(Page.Analysis) })
-                                                }
-                                                Page.Networks -> NetworkExplorer(overview)
-                                                Page.Analysis -> Analysis(overview)
-                                                else -> Unit
-                                            }
+                                            else -> Settings(state.demo, model::showExamples)
                                         }
                                     }
                                 }
                             }
                         }
-                        if (!rail) BottomBar(current, navigate)
+                        if (!rail && current != Page.Fix) BottomBar(current, navigate)
                     }
                 }
             }
@@ -138,31 +117,40 @@ fun LabApp(model: OverviewViewModel = viewModel()) {
 }
 
 @Composable
-private fun Header(demo: Boolean, openHistory: () -> Unit, openSettings: () -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        // The logo is drawn for a dark background, like the launcher icon.
-        Image(painterResource(R.drawable.ic_lab), null,
-            Modifier.size(56.dp).background(colorResource(R.color.navy), RoundedCornerShape(16.dp)))
-        Column(Modifier.weight(1f)) {
-            Text(stringResource(R.string.app_name), fontWeight = FontWeight.Bold)
-            Text(stringResource(if (demo) R.string.demo else R.string.offline),
-                style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
-        }
-        IconButton(onClick = openHistory, modifier = Modifier.testTag("history")) {
-            Icon(painterResource(R.drawable.ic_history), stringResource(R.string.history))
-        }
-        IconButton(onClick = openSettings, modifier = Modifier.testTag("settings")) {
-            Icon(painterResource(R.drawable.ic_settings), stringResource(R.string.settings))
+private fun SubPage(@StringRes title: Int, width: Dp, back: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+    Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+        BackBar(stringResource(title), back, Modifier.widthIn(max = width))
+        Box(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), contentAlignment = Alignment.TopCenter) {
+            Column(Modifier.widthIn(max = width).fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 20.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp), content = content)
         }
     }
 }
 
 @Composable
-private fun SideBar(current: String, navigate: (Page) -> Unit) {
+private fun Tools(navigate: (Page) -> Unit) {
+    FocusPage {
+        Text(stringResource(R.string.tools), Modifier.semantics { heading() },
+            style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+        RowPanel {
+            toolPages.forEach { page ->
+                LinkRow(page.icon, stringResource(page.label), page.line?.let { stringResource(it) },
+                    { navigate(page) }, Modifier.testTag("tool-${page.name}"))
+            }
+        }
+    }
+}
+
+/** Sub-pages keep the tab selected that they were opened from in the menu. */
+private fun Page.belongsTo(tab: Page) = this == tab || (tab == Page.Tools && this in toolPages)
+
+@Composable
+private fun SideBar(current: Page, navigate: (Page) -> Unit) {
     Column(Modifier.fillMaxHeight().background(MaterialTheme.colorScheme.surface).verticalScroll(rememberScrollState())
-        .padding(vertical = 12.dp).testTag("rail"), horizontalAlignment = Alignment.CenterHorizontally) {
+        .padding(vertical = 12.dp).testTag("rail"), horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(12.dp)) {
         primaryPages.forEach { page ->
-            NavigationRailItem(current == page.name, { navigate(page) },
+            NavigationRailItem(current.belongsTo(page), { navigate(page) },
                 modifier = Modifier.testTag("nav-${page.name}"),
                 icon = { Icon(painterResource(page.icon), null) },
                 label = { Text(stringResource(page.label)) })
@@ -171,10 +159,10 @@ private fun SideBar(current: String, navigate: (Page) -> Unit) {
 }
 
 @Composable
-private fun BottomBar(current: String, navigate: (Page) -> Unit) {
+private fun BottomBar(current: Page, navigate: (Page) -> Unit) {
     NavigationBar(windowInsets = WindowInsets(0), modifier = Modifier.testTag("bottom")) {
         primaryPages.forEach { page ->
-            NavigationBarItem(current == page.name, { navigate(page) },
+            NavigationBarItem(current.belongsTo(page), { navigate(page) },
                 modifier = Modifier.testTag("nav-${page.name}"),
                 icon = { Icon(painterResource(page.icon), null) },
                 label = { Text(stringResource(page.label)) })
@@ -185,12 +173,13 @@ private fun BottomBar(current: String, navigate: (Page) -> Unit) {
 @Composable
 private fun Settings(enabled: Boolean, change: (Boolean) -> Unit) {
     Panel {
-        Row(Modifier.fillMaxWidth().toggleable(enabled, role = Role.Switch, onValueChange = change),
+        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("samples-toggle")
+            .toggleable(enabled, role = Role.Switch, onValueChange = change),
             verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.samples), Modifier.weight(1f))
             Switch(enabled, onCheckedChange = null)
         }
         Text(stringResource(R.string.session), color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(stringResource(R.string.privacy))
     }
+    Panel { Text(stringResource(R.string.privacy)) }
 }

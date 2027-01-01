@@ -21,6 +21,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import dev.wifisecuritylab.app.R
 import dev.wifisecuritylab.app.core.designsystem.Panel
+import dev.wifisecuritylab.app.core.designsystem.RowPanel
 
 internal val Protocol.title get() = when (this) {
     Protocol.WPA3 -> R.string.wpa3
@@ -43,29 +44,36 @@ private val Protocol.tint @Composable @ReadOnlyComposable get() = when (this) {
     Protocol.ENTERPRISE, Protocol.UNKNOWN -> MaterialTheme.colorScheme.onSurfaceVariant
 }
 
+internal val Signal.label get() = when (this) {
+    Signal.STRONG -> R.string.signal_strong
+    Signal.GOOD -> R.string.signal_good
+    Signal.FAIR -> R.string.signal_fair
+    Signal.WEAK -> R.string.signal_weak
+}
+
 @Composable
-fun Dashboard(data: Overview, expanded: Boolean, onNetworks: () -> Unit, onAnalysis: () -> Unit) {
+fun Dashboard(data: Overview, expanded: Boolean) {
     if (expanded) {
         Row(Modifier.testTag("twoColumns"), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 RiskSummary(data)
-                Distribution(data, onAnalysis)
+                Distribution(data)
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 SignalSummary(data)
-                NetworkList(data.networks.take(5), onNetworks)
+                Channels(data)
             }
         }
     } else {
         RiskSummary(data)
-        Distribution(data, onAnalysis)
+        Distribution(data)
         SignalSummary(data)
-        NetworkList(data.networks.take(3), onNetworks)
+        Channels(data)
     }
 }
 
 @Composable
-private fun Distribution(data: Overview, onAnalysis: (() -> Unit)? = null) {
+private fun Distribution(data: Overview) {
     val tints = data.counts.keys.associateWith { it.tint }
     Panel {
         Text(stringResource(R.string.protocols), style = MaterialTheme.typography.titleMedium)
@@ -97,68 +105,63 @@ private fun Distribution(data: Overview, onAnalysis: (() -> Unit)? = null) {
                 }
             }
         }
-        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
-        data.strongest?.let {
-            Text(stringResource(R.string.strongest), style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant)
-            NetworkRow(it)
-        }
-        if (onAnalysis != null) {
-            Button(onClick = onAnalysis, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.review))
-            }
+    }
+}
+
+@Composable
+fun NetworkList(networks: List<AccessPoint>) {
+    RowPanel {
+        networks.forEachIndexed { index, network ->
+            if (index > 0) HorizontalDivider(Modifier.padding(horizontal = 18.dp), color = MaterialTheme.colorScheme.outlineVariant)
+            NetworkRow(network)
         }
     }
 }
 
 @Composable
-fun NetworkList(networks: List<AccessPoint>, onNetworks: (() -> Unit)? = null) {
-    Panel {
-        Text(stringResource(R.string.networks), style = MaterialTheme.typography.titleMedium)
-        networks.forEach {
-            HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
-            NetworkRow(it, expandable = onNetworks == null)
-        }
-        if (onNetworks != null) {
-            OutlinedButton(onClick = onNetworks, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.all_networks))
-            }
+private fun SignalBars(signal: Signal) {
+    val tint = MaterialTheme.colorScheme.primary
+    val track = MaterialTheme.colorScheme.outlineVariant
+    Canvas(Modifier.size(24.dp)) {
+        repeat(4) { i ->
+            val x = (i + 0.5f) * size.width / 4
+            drawLine(if (i < signal.bars) tint else track,
+                Offset(x, size.height * 0.88f), Offset(x, size.height * (0.7f - i * 0.2f)),
+                strokeWidth = 3.dp.toPx(), cap = StrokeCap.Round)
         }
     }
 }
 
+/** Technical values appear only after a tap. */
 @Composable
-private fun NetworkRow(network: AccessPoint, expandable: Boolean = false) {
-    var expanded by remember(network) { mutableStateOf(false) }
-    val action = if (expandable) {
-        val label = stringResource(if (expanded) R.string.row_collapse else R.string.row_expand)
-        Modifier.clickable(onClickLabel = label, role = Role.Button) { expanded = !expanded }
-    } else Modifier
-    val tint = network.protocol.tint
-    val track = MaterialTheme.colorScheme.surfaceVariant
-    Row(action.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Canvas(Modifier.size(26.dp)) {
-            val count = network.signal.bars
-            repeat(4) { i ->
-                val x = (i + 0.5f) * size.width / 4
-                drawLine(if (i < count) tint else track,
-                    Offset(x, size.height * 0.88f), Offset(x, size.height * (0.7f - i * 0.2f)),
-                    strokeWidth = 3.dp.toPx(), cap = StrokeCap.Round)
+private fun NetworkRow(network: AccessPoint) {
+    var open by remember(network) { mutableStateOf(false) }
+    val label = stringResource(if (open) R.string.detail_close else R.string.detail_open_row)
+    Column(Modifier.fillMaxWidth().clickable(onClickLabel = label, role = Role.Button) { open = !open }
+        .padding(horizontal = 18.dp, vertical = 10.dp)) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(Modifier.weight(1f)) {
+                Text(network.name.ifBlank { stringResource(R.string.hidden) }, style = MaterialTheme.typography.titleMedium,
+                    maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(network.protocol.title), style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                SignalBars(network.signal)
+                Text(stringResource(network.signal.label), style = MaterialTheme.typography.labelMedium)
             }
         }
-        Column(Modifier.weight(1f)) {
-            Text(network.name.ifBlank { stringResource(R.string.hidden) }, fontWeight = FontWeight.SemiBold,
-                maxLines = 2, overflow = TextOverflow.Ellipsis)
-            Text(stringResource(R.string.details, network.channel?.toString() ?: "—", stringResource(network.protocol.title)),
-                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (open) {
+            val values = listOfNotNull(
+                stringResource(R.string.signal, network.dbm),
+                network.channel?.let { stringResource(R.string.channel_number, it) },
+                stringResource(R.string.frequency, network.frequency),
+                network.widthMHz?.let { stringResource(R.string.width, it) },
+                network.bssid?.let { stringResource(R.string.bssid, it) },
+                network.seenAtMs?.let { stringResource(R.string.seen, formatTime(it)) },
+            )
+            values.forEach { Text(it, style = MaterialTheme.typography.bodyMedium) }
         }
-        Text(stringResource(R.string.signal, network.dbm), style = MaterialTheme.typography.labelLarge)
-        if (expandable) Text(if (expanded) "−" else "+", color = MaterialTheme.colorScheme.primary)
-    }
-    if (expanded) {
-        Text(stringResource(R.string.frequency, network.frequency))
-        network.widthMHz?.let { Text(stringResource(R.string.width, it)) }
-        network.bssid?.let { Text(stringResource(R.string.bssid, it)) }
-        network.seenAtMs?.let { Text(stringResource(R.string.seen, formatTime(it))) }
     }
 }

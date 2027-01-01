@@ -40,19 +40,13 @@ internal fun SignalSummary(data: Overview) {
     Panel {
         Text(stringResource(R.string.signal_summary), style = MaterialTheme.typography.titleMedium)
         Signal.entries.forEach { signal ->
-            val title = when (signal) {
-                Signal.STRONG -> R.string.strong_signal
-                Signal.GOOD -> R.string.good_signal
-                Signal.FAIR -> R.string.fair_signal
-                Signal.WEAK -> R.string.weak_signal
-            }
-            CountBar(stringResource(title), data.signals[signal] ?: 0, data.networks.size, MaterialTheme.colorScheme.primary)
+            CountBar(stringResource(signal.label), data.signals[signal] ?: 0, data.networks.size, MaterialTheme.colorScheme.primary)
         }
     }
 }
 
 @Composable
-private fun CountBar(label: String, count: Int, total: Int, color: Color) {
+internal fun CountBar(label: String, count: Int, total: Int, color: Color) {
     Column(Modifier.semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(5.dp)) {
         Row {
             Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)

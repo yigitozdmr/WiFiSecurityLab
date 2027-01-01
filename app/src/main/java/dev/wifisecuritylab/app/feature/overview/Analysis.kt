@@ -94,7 +94,7 @@ private fun Coverage(report: AnalysisReport) {
 private fun Finding(point: AccessPoint, assessment: Assessment) {
     var expanded by remember { mutableStateOf(false) }
     val risk = assessment.risk
-    Panel {
+    Panel(Modifier.testTag("finding")) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(point.name.ifBlank { stringResource(R.string.hidden) }, Modifier.weight(1f),
                 style = MaterialTheme.typography.titleMedium)

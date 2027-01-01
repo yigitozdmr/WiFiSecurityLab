@@ -102,15 +102,15 @@ fun PasswordLab(expanded: Boolean) {
     if (expanded) {
         Row(Modifier.testTag("password-wide"), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                PasswordInput(session)
                 Generator(session)
+                PasswordInput(session)
             }
             Column(Modifier.weight(1f)) { Feedback(assessment, session.generated) }
         }
     } else {
+        Generator(session)
         PasswordInput(session)
         Feedback(assessment, session.generated)
-        Generator(session)
     }
 }
 

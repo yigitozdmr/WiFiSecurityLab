@@ -14,8 +14,10 @@ class ReportTest {
     @get:Rule val ui = createAndroidComposeRule<MainActivity>()
 
     @Test fun demoPreviewClosesAndIsRemovedWithExamples() {
+        ui.onNodeWithTag("nav-Networks").performClick()
         ui.onNodeWithText("Raporu önizle").assertDoesNotExist()
-        ui.onNodeWithText("Örnekleri göster").performClick()
+        ui.onNodeWithText("Örnek sonucu gör").performScrollTo().performClick()
+        ui.onNodeWithTag("tab-analysis").performClick()
         ui.onNodeWithText("Raporu önizle").performScrollTo().performClick()
         ui.onNodeWithTag("report-preview")
             .assertTextContains("ÖRNEK VERİ", substring = true)
@@ -23,7 +25,7 @@ class ReportTest {
             .assertTextContains("Erişim noktası · 8", substring = true)
         ui.onNodeWithText("TXT kaydet").assertIsEnabled()
         ui.onNodeWithText("Kapat").performClick()
-        ui.onNodeWithText("Cihaz moduna dön").performScrollTo().performClick()
+        ui.onNodeWithText("Örnekten çık").performScrollTo().performClick()
         ui.onNodeWithText("Raporu önizle").assertDoesNotExist()
     }
 

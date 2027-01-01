@@ -29,4 +29,17 @@ class ThemeTest {
             }
         }
     }
+
+    @Test fun statusColoursAreReadableInBothSchemes() {
+        listOf(LightColors to LightStatus, DarkColors to DarkStatus).forEach { (scheme, status) ->
+            listOf(status.good, status.warn).forEach { color ->
+                listOf(scheme.surface, scheme.background).forEach { assertTrue(contrast(color, it) >= 4.5f) }
+            }
+            // Icons need less contrast than text.
+            assertTrue(contrast(status.good, status.goodContainer) >= 3f)
+            assertTrue(contrast(status.warn, status.warnContainer) >= 3f)
+            assertTrue(contrast(scheme.surface, status.good) >= 3f)
+            assertTrue(contrast(scheme.surface, status.warnDisc) >= 3f)
+        }
+    }
 }

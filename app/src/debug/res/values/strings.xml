@@ -1,0 +1,4 @@
+<resources>
+    <!-- Tells the test build apart from the signed release on the same device. -->
+    <string name="app_name">WiFi Lab (deneme)</string>
+</resources>

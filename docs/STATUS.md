@@ -7,7 +7,8 @@
 - Debug derlemesi ve 41 JVM testi geçti. Lint 0 hata ve 17 uyarı verdi. 15 uyarı kütüphane sürümleriyle ilgili. Bu değişiklikten gelen 2 uyarı, sayı içeren metinlerde çoğul biçim önerisidir. Türkçede sayıdan sonra tekil biçim kullanıldığı için metinler korundu.
 - Samsung SM-X400 tablette (Android 16, API 36) 19 cihaz testinden 18'i geçti. DeviceScanTest, gerçek tarama izni verilmediği için atlandı.
 - Debug derlemesi imzalı 1.0.0 sürümünün yanına kuruldu. İmzalı sürümün APK özeti ve konum izinleri değişmedi.
-- Gerçek bir ev ağında bağlı ağın tanınması henüz doğrulanmadı. Yeni bölüm ayrı bir telefon ekranında denenmedi.
+- Proje sahibi aynı tablette bir telefonun erişim noktasına bağlıyken gerçek kontrolü çalıştırdı. Uygulama ağı tanıdı ve sorun bildirmedi. Tabletin bağlantısı ayrıca WPA3 olarak görüldü.
+- Sorunlu bir gerçek ağ, çok bantlı bir ev modemi ve ayrı bir telefon ekranı henüz denenmedi.
 
 ## M8 doğrulaması
 

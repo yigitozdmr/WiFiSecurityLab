@@ -65,3 +65,14 @@ Protokol ayrımları için [Android WPA3 ve Enhanced Open](https://source.androi
 - Yayın sürümü 1.0.0 ve sürüm kodu 8 olarak belirlendi. Uygulama kimliği sabit kaldı. Yerel imzalama Android Build Tools ile Gradle derlemesinden ayrı yapılır. Debug anahtarı yayın için kullanılmaz.
 - Proje sahibinin onayıyla depo dışında ayrı bir PKCS12 anahtarı oluşturuldu. Windows DPAPI ile korunan parola ve özel anahtar Git dışında tutulur. Sertifika parmak izi imzalama betiğinde doğrulanır.
 - Dağıtım ve GitHub sürümü ayrıca onay gerektirir. Sürüm doğrulamasında debug uygulamasını kaldırmadan ayrı bir sanal cihaz kullanılır.
+
+## v1.1 · Benim ağım
+
+- Proje sahibi uygulamanın yönünü ev Wi-Fi güvenliği yardımcısı olarak belirledi. Özet ekranı önce bağlı olunan ağı, sonra çevredeki ağları gösterir.
+- Bağlı ağ için WifiManager.connectionInfo kullanılır. Bu çağrı API 31'den beri kullanımdan kaldırılmak üzere işaretlidir. Mevcut izinlerle çalıştığı için seçildi. ConnectivityManager yolu ACCESS_NETWORK_STATE iznini gerektirir.
+- Ağ adı ve BSSID kaydedilmez. Ev ağını hatırlamak ayrı bir gizlilik kararı gerektirir.
+- Modemler aynı adı birden çok bantta yayınlayabilir. Bir banttaki zayıf ayar tüm ağın sorunu sayılır. Gizli adlar gruplanmaz. Aynı adı taşıyan ilgisiz bir ağ da gruba girebilir.
+- WPS bilgisi yalnızca ilan edilen özelliği gösterir. PIN yönteminin etkin olduğu taramadan anlaşılamaz. Protokol puanı değişmedi.
+- Aynı adla hem parolalı hem parolasız yayın görülürse uyarı verilir. Bu gözlem sahte ağ kanıtı değildir.
+- Kurumsal, OWE ve belirsiz ağlarda olumlu sonuç gösterilmez.
+- API 33 altında WPS ilan eden açık ağlar belirsiz görünüyordu. Sınıflandırma bu ağları açık olarak gösterecek şekilde düzeltildi.

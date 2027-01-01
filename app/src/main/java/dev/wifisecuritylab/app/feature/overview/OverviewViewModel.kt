@@ -15,17 +15,21 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 class DemoCatalog @Inject constructor() {
+    private val home = AccessPoint("Lab • Mira", Protocol.WPA2, 2412, -73,
+        legacy = setOf(LegacyOption.TKIP), wps = true)
+
     val overview = Overview(
         listOf(
             AccessPoint("Lab • Atlas", Protocol.WPA3, 5180, -42),
             AccessPoint("Lab • Orion", Protocol.WPA2, 2437, -55),
             AccessPoint("Lab • Vega", Protocol.WPA3, 5220, -61),
             AccessPoint("Lab • Nova", Protocol.OPEN, 2462, -68),
-            AccessPoint("Lab • Mira", Protocol.WPA2, 2412, -73, legacy = setOf(LegacyOption.TKIP)),
+            home,
             AccessPoint("Lab • Lyra", Protocol.WPA3, 5240, -79),
             AccessPoint("Lab • Lale", Protocol.MIXED, 2462, -80),
             AccessPoint("Lab • Ay", Protocol.UNKNOWN, 5200, -83),
-        )
+        ),
+        Connection.Known(home)
     )
 }
 

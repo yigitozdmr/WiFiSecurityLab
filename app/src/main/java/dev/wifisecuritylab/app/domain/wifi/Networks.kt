@@ -12,6 +12,8 @@ fun legacyOptions(capabilities: String): Set<LegacyOption> = buildSet {
     if ("TKIP" in caps) add(LegacyOption.TKIP)
 }
 
+fun advertisesWps(capabilities: String) = "[WPS" in capabilities.uppercase()
+
 enum class Band { LOW, FIVE, SIX, OTHER }
 
 enum class Signal(val bars: Int) {
@@ -27,6 +29,7 @@ data class AccessPoint(
     val seenAtMs: Long? = null,
     val widthMHz: Int? = null,
     val legacy: Set<LegacyOption> = emptySet(),
+    val wps: Boolean = false,
 ) {
     val band = when (frequency) {
         in 2400..2500 -> Band.LOW
@@ -70,12 +73,30 @@ fun classify(capabilities: String, sae: Boolean = false, psk: Boolean = false,
         ("WPA2" in caps || "RSN" in caps) && ("PSK" in caps || psk) -> Protocol.WPA2
         "WPA-" in caps -> Protocol.WPA
         psk || "RSN" in caps || "PSK" in caps || "WPA" in caps -> Protocol.UNKNOWN
-        open || caps == "[ESS]" || caps == "[WPS][ESS]" -> Protocol.OPEN
+        open || caps.replace("[WPS]", "") == "[ESS]" -> Protocol.OPEN
         else -> Protocol.UNKNOWN
     }
 }
 
-data class Overview(val networks: List<AccessPoint> = emptyList()) {
+/** The network in use, as far as the latest scan can confirm it. */
+sealed interface Connection {
+    data object None : Connection
+    data object Unverified : Connection
+    data class Known(val point: AccessPoint) : Connection
+}
+
+private const val NO_BSSID = "00:00:00:00:00:00"
+
+fun connectionOf(bssid: String?, points: List<AccessPoint>): Connection {
+    if (bssid == null || bssid == NO_BSSID) return Connection.None
+    val point = points.firstOrNull { it.bssid.equals(bssid, ignoreCase = true) }
+    return point?.let(Connection::Known) ?: Connection.Unverified
+}
+
+data class Overview(
+    val networks: List<AccessPoint> = emptyList(),
+    val connection: Connection = Connection.None,
+) {
     val analysis by lazy { AnalysisReport(networks) }
     val counts = networks.groupingBy { it.protocol }.eachCount()
     val signals = networks.groupingBy { it.signal }.eachCount()

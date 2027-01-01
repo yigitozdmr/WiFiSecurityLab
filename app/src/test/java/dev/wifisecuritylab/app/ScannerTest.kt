@@ -24,6 +24,8 @@ class ScannerTest {
         assertEquals(Protocol.UNKNOWN, classify(""))
         assertEquals(Protocol.UNKNOWN, classify("[RSN][ESS]"))
         assertEquals(Protocol.OPEN, classify("[ESS]"))
+        assertEquals(Protocol.OPEN, classify("[ESS][WPS]"))
+        assertEquals(Protocol.OPEN, classify("[WPS][ESS]"))
         assertEquals(Protocol.OWE_TRANSITION, classify("[OWE_TRANSITION][ESS]", open = true))
         assertEquals(Protocol.ENTERPRISE, classify("[WPA2-EAP-CCMP]"))
     }

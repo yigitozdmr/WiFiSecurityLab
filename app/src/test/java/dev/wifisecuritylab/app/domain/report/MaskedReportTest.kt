@@ -22,6 +22,7 @@ class MaskedReportTest {
         assertEquals(2, report.priority)
         assertEquals(1, report.risks[Risk.UNRATED])
         assertEquals(1234L, report.scannedAtMs)
+        assertEquals(report, state.copy(overview = Overview(points, Connection.Known(points[2]))).maskedReportOrNull())
     }
 
     @Test fun staleFailedEmptyAndUndatedResultsAreExcluded() {

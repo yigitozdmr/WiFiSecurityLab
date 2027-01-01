@@ -4,6 +4,7 @@ import dev.wifisecuritylab.app.feature.overview.*
 import dev.wifisecuritylab.app.domain.wifi.*
 import dev.wifisecuritylab.app.data.wifi.Scanner
 import dev.wifisecuritylab.app.domain.history.*
+import dev.wifisecuritylab.app.domain.home.HomeSession
 import kotlinx.coroutines.flow.flowOf
 import org.junit.Assert.*
 import org.junit.Test
@@ -39,8 +40,11 @@ class OverviewTest {
             override suspend fun delete(id: Long) = Unit
         })
         model.showExamples(true)
+        model.answerOwnership(true)
+        assertEquals(1, model.home.value.checks)
         model.showExamples(false)
         assertEquals(Overview(), model.state.value.overview)
+        assertEquals(HomeSession(), model.home.value)
         model.showExamples(true)
         assertEquals(catalog.overview, model.state.value.overview)
     }

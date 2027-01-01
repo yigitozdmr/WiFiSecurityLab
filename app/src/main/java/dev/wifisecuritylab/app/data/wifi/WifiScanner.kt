@@ -80,7 +80,8 @@ class WifiScanner @Inject constructor(@param:ApplicationContext private val cont
                 if (fresh.isEmpty() && results.isNotEmpty()) return@withContext previous.failure(ScanStatus.STALE)
                 val points = fresh.map { it.toPoint(now - elapsed) }.sortedByDescending { it.dbm }
                 // Existing scan permissions also cover the BSSID of the current connection.
-                val connection = connectionOf(wifi.connectionInfo?.bssid, points)
+                val connection = connectionOf(wifi.connectionInfo?.bssid, points,
+                    wifi.dhcpInfo?.let { privateGateway(it.gateway) })
                 ScanState(if (points.isEmpty()) ScanStatus.EMPTY else ScanStatus.FRESH,
                     Overview(points, connection), refreshedAtMs = now)
             }

@@ -2,6 +2,13 @@
 
 [GitHub sürümü](https://github.com/yigitozdmr/WiFiSecurityLab/releases/tag/v1.0.0) · [Türkçe sürüm notları](RELEASE_NOTES.md) · [İmzalama kılavuzu](RELEASE.md)
 
+## M9 · Benim ağım (yayımlanmadı)
+
+- Debug derlemesi ve 41 JVM testi geçti. Lint 0 hata ve 17 uyarı verdi. 15 uyarı kütüphane sürümleriyle ilgili. Bu değişiklikten gelen 2 uyarı, sayı içeren metinlerde çoğul biçim önerisidir. Türkçede sayıdan sonra tekil biçim kullanıldığı için metinler korundu.
+- Samsung SM-X400 tablette (Android 16, API 36) 19 cihaz testinden 18'i geçti. DeviceScanTest, gerçek tarama izni verilmediği için atlandı.
+- Debug derlemesi imzalı 1.0.0 sürümünün yanına kuruldu. İmzalı sürümün APK özeti ve konum izinleri değişmedi.
+- Gerçek bir ev ağında bağlı ağın tanınması henüz doğrulanmadı. Yeni bölüm ayrı bir telefon ekranında denenmedi.
+
 ## M8 doğrulaması
 
 - Debug ve release derlemeleri geçti. 34 debug JVM testi başarılı. Bu projede ayrı testReleaseUnitTest görevi yok. Debug lint 0 hata ve 5 sürüm uyarısı verdi. Release lint sorun bildirmedi.

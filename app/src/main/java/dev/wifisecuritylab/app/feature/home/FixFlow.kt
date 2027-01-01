@@ -7,15 +7,14 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -23,6 +22,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import dev.wifisecuritylab.app.R
 import dev.wifisecuritylab.app.core.designsystem.*
 import dev.wifisecuritylab.app.domain.home.*
@@ -52,18 +52,20 @@ fun FixFlow(issues: List<HomeIssue>, gateway: String?, recheck: (() -> Unit)?, c
     Column(Modifier.fillMaxSize().testTag("router-guide"), horizontalAlignment = Alignment.CenterHorizontally) {
         BackBar(stringResource(R.string.fix_title), { if (index > 0) index-- else close() },
             Modifier.widthIn(max = FocusWidth)) { if (recheck == null) Badge(R.string.demo) }
+        StepProgress(index + 1, steps.size)
         key(step) {
-            FocusPage(Modifier.weight(1f), bottom = {
-                when (step) {
-                    FixStep.MODEL -> Unit
-                    FixStep.SAVE -> PrimaryButton(if (recheck == null) R.string.fix_done else R.string.home_recheck, {
+            val button: (@Composable ColumnScope.() -> Unit)? = when (step) {
+                // Choosing a model is the action of this step.
+                FixStep.MODEL -> null
+                FixStep.SAVE -> ({
+                    PrimaryButton(if (recheck == null) R.string.fix_done else R.string.home_recheck, {
                         recheck?.invoke()
                         close()
                     })
-                    else -> PrimaryButton(R.string.fix_next, next)
-                }
-            }) {
-                StepProgress(index + 1, steps.size)
+                })
+                else -> ({ PrimaryButton(R.string.fix_next, next) })
+            }
+            FocusPage(Modifier.weight(1f), button, centered = true) {
                 when (step) {
                     FixStep.MODEL -> ModelStep { router = it; next() }
                     FixStep.ROUTER_PAGE -> RouterPageStep(gateway)
@@ -84,7 +86,8 @@ fun FixFlow(issues: List<HomeIssue>, gateway: String?, recheck: (() -> Unit)?, c
 
 @Composable
 private fun StepProgress(current: Int, total: Int) {
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(Modifier.widthIn(max = FocusWidth).padding(horizontal = 20.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             repeat(total) { i ->
                 val color = if (i < current) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant
@@ -158,11 +161,18 @@ private fun PhoneStep() {
     }
 }
 
+/** One menu name of the path. The number shows the order in which the menus are opened. */
 @Composable
-private fun MenuName(name: String) {
-    Text(name, Modifier.background(MaterialTheme.colorScheme.secondaryContainer, RoundedCornerShape(12.dp))
-        .padding(horizontal = 12.dp, vertical = 8.dp), style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.onSecondaryContainer)
+private fun MenuRow(number: Int, name: String) {
+    val badge = with(LocalDensity.current) { 28.sp.toDp() }
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Box(Modifier.size(badge).background(MaterialTheme.colorScheme.secondaryContainer, CircleShape),
+            contentAlignment = Alignment.Center) {
+            Text(number.toString(), style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSecondaryContainer)
+        }
+        Text(name, style = MaterialTheme.typography.titleMedium)
+    }
 }
 
 @Composable
@@ -173,17 +183,9 @@ private fun MenuPath(menu: Menu, @StringRes caution: Int? = null) {
             val parts = stringResource(path).split(" > ")
             Text(stringResource(R.string.path_menu), style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
-            FlowRow(Modifier.testTag("menu-path").clearAndSetSemantics { contentDescription = parts.joinToString(", ") },
-                horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(8.dp),
-                itemVerticalAlignment = Alignment.CenterVertically) {
-                parts.forEachIndexed { i, part ->
-                    // Arrow and name stay together when the path wraps.
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        if (i > 0) Icon(painterResource(R.drawable.ic_forward), null,
-                            Modifier.padding(end = 6.dp).size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                        MenuName(part)
-                    }
-                }
+            Column(Modifier.testTag("menu-path").clearAndSetSemantics { contentDescription = parts.joinToString(", ") },
+                verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                parts.forEachIndexed { i, part -> MenuRow(i + 1, part) }
             }
         }
         menu.note?.let { Text(stringResource(it)) }

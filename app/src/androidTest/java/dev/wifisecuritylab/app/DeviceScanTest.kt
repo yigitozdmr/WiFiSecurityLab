@@ -18,7 +18,7 @@ class DeviceScanTest {
         val app = ui.activity.packageName
         automation.grantRuntimePermission(app, Manifest.permission.ACCESS_COARSE_LOCATION)
         automation.grantRuntimePermission(app, Manifest.permission.ACCESS_FINE_LOCATION)
-        ui.onNodeWithText("Wi-Fi tara").performClick()
+        ui.onNodeWithText("Ağımı kontrol et").performClick()
         ui.waitUntil(timeoutMillis = 30_000) {
             ui.onAllNodesWithTag("scan-FRESH").fetchSemanticsNodes().isNotEmpty()
         }

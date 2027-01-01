@@ -33,7 +33,7 @@ internal val Risk.color get() = when (this) {
     Risk.UNRATED -> LabColors.onSurfaceVariant
 }
 
-private val Protocol.explanation get() = when (this) {
+internal val Protocol.explanation get() = when (this) {
     Protocol.OPEN -> R.string.detail_open
     Protocol.WEP -> R.string.detail_wep
     Protocol.WPA -> R.string.detail_wpa
@@ -46,7 +46,7 @@ private val Protocol.explanation get() = when (this) {
     Protocol.UNKNOWN -> R.string.detail_unknown
 }
 
-private val Protocol.advice get() = when (this) {
+internal val Protocol.advice get() = when (this) {
     Protocol.OPEN, Protocol.WEP, Protocol.WPA -> R.string.upgrade
     Protocol.WPA2, Protocol.MIXED -> R.string.prefer_sae
     Protocol.WPA3 -> R.string.maintain

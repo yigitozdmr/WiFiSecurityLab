@@ -47,9 +47,10 @@ class NavigationTest {
         ui.onNodeWithText("Örnekleri göster").performClick()
         val width = ui.activity.resources.configuration.screenWidthDp
         ui.onNodeWithTag(if (width >= 600) "rail" else "bottom").assertIsDisplayed()
-        if (width >= 840) ui.onNodeWithTag("twoColumns").assertIsDisplayed()
         ui.onNodeWithText("ÖRNEK VERİ").assertIsDisplayed()
         ui.onNodeWithText("Benim ağım").assertIsDisplayed()
+        // Nearby networks follow the connected network, so short windows need scrolling.
+        if (width >= 840) ui.onNodeWithTag("twoColumns").performScrollTo().assertIsDisplayed()
     }
 
     @Test fun examplesCanBeRemovedAndRestored() {

@@ -7,6 +7,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -16,6 +17,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import dev.wifisecuritylab.app.feature.report.ReportAction
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -53,8 +55,8 @@ fun LabApp(model: OverviewViewModel = viewModel()) {
     val home by model.home.collectAsStateWithLifecycle()
     val overview = state.overview
     val startScan = rememberScanAction(model)
-    MaterialTheme(colorScheme = LabColors) {
-        Surface(color = LabColors.background) {
+    LabTheme {
+        Surface(color = MaterialTheme.colorScheme.background) {
             BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
                 val rail = maxWidth >= 600.dp
                 val expanded = maxWidth >= 840.dp
@@ -138,11 +140,13 @@ fun LabApp(model: OverviewViewModel = viewModel()) {
 @Composable
 private fun Header(demo: Boolean, openHistory: () -> Unit, openSettings: () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        Image(painterResource(R.drawable.ic_lab), null, Modifier.size(56.dp))
+        // The logo is drawn for a dark background, like the launcher icon.
+        Image(painterResource(R.drawable.ic_lab), null,
+            Modifier.size(56.dp).background(colorResource(R.color.navy), RoundedCornerShape(16.dp)))
         Column(Modifier.weight(1f)) {
             Text(stringResource(R.string.app_name), fontWeight = FontWeight.Bold)
             Text(stringResource(if (demo) R.string.demo else R.string.offline),
-                style = MaterialTheme.typography.labelSmall, color = LabColors.primary)
+                style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
         }
         IconButton(onClick = openHistory, modifier = Modifier.testTag("history")) {
             Icon(painterResource(R.drawable.ic_history), stringResource(R.string.history))
@@ -155,7 +159,7 @@ private fun Header(demo: Boolean, openHistory: () -> Unit, openSettings: () -> U
 
 @Composable
 private fun SideBar(current: String, navigate: (Page) -> Unit) {
-    Column(Modifier.fillMaxHeight().background(LabColors.surface).verticalScroll(rememberScrollState())
+    Column(Modifier.fillMaxHeight().background(MaterialTheme.colorScheme.surface).verticalScroll(rememberScrollState())
         .padding(vertical = 12.dp).testTag("rail"), horizontalAlignment = Alignment.CenterHorizontally) {
         primaryPages.forEach { page ->
             NavigationRailItem(current == page.name, { navigate(page) },
@@ -186,7 +190,7 @@ private fun Settings(enabled: Boolean, change: (Boolean) -> Unit) {
             Text(stringResource(R.string.samples), Modifier.weight(1f))
             Switch(enabled, onCheckedChange = null)
         }
-        Text(stringResource(R.string.session), color = LabColors.onSurfaceVariant)
+        Text(stringResource(R.string.session), color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(stringResource(R.string.privacy))
     }
 }

@@ -68,7 +68,7 @@ fun ScanControls(
     @StringRes start: Int = R.string.scan,
 ) {
     if (state.demo) {
-        Text(stringResource(R.string.demo_note), color = LabColors.onSurfaceVariant)
+        Text(stringResource(R.string.demo_note), color = MaterialTheme.colorScheme.onSurfaceVariant)
         TextButton(onClick = { examples(false) }) { Text(stringResource(R.string.device_mode)) }
         return
     }
@@ -101,9 +101,9 @@ fun ScanControls(
         if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
         state.refreshedAtMs?.let {
             if (state.overview.networks.isNotEmpty() && state.status != ScanStatus.FRESH) {
-                Text(stringResource(R.string.previous), color = LabColors.tertiary)
+                Text(stringResource(R.string.previous), color = MaterialTheme.colorScheme.tertiary)
             }
-            Text(stringResource(R.string.last_scan, formatTime(it)), color = LabColors.primary)
+            Text(stringResource(R.string.last_scan, formatTime(it)), color = MaterialTheme.colorScheme.primary)
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = scan, enabled = !busy && remaining == 0L && state.status != ScanStatus.UNSUPPORTED) {
@@ -168,7 +168,7 @@ fun NetworkExplorer(data: Overview) {
     NetworkList(points)
     Panel {
         Text(stringResource(R.string.channels), style = MaterialTheme.typography.titleMedium)
-        Text(stringResource(R.string.channel_note), color = LabColors.onSurfaceVariant)
+        Text(stringResource(R.string.channel_note), color = MaterialTheme.colorScheme.onSurfaceVariant)
         data.channels.filter { band == null || it.key.first == band }.forEach { (channel, count) ->
             Text(stringResource(R.string.channel_count, stringResource(channel.first.label), channel.second, count))
             LinearProgressIndicator(progress = { count.toFloat() / points.size }, modifier = Modifier.fillMaxWidth())

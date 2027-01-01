@@ -29,7 +29,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import dev.wifisecuritylab.app.R
-import dev.wifisecuritylab.app.core.designsystem.LabColors
 import dev.wifisecuritylab.app.core.designsystem.Panel
 import dev.wifisecuritylab.app.domain.password.*
 import java.text.DecimalFormat
@@ -99,7 +98,7 @@ fun PasswordLab(expanded: Boolean) {
     val assessment by remember(session) {
         derivedStateOf { PasswordAssessor.assess(session.field.text) }
     }
-    Text(stringResource(R.string.password_privacy), color = LabColors.onSurfaceVariant)
+    Text(stringResource(R.string.password_privacy), color = MaterialTheme.colorScheme.onSurfaceVariant)
     if (expanded) {
         Row(Modifier.testTag("password-wide"), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -125,16 +124,16 @@ private fun PasswordInput(session: PasswordSession) {
             state = session.field,
             modifier = Modifier.fillMaxWidth().testTag("secret-input")
                 .semantics { contentDescription = label }
-                .background(LabColors.background, RoundedCornerShape(12.dp))
+                .background(MaterialTheme.colorScheme.background, RoundedCornerShape(12.dp))
                 .padding(16.dp),
             readOnly = session.generated,
             inputTransformation = InputTransformation.maxLength(PasswordAssessor.MAX_UNITS),
             textObfuscationMode = if (session.visible) TextObfuscationMode.Visible else TextObfuscationMode.Hidden,
-            textStyle = MaterialTheme.typography.bodyLarge.copy(color = LabColors.onSurface),
-            cursorBrush = SolidColor(LabColors.primary),
+            textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
+            cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
             decorator = { inner ->
                 Box {
-                    if (empty) Text(stringResource(R.string.password_hint), color = LabColors.onSurfaceVariant)
+                    if (empty) Text(stringResource(R.string.password_hint), color = MaterialTheme.colorScheme.onSurfaceVariant)
                     inner()
                 }
             },
@@ -148,7 +147,7 @@ private fun PasswordInput(session: PasswordSession) {
             }
         }
         if (!session.generated) Text(stringResource(R.string.password_limits),
-            style = MaterialTheme.typography.bodySmall, color = LabColors.onSurfaceVariant)
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -167,7 +166,7 @@ private fun Generator(session: PasswordSession) {
         Button(modifier = Modifier.fillMaxWidth().testTag("generate"), onClick = session::generate) {
             Text(stringResource(if (session.generated) R.string.password_regenerate else R.string.password_generate))
         }
-        Text(stringResource(R.string.password_generator_help), color = LabColors.onSurfaceVariant)
+        Text(stringResource(R.string.password_generator_help), color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -185,13 +184,13 @@ private fun Feedback(result: PasswordAssessment, generated: Boolean) {
     Panel {
         Text(stringResource(R.string.password_pattern_title), style = MaterialTheme.typography.titleMedium)
         if (result.strength == Strength.EMPTY) {
-            Text(stringResource(R.string.password_empty), color = LabColors.onSurfaceVariant)
+            Text(stringResource(R.string.password_empty), color = MaterialTheme.colorScheme.onSurfaceVariant)
             return@Panel
         }
         val (label, color) = when (result.strength) {
-            Strength.WEAK -> R.string.password_weak to LabColors.error
-            Strength.REVIEW -> R.string.password_review to LabColors.tertiary
-            Strength.GOOD -> R.string.password_good to LabColors.primary
+            Strength.WEAK -> R.string.password_weak to MaterialTheme.colorScheme.error
+            Strength.REVIEW -> R.string.password_review to MaterialTheme.colorScheme.tertiary
+            Strength.GOOD -> R.string.password_good to MaterialTheme.colorScheme.primary
             Strength.EMPTY -> return@Panel
         }
         Text(stringResource(label), color = color, style = MaterialTheme.typography.titleLarge)
@@ -200,17 +199,17 @@ private fun Feedback(result: PasswordAssessment, generated: Boolean) {
             Metric(R.string.password_distinct, result.distinct, Modifier.weight(1f))
         }
         result.findings.forEach { Text(stringResource(it.message)) }
-        HorizontalDivider(color = LabColors.surfaceVariant)
+        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
         if (generated) {
             val estimate = GenerationEstimate(result.length)
             Text(stringResource(R.string.password_model), style = MaterialTheme.typography.titleMedium)
             Text(pluralStringResource(R.plurals.password_bits, estimate.bits, estimate.bits),
-                style = MaterialTheme.typography.headlineMedium, color = LabColors.primary)
+                style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.primary)
             Text(stringResource(R.string.password_entropy_help))
             Text(stringResource(R.string.password_years, DecimalFormat("0.##E0").format(estimate.averageYears)))
-            Text(stringResource(R.string.password_model_note), color = LabColors.onSurfaceVariant)
+            Text(stringResource(R.string.password_model_note), color = MaterialTheme.colorScheme.onSurfaceVariant)
         } else {
-            Text(stringResource(R.string.password_manual_model), color = LabColors.onSurfaceVariant)
+            Text(stringResource(R.string.password_manual_model), color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Text(stringResource(R.string.password_note), style = MaterialTheme.typography.bodySmall)
     }
@@ -220,6 +219,6 @@ private fun Feedback(result: PasswordAssessment, generated: Boolean) {
 private fun Metric(label: Int, value: Int, modifier: Modifier) {
     Column(modifier, horizontalAlignment = Alignment.Start) {
         Text(value.toString(), style = MaterialTheme.typography.headlineMedium)
-        Text(stringResource(label), color = LabColors.onSurfaceVariant)
+        Text(stringResource(label), color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

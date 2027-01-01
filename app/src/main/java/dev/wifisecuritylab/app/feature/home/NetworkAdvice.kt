@@ -24,7 +24,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import dev.wifisecuritylab.app.R
-import dev.wifisecuritylab.app.core.designsystem.LabColors
 import dev.wifisecuritylab.app.core.designsystem.Panel
 import dev.wifisecuritylab.app.domain.home.HomeCheck
 import dev.wifisecuritylab.app.domain.home.HomeIssue
@@ -73,7 +72,7 @@ internal fun RouterGuide(check: HomeCheck, gateway: String?, status: ScanStatus,
                 Text(stringResource(R.string.guide_recheck))
             }
             if (status != ScanStatus.FRESH && status != ScanStatus.SCANNING) {
-                Text(stringResource(R.string.guide_failed), color = LabColors.tertiary)
+                Text(stringResource(R.string.guide_failed), color = MaterialTheme.colorScheme.tertiary)
             }
         }
     }
@@ -90,15 +89,15 @@ private fun RouterSteps(check: HomeCheck, router: Router, gateway: String?) {
         OutlinedButton(onClick = {
             failed = !context.open(Intent(Intent.ACTION_VIEW, Uri.parse("http://$gateway")))
         }) { Text(stringResource(R.string.guide_browser)) }
-        if (failed) Text(stringResource(R.string.guide_browser_failed), color = LabColors.tertiary)
+        if (failed) Text(stringResource(R.string.guide_browser_failed), color = MaterialTheme.colorScheme.tertiary)
     }
     Text(stringResource(R.string.guide_login))
     Text(stringResource(R.string.guide_model))
     if (check.issues.any { it != HomeIssue.WPS }) {
-        Text(stringResource(R.string.guide_security, stringResource(router.security)), color = LabColors.primary)
+        Text(stringResource(R.string.guide_security, stringResource(router.security)), color = MaterialTheme.colorScheme.primary)
     }
     if (HomeIssue.WPS in check.issues) {
-        Text(stringResource(R.string.guide_wps, stringResource(router.wps)), color = LabColors.primary)
+        Text(stringResource(R.string.guide_wps, stringResource(router.wps)), color = MaterialTheme.colorScheme.primary)
     }
     Text(stringResource(R.string.guide_save))
 }
@@ -131,7 +130,7 @@ internal fun GuestGuide(check: HomeCheck) {
     Panel(Modifier.testTag("guest-guide")) {
         Title(R.string.guest_title)
         if (check.issues.isNotEmpty()) {
-            Text(stringResource(R.string.guest_admin), color = LabColors.onSurfaceVariant)
+            Text(stringResource(R.string.guest_admin), color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         tips.forEach { Text(stringResource(R.string.bullet, stringResource(it))) }
         OutlinedButton(onClick = { context.open(Intent(Settings.ACTION_WIFI_SETTINGS)) }) {

@@ -14,7 +14,6 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import dev.wifisecuritylab.app.R
-import dev.wifisecuritylab.app.core.designsystem.LabColors
 import dev.wifisecuritylab.app.core.designsystem.Panel
 import dev.wifisecuritylab.app.domain.education.*
 
@@ -52,7 +51,7 @@ fun EducationLab(expanded: Boolean) {
     var current by rememberSaveable { mutableStateOf(Exercise.RATE_LIMIT) }
     val story = stories.getValue(current)
     val decision = practice[current]
-    Text(stringResource(R.string.lab_scope), color = LabColors.onSurfaceVariant)
+    Text(stringResource(R.string.lab_scope), color = MaterialTheme.colorScheme.onSurfaceVariant)
     Text(stringResource(R.string.lab_progress, practice.resolved, Exercise.entries.size))
     LinearProgressIndicator(
         progress = { practice.resolved.toFloat() / Exercise.entries.size },
@@ -73,7 +72,7 @@ fun EducationLab(expanded: Boolean) {
                     onClick = { practice = practice.choose(current, index) },
                     modifier = Modifier.fillMaxWidth(),
                     colors = ButtonDefaults.outlinedButtonColors(
-                        containerColor = if (selected) LabColors.secondaryContainer else LabColors.surface
+                        containerColor = if (selected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface
                     )
                 ) { Text(stringResource(choice.label)) }
             }
@@ -86,7 +85,7 @@ fun EducationLab(expanded: Boolean) {
             } else {
                 Comparison(story, decision)
                 val next = practice.nextAfter(current)
-                if (practice.complete) Text(stringResource(R.string.lab_complete), color = LabColors.primary)
+                if (practice.complete) Text(stringResource(R.string.lab_complete), color = MaterialTheme.colorScheme.primary)
                 if (next != null && next != current) {
                     Button(onClick = { current = next }) { Text(stringResource(R.string.lab_next)) }
                 }
@@ -112,12 +111,12 @@ fun EducationLab(expanded: Boolean) {
 private fun Comparison(story: Story, decision: Decision) {
     Text(stringResource(if (decision.recommended) R.string.lab_ok else R.string.lab_review),
         style = MaterialTheme.typography.titleLarge,
-        color = if (decision.recommended) LabColors.primary else LabColors.tertiary)
+        color = if (decision.recommended) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.tertiary)
     val selected = story.choices[decision.option]
     Text(stringResource(selected.label), style = MaterialTheme.typography.titleMedium)
     Text(stringResource(selected.result))
     HorizontalDivider()
-    Text(stringResource(R.string.lab_other), color = LabColors.onSurfaceVariant)
+    Text(stringResource(R.string.lab_other), color = MaterialTheme.colorScheme.onSurfaceVariant)
     val other = story.choices[1 - decision.option]
     Text(stringResource(other.label), style = MaterialTheme.typography.titleMedium)
     Text(stringResource(other.result))

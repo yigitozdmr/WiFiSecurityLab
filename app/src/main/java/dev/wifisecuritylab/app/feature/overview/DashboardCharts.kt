@@ -9,7 +9,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import dev.wifisecuritylab.app.R
-import dev.wifisecuritylab.app.core.designsystem.LabColors
 import dev.wifisecuritylab.app.core.designsystem.Panel
 
 import dev.wifisecuritylab.app.domain.analysis.Risk
@@ -23,7 +22,7 @@ internal fun RiskSummary(data: Overview) {
     Panel {
         Text(stringResource(R.string.risk_summary), style = MaterialTheme.typography.titleMedium)
         Text(stringResource(R.string.priority_total, priority),
-            color = if (priority > 0) LabColors.tertiary else LabColors.onSurface)
+            color = if (priority > 0) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurface)
         Risk.entries.forEach { risk ->
             counts[risk]?.let { CountBar(stringResource(risk.label), it, data.networks.size, risk.color) }
         }
@@ -32,7 +31,7 @@ internal fun RiskSummary(data: Overview) {
             Risk.UNRATED in counts -> R.string.unknown_tip
             else -> R.string.all_rated_tip
         }
-        Text(stringResource(tip), color = LabColors.onSurfaceVariant)
+        Text(stringResource(tip), color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -47,7 +46,7 @@ internal fun SignalSummary(data: Overview) {
                 Signal.FAIR -> R.string.fair_signal
                 Signal.WEAK -> R.string.weak_signal
             }
-            CountBar(stringResource(title), data.signals[signal] ?: 0, data.networks.size, LabColors.primary)
+            CountBar(stringResource(title), data.signals[signal] ?: 0, data.networks.size, MaterialTheme.colorScheme.primary)
         }
     }
 }

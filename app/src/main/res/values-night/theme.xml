@@ -1,0 +1,5 @@
+<resources>
+    <color name="window">@color/navy</color>
+    <color name="accent">#47DAED</color>
+    <style name="Base.Lab" parent="android:style/Theme.Material.NoActionBar" />
+</resources>

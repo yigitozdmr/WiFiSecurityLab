@@ -16,7 +16,6 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import dev.wifisecuritylab.app.R
-import dev.wifisecuritylab.app.core.designsystem.LabColors
 import dev.wifisecuritylab.app.core.designsystem.Notice
 import dev.wifisecuritylab.app.core.designsystem.Panel
 import dev.wifisecuritylab.app.domain.home.*
@@ -96,12 +95,12 @@ private fun Result(check: HomeCheck, session: HomeSession, answer: (Boolean) -> 
     Panel(Modifier.testTag("home-${check.verdict}")) {
         Text(network.name.ifBlank { stringResource(R.string.hidden) }, style = MaterialTheme.typography.titleMedium)
         Text(stringResource(R.string.home_protection, stringResource(network.protocol.title)),
-            color = LabColors.onSurfaceVariant)
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
         val (headline, color) = when (check.verdict) {
-            Verdict.ACTION -> stringResource(R.string.home_action, check.urgent) to LabColors.tertiary
-            Verdict.UNCLEAR -> stringResource(R.string.home_unclear) to LabColors.onSurface
-            Verdict.IMPROVE -> stringResource(R.string.home_improve) to LabColors.secondary
-            Verdict.GOOD -> stringResource(R.string.home_good) to LabColors.primary
+            Verdict.ACTION -> stringResource(R.string.home_action, check.urgent) to MaterialTheme.colorScheme.tertiary
+            Verdict.UNCLEAR -> stringResource(R.string.home_unclear) to MaterialTheme.colorScheme.onSurface
+            Verdict.IMPROVE -> stringResource(R.string.home_improve) to MaterialTheme.colorScheme.secondary
+            Verdict.GOOD -> stringResource(R.string.home_good) to MaterialTheme.colorScheme.primary
         }
         Text(headline, style = MaterialTheme.typography.headlineSmall, color = color)
         Progress(session)
@@ -110,13 +109,13 @@ private fun Result(check: HomeCheck, session: HomeSession, answer: (Boolean) -> 
             Text(stringResource(network.protocol.advice))
         }
         check.issues.forEach { Issue(it, showFix = session.owned == true) }
-        HorizontalDivider(color = LabColors.surfaceVariant)
+        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
         Ownership(session.owned, answer)
-        HorizontalDivider(color = LabColors.surfaceVariant)
+        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
         if (check.broadcasts > 1) {
-            Text(stringResource(R.string.home_group, check.broadcasts), color = LabColors.onSurfaceVariant)
+            Text(stringResource(R.string.home_group, check.broadcasts), color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        Text(stringResource(R.string.home_limits), color = LabColors.onSurfaceVariant)
+        Text(stringResource(R.string.home_limits), color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -132,13 +131,13 @@ private fun Progress(session: HomeSession) {
         else -> return
     }
     Text(message, Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-        color = if (session.fixed.isNotEmpty()) LabColors.primary else LabColors.onSurfaceVariant)
+        color = if (session.fixed.isNotEmpty()) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 @Composable
 private fun Ownership(owned: Boolean?, answer: (Boolean) -> Unit) {
     Text(stringResource(R.string.owner_question), style = MaterialTheme.typography.titleMedium)
-    Text(stringResource(R.string.owner_hint), color = LabColors.onSurfaceVariant)
+    Text(stringResource(R.string.owner_hint), color = MaterialTheme.colorScheme.onSurfaceVariant)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         FilterChip(owned == true, { answer(true) }, { Text(stringResource(R.string.owner_yes)) })
         FilterChip(owned == false, { answer(false) }, { Text(stringResource(R.string.owner_no)) })
@@ -147,12 +146,12 @@ private fun Ownership(owned: Boolean?, answer: (Boolean) -> Unit) {
 
 @Composable
 private fun Issue(issue: HomeIssue, showFix: Boolean) {
-    HorizontalDivider(color = LabColors.surfaceVariant)
+    HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
     Column(Modifier.semantics(mergeDescendants = true) {}.testTag("issue-$issue"),
         verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(stringResource(issue.title), style = MaterialTheme.typography.titleMedium,
-            color = if (issue.urgent) LabColors.tertiary else LabColors.secondary)
+            color = if (issue.urgent) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.secondary)
         Text(stringResource(issue.reason))
-        if (showFix) Text(stringResource(R.string.home_fix, stringResource(issue.fix)), color = LabColors.primary)
+        if (showFix) Text(stringResource(R.string.home_fix, stringResource(issue.fix)), color = MaterialTheme.colorScheme.primary)
     }
 }

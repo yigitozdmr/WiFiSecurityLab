@@ -33,7 +33,7 @@ fun HistoryScreen(
     clear: () -> Unit,
 ) {
     var pending by remember { mutableStateOf<Removal?>(null) }
-    if (failed) Text(stringResource(R.string.history_failed), color = LabColors.error)
+    if (failed) Text(stringResource(R.string.history_failed), color = MaterialTheme.colorScheme.error)
     if (history == null) {
         if (!failed) LoadingPanel()
         return
@@ -46,7 +46,7 @@ fun HistoryScreen(
             Text(stringResource(R.string.save_history), Modifier.weight(1f))
             Switch(history.enabled, onCheckedChange = null, enabled = !scanning)
         }
-        Text(stringResource(R.string.retention, HISTORY_LIMIT), color = LabColors.onSurfaceVariant)
+        Text(stringResource(R.string.retention, HISTORY_LIMIT), color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (history.enabled) Text(stringResource(R.string.history_disabled_note))
     }
     when {
@@ -80,7 +80,7 @@ fun HistoryScreen(
                         is Removal.One -> delete(action.scan.id)
                     }
                     pending = null
-                }) { Text(stringResource(action.title), color = LabColors.error) }
+                }) { Text(stringResource(action.title), color = MaterialTheme.colorScheme.error) }
             },
             dismissButton = {
                 TextButton(onClick = { pending = null }) { Text(stringResource(R.string.cancel)) }
@@ -95,7 +95,7 @@ private fun HistoryCard(summary: ScanSummary, delete: () -> Unit) {
         Text(stringResource(R.string.scan_time, formatTime(summary.scannedAt)),
             style = MaterialTheme.typography.titleMedium)
         Text(stringResource(R.string.history_totals, summary.total, summary.open, summary.unrated))
-        Text(stringResource(R.string.priority_total, summary.highOrCritical), color = LabColors.tertiary)
+        Text(stringResource(R.string.priority_total, summary.highOrCritical), color = MaterialTheme.colorScheme.tertiary)
         TextButton(onClick = delete) { Text(stringResource(R.string.history_remove)) }
     }
 }
@@ -108,7 +108,7 @@ private fun Trend(scans: List<SavedScan>) {
         Row(Modifier.fillMaxWidth().height(92.dp), verticalAlignment = Alignment.Bottom,
             horizontalArrangement = Arrangement.spacedBy(3.dp)) {
             scans.asReversed().forEach { scan ->
-                val color = if (scan.id == scans.first().id) LabColors.primary else LabColors.secondary
+                val color = if (scan.id == scans.first().id) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary
                 Box(Modifier.weight(1f), contentAlignment = Alignment.BottomCenter) {
                     Box(Modifier.widthIn(max = 32.dp).fillMaxWidth()
                         .fillMaxHeight(scan.summary.total.toFloat() / peak)
@@ -116,7 +116,7 @@ private fun Trend(scans: List<SavedScan>) {
                 }
             }
         }
-        HorizontalDivider(color = LabColors.surfaceVariant)
-        Text(stringResource(R.string.trend_order), color = LabColors.onSurfaceVariant)
+        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
+        Text(stringResource(R.string.trend_order), color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

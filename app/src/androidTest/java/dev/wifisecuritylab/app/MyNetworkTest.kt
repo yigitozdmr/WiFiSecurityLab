@@ -47,10 +47,10 @@ class MyNetworkTest {
             state = ScanState(ScanStatus.FRESH, overview, refreshedAtMs = 1)
         }
 
-    private fun click(text: String) = ui.onNodeWithText(text).performScrollTo().performClick()
+    private fun click(text: String) = ui.onNodeWithText(text).reveal().performClick()
     private fun checkText(text: String, substring: Boolean = false) =
-        ui.onNodeWithText(text, substring).performScrollTo().assertIsDisplayed()
-    private fun next() = ui.onNodeWithTag("primary").performScrollTo().performClick()
+        ui.onNodeWithText(text, substring).reveal().assertIsDisplayed()
+    private fun next() = ui.onNodeWithTag("primary").reveal().performClick()
 
     @Test fun examplesShowProblemsAndFixStepsWithoutScanning() {
         checkText("Wi-Fi’ın güvende mi?")
@@ -58,15 +58,15 @@ class MyNetworkTest {
         click("Örnek sonucu gör")
         ui.onNodeWithTag("home-ACTION").assertIsDisplayed()
         checkText("2 sorun var")
-        ui.onNodeWithTag("issue-OLD_ENCRYPTION").performScrollTo().assertIsDisplayed()
-        ui.onNodeWithTag("issue-WPS").performScrollTo().assertTextContains("WPS açık")
+        ui.onNodeWithTag("issue-OLD_ENCRYPTION").reveal().assertIsDisplayed()
+        ui.onNodeWithTag("issue-WPS").reveal().assertTextContains("WPS açık")
         ui.onNodeWithText("PIN yöntemi etkinse", substring = true).assertDoesNotExist()
         ui.onNodeWithTag("issue-WPS").performClick()
         checkText("PIN yöntemi etkinse", substring = true)
         click("Evet")
         click("Düzeltmeye başla")
         ui.onNodeWithTag("router-guide").assertIsDisplayed()
-        ui.onNodeWithTag("nav-Home").assertDoesNotExist()
+        ui.onNodeWithTag("bottom").assertDoesNotExist()
         click("Bilmiyorum")
         repeat(3) { next() }
         checkText("Adım 5 / 5")
@@ -89,7 +89,7 @@ class MyNetworkTest {
         checkText("Sorun görünmüyor")
         scanned(point.copy(protocol = Protocol.ENTERPRISE))
         checkText("Emin olamadık")
-        ui.onNodeWithTag("encryption").performScrollTo().performClick()
+        ui.onNodeWithTag("encryption").reveal().performClick()
         checkText("Sertifika ve sunucu", substring = true)
     }
 
@@ -134,7 +134,7 @@ class MyNetworkTest {
         checkText("Şifrelemeyi değiştir")
         next()
         checkText("WPS’i kapat")
-        ui.onNodeWithTag("menu-path").performScrollTo()
+        ui.onNodeWithTag("menu-path").reveal()
             .assertContentDescriptionEquals("Gelişmiş (Advanced), Kablosuz (Wireless), WPS")
         next()
         ui.runOnIdle { assertEquals(0, scans) }
@@ -143,7 +143,7 @@ class MyNetworkTest {
         scanned(point.copy(protocol = Protocol.MIXED, wps = false))
         checkText("Düzeldi: WPS, WPA3 önerisi")
         ui.onNodeWithText("Düzeltmeye başla").assertDoesNotExist()
-        ui.onNodeWithTag("owner-checklist").performScrollTo().assertIsDisplayed()
+        ui.onNodeWithTag("owner-checklist").reveal().assertIsDisplayed()
     }
 
     @Test fun fixStepsGoBackOneByOneAndSurviveRecreation() {
@@ -155,7 +155,7 @@ class MyNetworkTest {
         click("Vestel EGW9350")
         next()
         checkText("Adım 3 / 5")
-        ui.onNodeWithTag("menu-path").performScrollTo()
+        ui.onNodeWithTag("menu-path").reveal()
             .assertContentDescriptionEquals("Kablosuz, ağın, SSID, Güvenlik")
         next()
         ui.onNodeWithTag("menu-path").assertDoesNotExist()
@@ -176,7 +176,7 @@ class MyNetworkTest {
         show()
         scanned(AccessPoint("Dorm", Protocol.OPEN, 2412, -48))
         click("Hayır")
-        ui.onNodeWithTag("guest-guide").performScrollTo().assertIsDisplayed()
+        ui.onNodeWithTag("guest-guide").reveal().assertIsDisplayed()
         checkText("Dikkatli kullan")
         checkText("Banka için mobil veri aç")
         checkText("Ağın adını görevliye sor")

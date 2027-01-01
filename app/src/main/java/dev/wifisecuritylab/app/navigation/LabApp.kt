@@ -11,6 +11,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -58,9 +59,13 @@ fun LabApp(model: OverviewViewModel = viewModel()) {
     val startScan = rememberScanAction(model)
     LabTheme {
         Surface(color = MaterialTheme.colorScheme.background) {
-            BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
-                val rail = maxWidth >= 600.dp
-                val expanded = maxWidth >= 840.dp
+            BoxWithConstraints(Modifier.fillMaxSize()) {
+                val insets = WindowInsets.safeDrawing
+                val sides = insets.only(WindowInsetsSides.Horizontal).asPaddingValues()
+                val direction = LocalLayoutDirection.current
+                val width = maxWidth - sides.calculateStartPadding(direction) - sides.calculateEndPadding(direction)
+                val rail = width >= 600.dp
+                val expanded = width >= 840.dp
                 val nav = rememberNavController()
                 val entry by nav.currentBackStackEntryAsState()
                 val current = Page.entries.firstOrNull { it.name == entry?.destination?.route } ?: Page.Home
@@ -71,10 +76,15 @@ fun LabApp(model: OverviewViewModel = viewModel()) {
                     }
                 }
                 val back: () -> Unit = { nav.popBackStack(Page.Home.name, inclusive = false) }
+                val bottomBar = !rail && current != Page.Fix
+                // The menus fill the system bar area with their own colour. Only the content keeps clear of it.
+                val content = insets.only(WindowInsetsSides.Top +
+                    (if (rail) WindowInsetsSides.End else WindowInsetsSides.Horizontal))
                 Row {
-                    if (rail && current != Page.Fix) SideBar(current, navigate)
+                    if (rail) SideBar(current, navigate)
                     Column(Modifier.weight(1f)) {
-                        NavHost(nav, Page.Home.name, Modifier.weight(1f)) {
+                        NavHost(nav, Page.Home.name, Modifier.weight(1f).windowInsetsPadding(
+                            if (bottomBar) content else content.union(insets.only(WindowInsetsSides.Bottom)))) {
                             composable(Page.Home.name) {
                                 HomeScreen(state, home, HomeActions(startScan, model::showExamples, model::answerOwnership,
                                     fix = { navigate(Page.Fix) }, password = { navigate(Page.Password) }))
@@ -108,7 +118,7 @@ fun LabApp(model: OverviewViewModel = viewModel()) {
                                 }
                             }
                         }
-                        if (!rail && current != Page.Fix) BottomBar(current, navigate)
+                        if (bottomBar) BottomBar(current, navigate)
                     }
                 }
             }
@@ -142,11 +152,13 @@ private fun Tools(navigate: (Page) -> Unit) {
 }
 
 /** Sub-pages keep the tab selected that they were opened from in the menu. */
-private fun Page.belongsTo(tab: Page) = this == tab || (tab == Page.Tools && this in toolPages)
+private fun Page.belongsTo(tab: Page) = this == tab || (tab == Page.Tools && this in toolPages) ||
+    (tab == Page.Home && this == Page.Fix)
 
 @Composable
 private fun SideBar(current: Page, navigate: (Page) -> Unit) {
     Column(Modifier.fillMaxHeight().background(MaterialTheme.colorScheme.surface).verticalScroll(rememberScrollState())
+        .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Start + WindowInsetsSides.Vertical))
         .padding(vertical = 12.dp).testTag("rail"), horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
         primaryPages.forEach { page ->
@@ -160,7 +172,8 @@ private fun SideBar(current: Page, navigate: (Page) -> Unit) {
 
 @Composable
 private fun BottomBar(current: Page, navigate: (Page) -> Unit) {
-    NavigationBar(windowInsets = WindowInsets(0), modifier = Modifier.testTag("bottom")) {
+    NavigationBar(windowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
+        modifier = Modifier.testTag("bottom")) {
         primaryPages.forEach { page ->
             NavigationBarItem(current.belongsTo(page), { navigate(page) },
                 modifier = Modifier.testTag("nav-${page.name}"),

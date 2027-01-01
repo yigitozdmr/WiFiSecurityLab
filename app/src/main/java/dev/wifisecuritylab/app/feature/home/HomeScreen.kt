@@ -105,20 +105,22 @@ private fun OldResult(state: ScanState, session: HomeSession) {
 @Composable
 private fun Result(check: HomeCheck, state: ScanState, session: HomeSession, actions: HomeActions) {
     val guest = session.owned == false
-    FocusPage(Modifier.testTag("home-${check.verdict}"), bottom = { ResultActions(check, state, session, actions) }) {
-        if (state.demo) DemoBar(actions.examples)
-        ResultHero(check, guest)
-        Progress(session)
-        if (check.verdict != Verdict.ACTION) EncryptionRows(check)
-        else if (!guest) RowPanel { check.issues.forEach { IssueRow(it) } }
-        Ownership(session.owned, actions.answer)
-        when (session.owned) {
-            true -> if (check.urgent == 0) OwnerChecklist(actions.password)
-            false -> GuestGuide(check)
-            null -> Unit
+    Column(Modifier.fillMaxSize().testTag("home-${check.verdict}"), horizontalAlignment = Alignment.CenterHorizontally) {
+        if (state.demo) DemoBar(actions.examples, Modifier.widthIn(max = FocusWidth))
+        FocusPage(Modifier.weight(1f), bottom = { ResultActions(check, state, session, actions) }) {
+            ResultHero(check, guest)
+            Progress(session)
+            if (check.verdict != Verdict.ACTION) EncryptionRows(check)
+            else if (!guest) RowPanel { check.issues.forEach { IssueRow(it) } }
+            session.owned?.let { Ownership(it) { actions.answer(null) } }
+            when (session.owned) {
+                true -> if (check.urgent == 0) OwnerChecklist(actions.password)
+                false -> GuestGuide(check)
+                null -> Unit
+            }
+            if (check.broadcasts > 1) Text(stringResource(R.string.home_group, check.broadcasts),
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        if (check.broadcasts > 1) Text(stringResource(R.string.home_group, check.broadcasts),
-            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -128,20 +130,27 @@ private fun ResultHero(check: HomeCheck, guest: Boolean) {
         Verdict.ACTION -> if (guest) {
             val issues = check.issues.filter { it.urgent }.map { stringResource(it.text.short) }
             Hero(R.drawable.ic_alert, Tone.WARN, stringResource(R.string.home_guest_action),
-                "${check.name()} · ${issues.joinToString(", ")}")
-        } else Hero(R.drawable.ic_alert, Tone.WARN, headline(check), check.name())
+                "${check.name()} · ${issues.joinToString(", ")}", compact = true)
+        } else Hero(R.drawable.ic_alert, Tone.WARN, headline(check), check.name(), compact = true)
         Verdict.UNCLEAR -> Hero(R.drawable.ic_question, Tone.NEUTRAL, headline(check),
-            stringResource(check.network.protocol.explanation))
-        Verdict.IMPROVE, Verdict.GOOD -> Hero(R.drawable.ic_check, Tone.GOOD, headline(check), check.name())
+            stringResource(check.network.protocol.explanation), compact = true)
+        Verdict.IMPROVE, Verdict.GOOD ->
+            Hero(R.drawable.ic_check, Tone.GOOD, headline(check), check.name(), compact = true)
     }
 }
 
 @Composable
 private fun ResultActions(check: HomeCheck, state: ScanState, session: HomeSession, actions: HomeActions) {
+    val context = LocalContext.current
     val mine = session.owned == true
-    if (mine && check.urgent > 0) PrimaryButton(R.string.owner_fix, actions.fix)
-    if (mine && check.verdict == Verdict.IMPROVE) {
-        TextButton(actions.fix) { Text(stringResource(R.string.wpa3_how)) }
+    when (session.owned) {
+        null -> OwnershipQuestion(actions.answer)
+        true -> {
+            if (check.urgent > 0) PrimaryButton(R.string.owner_fix, actions.fix)
+            if (check.verdict == Verdict.IMPROVE) TextButton(actions.fix) { Text(stringResource(R.string.wpa3_how)) }
+        }
+        false -> TonalButton(R.string.guest_settings, { context.open(Intent(Settings.ACTION_WIFI_SETTINGS)) },
+            Modifier.fillMaxWidth())
     }
     if (!state.demo) {
         if (mine && check.urgent == 0) PrimaryButton(R.string.home_recheck, actions.scan)
@@ -188,22 +197,21 @@ private fun Progress(session: HomeSession) {
 }
 
 @Composable
-private fun Ownership(owned: Boolean?, answer: (Boolean?) -> Unit) {
-    if (owned != null) {
-        Row(Modifier.fillMaxWidth().padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(if (owned) R.string.owner_mine else R.string.owner_other), Modifier.weight(1f),
-                color = MaterialTheme.colorScheme.onSurfaceVariant)
-            TextButton({ answer(null) }) { Text(stringResource(R.string.owner_change)) }
-        }
-        return
+private fun Ownership(mine: Boolean, change: () -> Unit) {
+    Row(Modifier.fillMaxWidth().padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(stringResource(if (mine) R.string.owner_mine else R.string.owner_other), Modifier.weight(1f),
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
+        TextButton(change) { Text(stringResource(R.string.owner_change)) }
     }
-    Panel {
-        Text(stringResource(R.string.owner_question), Modifier.semantics { heading() },
-            style = MaterialTheme.typography.titleLarge)
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            TonalButton(R.string.owner_yes, { answer(true) }, Modifier.weight(1f))
-            TonalButton(R.string.owner_no, { answer(false) }, Modifier.weight(1f))
-        }
+}
+
+@Composable
+private fun OwnershipQuestion(answer: (Boolean?) -> Unit) {
+    Text(stringResource(R.string.owner_question), Modifier.semantics { heading() },
+        style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
+    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        TonalButton(R.string.owner_yes, { answer(true) }, Modifier.weight(1f))
+        TonalButton(R.string.owner_no, { answer(false) }, Modifier.weight(1f))
     }
 }
 
@@ -234,7 +242,6 @@ private fun tips(check: HomeCheck): List<Tip> = buildList {
 
 @Composable
 private fun GuestGuide(check: HomeCheck) {
-    val context = LocalContext.current
     var all by rememberSaveable { mutableStateOf(false) }
     val tips = remember(check) { tips(check) }
     RowPanel(Modifier.testTag("guest-guide")) {
@@ -248,5 +255,4 @@ private fun GuestGuide(check: HomeCheck) {
             Text(stringResource(R.string.guest_more))
         }
     }
-    TonalButton(R.string.guest_settings, { context.open(Intent(Settings.ACTION_WIFI_SETTINGS)) }, Modifier.fillMaxWidth())
 }

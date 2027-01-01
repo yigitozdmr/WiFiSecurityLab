@@ -16,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -66,14 +67,15 @@ fun RowPanel(modifier: Modifier = Modifier, content: @Composable ColumnScope.() 
 
 /** The single result of a screen: an icon, a headline and at most one short line. */
 @Composable
-fun Hero(@DrawableRes icon: Int, tone: Tone, title: String, line: String?, busy: Boolean = false) {
+fun Hero(@DrawableRes icon: Int, tone: Tone, title: String, line: String?, busy: Boolean = false, compact: Boolean = false) {
+    val ring = if (compact) 96.dp else 148.dp
     val disc = if (tone == Tone.WARN) LocalStatusColors.current.warnDisc else tone.strong
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Box(Modifier.size(148.dp).background(tone.pale, CircleShape), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(ring).background(tone.pale, CircleShape), contentAlignment = Alignment.Center) {
             if (busy) CircularProgressIndicator(Modifier.fillMaxSize(), strokeWidth = 6.dp)
-            Box(Modifier.size(116.dp).background(disc, CircleShape), contentAlignment = Alignment.Center) {
-                Icon(painterResource(icon), null, Modifier.size(56.dp), tint = MaterialTheme.colorScheme.surface)
+            Box(Modifier.size(ring * 0.78f).background(disc, CircleShape), contentAlignment = Alignment.Center) {
+                Icon(painterResource(icon), null, Modifier.size(ring * 0.38f), tint = MaterialTheme.colorScheme.surface)
             }
         }
         Text(title, Modifier.padding(top = 8.dp).semantics {
@@ -167,21 +169,46 @@ fun Badge(@StringRes text: Int) {
         color = MaterialTheme.colorScheme.onSecondaryContainer)
 }
 
-/** One question or result per screen. [bottom] stays low on phones and scrolls with large fonts. */
+/**
+ * One question or result per screen. [bottom] holds the actions. It stays fixed above the menu while the content scrolls
+ * behind it. With large fonts or in very low windows it scrolls along, because it would cover the content.
+ */
 @Composable
-fun FocusPage(modifier: Modifier = Modifier, bottom: @Composable ColumnScope.() -> Unit = {},
-              content: @Composable ColumnScope.() -> Unit) {
-    BoxWithConstraints(modifier.fillMaxSize()) {
-        val height = minOf(maxHeight, 760.dp)
-        Box(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), contentAlignment = Alignment.TopCenter) {
-            Column(Modifier.widthIn(max = FocusWidth).fillMaxWidth().heightIn(min = height)
-                .padding(start = 20.dp, top = 8.dp, end = 20.dp, bottom = 16.dp), verticalArrangement = Arrangement.SpaceBetween) {
-                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp), content = content)
-                Column(Modifier.fillMaxWidth().padding(top = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally, content = bottom)
+fun FocusPage(modifier: Modifier = Modifier, bottom: (@Composable ColumnScope.() -> Unit)? = null,
+              centered: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
+    BoxWithConstraints(modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        val fixed = LocalDensity.current.fontScale <= 1.3f && maxHeight >= 360.dp
+        // Actions stay low on phones and near the content in wide or very tall windows.
+        val page = Modifier.fillMaxWidth().heightIn(min = minOf(maxHeight, if (maxWidth < 520.dp) 760.dp else 560.dp))
+        val scroll = rememberScrollState()
+        if (fixed) {
+            Column(page, verticalArrangement = Arrangement.SpaceBetween, horizontalAlignment = Alignment.CenterHorizontally) {
+                if (centered) Spacer(Modifier)
+                Column(Modifier.weight(1f, fill = false).fillMaxWidth().verticalScroll(scroll),
+                    horizontalAlignment = Alignment.CenterHorizontally) { PageContent(content) }
+                bottom?.let { PageActions(it) }
+            }
+        } else {
+            Column(Modifier.verticalScroll(scroll).then(page), verticalArrangement = Arrangement.SpaceBetween,
+                horizontalAlignment = Alignment.CenterHorizontally) {
+                if (centered) Spacer(Modifier)
+                PageContent(content)
+                bottom?.let { PageActions(it) }
             }
         }
     }
+}
+
+@Composable
+private fun PageContent(content: @Composable ColumnScope.() -> Unit) {
+    Column(Modifier.widthIn(max = FocusWidth).fillMaxWidth().padding(start = 20.dp, top = 8.dp, end = 20.dp, bottom = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp), content = content)
+}
+
+@Composable
+private fun PageActions(actions: @Composable ColumnScope.() -> Unit) {
+    Column(Modifier.widthIn(max = FocusWidth).fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp).testTag("actions"),
+        verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = Alignment.CenterHorizontally, content = actions)
 }
 
 @Composable

@@ -16,16 +16,16 @@ class ReportTest {
     @Test fun demoPreviewClosesAndIsRemovedWithExamples() {
         ui.onNodeWithTag("nav-Networks").performClick()
         ui.onNodeWithText("Raporu önizle").assertDoesNotExist()
-        ui.onNodeWithText("Örnek sonucu gör").performScrollTo().performClick()
+        ui.onNodeWithText("Örnek sonucu gör").reveal().performClick()
         ui.onNodeWithTag("tab-analysis").performClick()
-        ui.onNodeWithText("Raporu önizle").performScrollTo().performClick()
+        ui.onNodeWithText("Raporu önizle").reveal().performClick()
         ui.onNodeWithTag("report-preview")
             .assertTextContains("ÖRNEK VERİ", substring = true)
             .assertTextContains("7 / 8", substring = true)
             .assertTextContains("Erişim noktası · 8", substring = true)
         ui.onNodeWithText("TXT kaydet").assertIsEnabled()
         ui.onNodeWithText("Kapat").performClick()
-        ui.onNodeWithText("Örnekten çık").performScrollTo().performClick()
+        ui.onNodeWithText("Örnekten çık").reveal().performClick()
         ui.onNodeWithText("Raporu önizle").assertDoesNotExist()
     }
 

@@ -164,10 +164,10 @@ private fun PermissionNote() {
     if (open) Text(stringResource(R.string.why_text), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
 }
 
-/** Keeps example data recognisable on every screen that shows it. */
+/** Keeps example data recognisable. Place it above the scrolling content so that it stays visible. */
 @Composable
-fun DemoBar(examples: (Boolean) -> Unit) {
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+fun DemoBar(examples: (Boolean) -> Unit, modifier: Modifier = Modifier) {
+    Row(modifier.fillMaxWidth().padding(start = 20.dp, top = 4.dp, end = 20.dp).testTag("demo-bar"), verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween) {
         Badge(R.string.demo)
         TextButton({ examples(false) }) { Text(stringResource(R.string.leave_samples)) }

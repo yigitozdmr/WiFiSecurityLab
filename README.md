@@ -24,6 +24,8 @@ Son komut bağlı ve yetkilendirilmiş bir Android cihaz veya emülatör gerekti
 
 Evinizin Wi-Fi’ına bağlanın. Özet ekranında **Ağımı kontrol et** düğmesine basıp hassas konum izni verin. Wi-Fi ve konum hizmetleri açık olmalıdır. **Benim ağım** bölümü bağlı olduğunuz ağı tanır ve bulduğu sorunları nedeni ve çözüm önerisiyle listeler. Aynı adı kullanan erişim noktaları birlikte kontrol edilir. Sonuç yalnızca ilan edilen ayarları kapsar. Wi-Fi parolasının gücünü, modemin yönetim parolasını ve güncellemelerini ölçmez.
 
+**Bu ağ sizin mi?** sorusuna **Evet** derseniz modem sayfasını açma düğmesi ve modeminize göre menü adımları görünür. Ayarı değiştirdikten sonra **Düzelttim, tekrar kontrol et** düğmesine basın. Uygulama önceki kontrole göre artık görünmeyen sorunları yazar. Yurt, okul, iş yeri ve kafe ağlarında **Hayır** derseniz modem adımları yerine o ağda kendinizi koruma önerileri görünür.
+
 Ağlar ekranında bant ya da sıralama seçin. Ayrıntılar için bir satıra dokunun. Kanal dağılımı birincil kanaldaki erişim noktalarını sayar. Temizle düğmesi sonuçları bellekten kaldırır.
 
 İzin vermeden denemek için Örnekleri göster düğmesini kullanın. Bu modda yalnızca kurgusal veriler görüntülenir. Cihaz moduna dönüş tarama başlatmaz.

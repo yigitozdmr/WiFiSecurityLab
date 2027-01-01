@@ -77,3 +77,11 @@ Protokol ayrımları için [Android WPA3 ve Enhanced Open](https://source.androi
 - Kurumsal, OWE ve belirsiz ağlarda olumlu sonuç gösterilmez.
 - API 33 altında WPS ilan eden açık ağlar belirsiz görünüyordu. Sınıflandırma bu ağları açık olarak gösterecek şekilde düzeltildi.
 - Debug derlemesi `dev.wifisecuritylab.app.debug` kimliğini kullanır. Böylece testler, cihazdaki imzalı sürümü ve verilerini kaldırmadan çalışır.
+
+## v1.1 · Düzeltme rehberi
+
+- Yurt, okul ve kafe ağlarında modem önerileri uygulanamaz. Uygulama bu nedenle ağın sahibini sorar. Cevap yalnızca bellekte tutulur ve cevap verilmeden çözüm önerisi gösterilmez.
+- Modem adresi bağlantının ağ geçidinden okunur. Yalnızca özel IPv4 adresleri kullanılır. Sayfayı kullanıcının tarayıcısı açar. Uygulama modeme bağlanmaz ve internet izni istemez.
+- Menü adları üretici veya internet sağlayıcısı kılavuzlarından alındı: [TP-Link Archer AX73](https://www.tp-link.com/us/user-guides/archer-ax73_v1/chapter-6-wireless-settings), [TP-Link EX520v](https://turktelekom.com.tr/tt-destek/Documents/TP-Link-EX520v-fiber-modem-kullanim-kilavuzu.pdf), [Vestel EGW9350](https://www.turktelekom.com.tr/tt-destek/Documents/Vestel-EGW9350-fiber-modem-kullanim-kilavuzu.pdf), [Huawei LG8245X6](https://www.turktelekom.com.tr/tt-destek/Documents/Huawei-LG8245X6-50-fiber-modem-kullanim-kilavuzu.pdf), [Keenetic](https://docs.keenetic.com/eu/hero/kn-1011/tr/14705-latest-wi-fi-security--wpa3-and-owe-setup.html). Menüler gerçek modemlerde denenmedi.
+- WPS menüsü yalnızca TP-Link kılavuzunda bulundu. Huawei kılavuzu şifreleme türünün yerini göstermiyor. Diğer modellerde metin bu belirsizliği belirtir.
+- Ortak ağ önerileri [FTC](https://consumer.ftc.gov/articles/are-public-wi-fi-networks-safe-what-you-need-know) ve [EFF](https://www.eff.org/deeplinks/2020/01/why-public-wi-fi-lot-safer-you-think) açıklamalarına dayanır. Çoğu trafik şifreli olduğu için ortak ağlar genel olarak tehlikeli diye sunulmaz.

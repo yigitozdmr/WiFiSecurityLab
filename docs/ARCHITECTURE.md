@@ -24,6 +24,8 @@ WifiScanner güncel tarama sonuçlarını aldıktan sonra bağlı erişim noktas
 
 domain/home içindeki checkHome, Android bağımlılığı olmadan bağlı ağı ve aynı adı taşıyan erişim noktalarını değerlendirir. HomeIssue sırası düzeltme önceliğini belirtir. feature/home bu sonucu Türkçe kaynaklarla gösterir. Rapor ve geçmiş bağlantı bilgisini okumaz.
 
+HomeSession aynı ağın art arda yapılan kontrollerini ve "Bu ağ sizin mi?" cevabını bellekte tutar. Bağlantı geçici olarak koparsa oturum korunur. Başka bir ağa geçildiğinde cevap ve karşılaştırma sıfırlanır. Önceki kontrolde görülen bir bant yeni taramada yoksa hiçbir sorun düzelmiş sayılmaz. NetworkAdvice, cevaba göre modem adımlarını veya ortak ağ önerilerini gösterir.
+
 ## M4 dashboard ve geçmiş
 
 Risk dağılımı M3 AnalysisReport sonuçlarını, sinyal grafiği ve satır simgeleri aynı Signal eşiklerini kullanır. Özet ekranı yalnızca mevcut taramayı gösterir. Geçmiş görünümü ayrı bir navigasyon hedefidir.

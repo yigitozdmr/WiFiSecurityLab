@@ -28,6 +28,7 @@ import dev.wifisecuritylab.app.R
 import dev.wifisecuritylab.app.core.designsystem.*
 import dev.wifisecuritylab.app.feature.overview.*
 import dev.wifisecuritylab.app.feature.history.HistoryScreen
+import dev.wifisecuritylab.app.feature.home.MyNetwork
 import dev.wifisecuritylab.app.feature.password.PasswordLab
 import dev.wifisecuritylab.app.feature.education.EducationLab
 import dev.wifisecuritylab.app.domain.wifi.ScanStatus
@@ -78,16 +79,19 @@ fun LabApp(model: OverviewViewModel = viewModel()) {
                                         verticalArrangement = Arrangement.spacedBy(16.dp)
                                     ) {
                                         val title = when (page) {
-                                            Page.Home -> R.string.overview
+                                            Page.Home -> R.string.my_network
                                             Page.Password -> R.string.password_title
                                             Page.Education -> R.string.education_title
                                             else -> page.label
                                         }
                                         Text(stringResource(title), Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineMedium,
                                             fontWeight = FontWeight.Bold)
-                                        if (page in listOf(Page.Home, Page.Networks, Page.Analysis)) {
+                                        if (page == Page.Home) {
+                                            ScanControls(state, startScan, model::showExamples,
+                                                R.string.home_intro, R.string.check_network)
+                                            if (state.demo || state.refreshedAtMs != null) MyNetwork(overview)
+                                        } else if (page == Page.Networks || page == Page.Analysis) {
                                             ScanControls(state, startScan, model::showExamples)
-                                            if (page == Page.Home) ReportAction(state)
                                         }
                                         when (page) {
                                             Page.Password -> PasswordLab(expanded)
@@ -102,9 +106,14 @@ fun LabApp(model: OverviewViewModel = viewModel()) {
                                                 state.status == ScanStatus.SCANNING,
                                                 model::setHistory, model::deleteScan, model::clearHistory)
                                             else -> if (overview.networks.isNotEmpty()) when (page) {
-                                                Page.Home -> Dashboard(overview, expanded,
-                                                    onNetworks = { navigate(Page.Networks) },
-                                                    onAnalysis = { navigate(Page.Analysis) })
+                                                Page.Home -> {
+                                                    Text(stringResource(R.string.nearby), Modifier.semantics { heading() },
+                                                        style = MaterialTheme.typography.titleLarge)
+                                                    ReportAction(state)
+                                                    Dashboard(overview, expanded,
+                                                        onNetworks = { navigate(Page.Networks) },
+                                                        onAnalysis = { navigate(Page.Analysis) })
+                                                }
                                                 Page.Networks -> NetworkExplorer(overview)
                                                 Page.Analysis -> Analysis(overview)
                                                 else -> Unit

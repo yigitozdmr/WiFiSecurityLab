@@ -1,0 +1,36 @@
+<resources>
+    <string name="my_network">Benim ağım</string>
+    <string name="nearby">Çevredeki ağlar</string>
+    <string name="check_network">Ağımı kontrol et</string>
+    <string name="home_intro">Bağlı olduğunuz Wi-Fi’ı kontrol eder. Android bunun için hassas konum izni ister. GPS okunmaz, ağ adı kaydedilmez.</string>
+    <string name="home_none">Bir Wi-Fi ağına bağlı değilsiniz</string>
+    <string name="home_none_tip">Evinizin Wi-Fi’ına bağlanıp sonucu yenileyin.</string>
+    <string name="home_unverified">Bağlı olduğunuz ağ doğrulanamadı</string>
+    <string name="home_unverified_tip">Erişim noktası bu taramada görünmedi. Modeme yaklaşıp sonucu yenileyin.</string>
+    <string name="home_protection">Koruma · %1$s</string>
+    <string name="home_action">%1$d sorun bulundu</string>
+    <string name="home_improve">Sorun görünmedi, bir öneri var</string>
+    <string name="home_good">Taramada sorun görünmedi</string>
+    <string name="home_unclear">Net sonuç verilemedi</string>
+    <string name="home_group">Aynı adı kullanan %1$d erişim noktası birlikte kontrol edildi.</string>
+    <string name="home_limits">Tarama; Wi-Fi parolanızın gücünü, modemin yönetim parolasını ve güncellemelerini göremez.</string>
+    <string name="home_fix">Ne yapmalı? %1$s</string>
+    <string name="issue_open">Ağda parola yok</string>
+    <string name="reason_open">Yakındaki herkes bağlanabilir ve şifrelenmemiş trafiği izleyebilir.</string>
+    <string name="fix_open">Bu sizin ağınızsa modemde WPA2 (AES) veya WPA3 seçip uzun bir parola belirleyin. Değilse hassas işlem yapmayın.</string>
+    <string name="issue_twin">Aynı adlı parolasız bir ağ var</string>
+    <string name="reason_twin">Sahte bir ağ veya yanlış ayarlanmış bir sinyal güçlendirici olabilir.</string>
+    <string name="fix_twin">Kaynağını bilmiyorsanız bu ada parolasız bağlanmayın. Kendi cihazınızsa ona da parola koyun.</string>
+    <string name="issue_wep">Çok eski şifreleme açık (WEP)</string>
+    <string name="reason_wep">WEP, yaygın araçlarla kısa sürede kırılabilir.</string>
+    <string name="fix_wep">Modemde WPA2 (AES) veya WPA3 seçin.</string>
+    <string name="issue_old">Eski şifreleme açık (WPA veya TKIP)</string>
+    <string name="reason_old">Modem, eski cihazlar için zayıf bir seçeneği de sunuyor.</string>
+    <string name="fix_old">Modemde yalnızca WPA2 (AES) veya WPA3 seçin. Çok eski cihazlar yeniden bağlanamayabilir.</string>
+    <string name="issue_wps">WPS açık görünüyor</string>
+    <string name="reason_wps">WPS’in PIN yöntemi etkinse parolanız güçlü olsa bile PIN denenerek ağa girilebilir.</string>
+    <string name="fix_wps">Modem ayarlarından WPS’i kapatın.</string>
+    <string name="issue_wpa3">WPA3 kullanılmıyor</string>
+    <string name="reason_wpa3">WPA2 hâlâ kullanılabilir. WPA3, parola tahminine karşı daha dayanıklıdır.</string>
+    <string name="fix_wpa3">Modeminiz destekliyorsa WPA2/WPA3 seçeneğini açın.</string>
+</resources>

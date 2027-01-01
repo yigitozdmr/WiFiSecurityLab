@@ -9,6 +9,7 @@ import android.os.SystemClock
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.StringRes
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -59,7 +60,13 @@ fun rememberScanAction(model: OverviewViewModel): () -> Unit {
 }
 
 @Composable
-fun ScanControls(state: ScanState, scan: () -> Unit, examples: (Boolean) -> Unit) {
+fun ScanControls(
+    state: ScanState,
+    scan: () -> Unit,
+    examples: (Boolean) -> Unit,
+    @StringRes intro: Int = R.string.no_scan,
+    @StringRes start: Int = R.string.scan,
+) {
     if (state.demo) {
         Text(stringResource(R.string.demo_note), color = LabColors.onSurfaceVariant)
         TextButton(onClick = { examples(false) }) { Text(stringResource(R.string.device_mode)) }
@@ -75,7 +82,7 @@ fun ScanControls(state: ScanState, scan: () -> Unit, examples: (Boolean) -> Unit
     }
     Panel(Modifier.testTag("scan-${state.status}")) {
         val message = when (state.status) {
-            ScanStatus.IDLE -> R.string.no_scan
+            ScanStatus.IDLE -> intro
             ScanStatus.SCANNING -> R.string.scanning
             ScanStatus.EMPTY -> R.string.empty_scan
             ScanStatus.STALE -> R.string.stale
@@ -100,7 +107,7 @@ fun ScanControls(state: ScanState, scan: () -> Unit, examples: (Boolean) -> Unit
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = scan, enabled = !busy && remaining == 0L && state.status != ScanStatus.UNSUPPORTED) {
-                Text(stringResource(if (state.refreshedAtMs == null) R.string.scan else R.string.refresh))
+                Text(stringResource(if (state.refreshedAtMs == null) start else R.string.refresh))
             }
             if (state.refreshedAtMs != null) {
                 TextButton(onClick = { examples(false) }) { Text(stringResource(R.string.clear)) }

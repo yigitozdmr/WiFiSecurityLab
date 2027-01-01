@@ -8,7 +8,6 @@
     <string name="settings">Ayarlar</string>
     <string name="demo">ÖRNEK VERİ</string>
     <string name="offline">CİHAZ MODU</string>
-    <string name="overview">Ağ görünümü</string>
     <string name="no_scan">Android, tarama için hassas konum izni ister. GPS koordinatı okunmaz. Ağ ayrıntıları yalnızca bellekte tutulur.</string>
     <string name="empty">Gösterilecek ağ yok</string>
     <string name="show_samples">Örnekleri göster</string>

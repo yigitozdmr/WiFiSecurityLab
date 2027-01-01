@@ -79,8 +79,10 @@ class WifiScanner @Inject constructor(@param:ApplicationContext private val cont
                 val fresh = results.filter { it.timestamp / 1000 in started..elapsed }
                 if (fresh.isEmpty() && results.isNotEmpty()) return@withContext previous.failure(ScanStatus.STALE)
                 val points = fresh.map { it.toPoint(now - elapsed) }.sortedByDescending { it.dbm }
+                // Existing scan permissions also cover the BSSID of the current connection.
+                val connection = connectionOf(wifi.connectionInfo?.bssid, points)
                 ScanState(if (points.isEmpty()) ScanStatus.EMPTY else ScanStatus.FRESH,
-                    Overview(points), refreshedAtMs = now)
+                    Overview(points, connection), refreshedAtMs = now)
             }
         } finally {
             context.unregisterReceiver(receiver)
@@ -116,5 +118,5 @@ private fun ScanResult.toPoint(bootEpoch: Long): AccessPoint {
     val unknown = if (Build.VERSION.SDK_INT >= 30) WifiManager.UNKNOWN_SSID else "<unknown ssid>"
     return AccessPoint(SSID.orEmpty().takeUnless { it == unknown }.orEmpty(),
         protocol(), frequency, level, BSSID, bootEpoch + timestamp / 1000, width,
-        legacyOptions(capabilities.orEmpty()))
+        legacyOptions(capabilities.orEmpty()), advertisesWps(capabilities.orEmpty()))
 }
